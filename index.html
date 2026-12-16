@@ -1,121 +1,16 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10264a">
-  <title>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#" id="homeLink">
-      <span class="brand-mark">KM150</span>
-      <span><strong>REST AREA KM150 TOL CIPALI</strong><small>( MAJALENGKA )</small></span>
-    </a>
-    <nav class="header-actions">
-      <button class="btn btn-ghost" id="myBookingsBtn" hidden>Booking Saya</button>
-      <button class="btn btn-outline" id="loginOpenBtn">Login</button>
-      <button class="btn btn-primary" id="registerOpenBtn">Daftar</button>
-      <button class="btn btn-outline" id="logoutBtn" hidden>Keluar</button>
-    </nav>
-  </header>
-
-  <main>
-    <section id="publicView">
-      <section class="hero">
-        <div class="hero-content">
-          <span class="eyebrow">PELUANG USAHA DI JALUR TOL CIPALI</span>
-          <h1>Temukan Lokasi Terbaik<br>untuk Bisnis Anda</h1>
-          <p>Temukan pilihan ruko, area kuliner, retail, dan ruang komersial di REST AREA KM150 TOL CIPALI ( MAJALENGKA ).</p>
-          <a class="btn btn-gold" href="#unitSection">Lihat Unit Disewakan</a>
-        </div>
-      </section>
-
-      <section class="section container" id="unitSection">
-        <div class="section-heading">
-          <div><span class="eyebrow dark">KATALOG KOMERSIAL</span><h2>Area & Unit Disewakan</h2>
-          <p class="muted">Pilih unit untuk melihat detail dan mengajukan booking.</p></div>
-        </div>
-        <div id="unitGrid" class="unit-grid"><div class="loading">Memuat daftar unit...</div></div>
-      </section>
-
-      <section class="section container benefits">
-        <div><span class="benefit-icon">📍</span><h3>Lokasi Strategis</h3><p>Berada di koridor Tol Cipali, wilayah Majalengka.</p></div>
-        <div><span class="benefit-icon">🏬</span><h3>Beragam Pilihan</h3><p>Area retail, ruko, kuliner, dan ruang usaha.</p></div>
-        <div><span class="benefit-icon">🤝</span><h3>Layanan Marketing</h3><p>Tim kami siap menindaklanjuti permintaan sewa Anda.</p></div>
-      </section>
-    </section>
-
-    <section id="customerView" class="container dashboard-view" hidden>
-      <div class="dashboard-heading"><div><span class="eyebrow dark">AREA CUSTOMER</span><h1>Akun & Booking Saya</h1><p id="customerGreeting" class="muted"></p></div><button class="btn btn-outline" id="backToCatalogBtn">Kembali ke Katalog</button></div>
-      <div class="panel"><h2>Riwayat Pemesanan</h2><div id="customerBookings" class="stack"><div class="loading">Memuat booking...</div></div></div>
-    </section>
-
-    <section id="adminView" class="container admin-view" hidden>
-      <div class="dashboard-heading"><div><span class="eyebrow dark">INTERNAL · AKSES TERBATAS</span><h1>Dashboard Admin KM150</h1><p class="muted" id="adminGreeting"></p></div><button class="btn btn-outline" id="adminRefreshBtn">Muat Ulang Data</button></div>
-      <div class="stats-grid">
-        <article class="stat-card"><span>Total Customer</span><strong id="statCustomers">0</strong></article>
-        <article class="stat-card"><span>Total Booking</span><strong id="statBookings">0</strong></article>
-        <article class="stat-card"><span>Nilai Booking</span><strong id="statValue">Rp 0</strong></article>
-        <article class="stat-card"><span>Menunggu Tindak Lanjut</span><strong id="statPending">0</strong></article>
-      </div>
-      <div class="admin-columns">
-        <section class="panel"><div class="panel-heading"><h2>Booking Masuk</h2><span class="pill">Live Firestore</span></div><div id="adminBookings" class="stack"><div class="loading">Memuat data...</div></div></section>
-        <section class="panel"><h2>Tambah / Perbarui Unit</h2>
-          <form id="unitForm" class="form-grid">
-            <label>ID Unit<input id="unitId" placeholder="contoh: RK-001" required></label>
-            <label>Nama Unit<input id="unitName" placeholder="Ruko A1" required></label>
-            <label>Kategori<select id="unitCategory"><option>Ruko</option><option>Food & Beverage</option><option>Retail</option><option>Office</option><option>Area Komersial</option></select></label>
-            <label>Luas (m²)<input id="unitArea" type="number" min="1" required></label>
-            <label>Harga per bulan (Rp)<input id="unitPrice" type="number" min="0" required></label>
-            <label>Foto URL<input id="unitImage" type="url" placeholder="https://..."></label>
-            <label class="full">Deskripsi<textarea id="unitDescription" rows="3" required></textarea></label>
-            <label class="check-label full"><input id="unitActive" type="checkbox" checked> Tampilkan sebagai unit tersedia</label>
-            <button class="btn btn-primary full" type="submit">Simpan Unit ke Firestore</button>
-            <p id="unitFormMessage" class="form-message full" aria-live="polite"></p>
-          </form>
-        </section>
-      </div>
-      <section class="panel"><h2>Data Customer</h2><div id="adminCustomers" class="stack"><div class="loading">Memuat data...</div></div></section>
-    </section>
-  </main>
-
-  <footer class="site-footer">© <span id="year"></span> REST AREA KM150 TOL CIPALI ( MAJALENGKA )</footer>
-
-  <dialog id="authDialog" class="dialog">
-    <form method="dialog" class="dialog-close"><button aria-label="Tutup">×</button></form>
-    <div class="dialog-inner">
-      <span class="eyebrow dark">AKUN CUSTOMER / ADMIN</span><h2 id="authTitle">Login</h2>
-      <form id="authForm" class="form-grid">
-        <label id="nameField" class="full" hidden>Nama Lengkap<input id="authName" autocomplete="name"></label>
-        <label class="full">Email<input id="authEmail" type="email" autocomplete="email" required></label>
-        <label class="full">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></label>
-        <button class="btn btn-primary full" id="authSubmit" type="submit">Login</button>
-        <p id="authMessage" class="form-message full" aria-live="polite"></p>
-      </form>
-      <button class="text-button" id="authModeToggle">Belum punya akun? Daftar customer</button>
-      <p class="tiny muted">Akun admin dibuat oleh pengelola melalui Firebase Authentication. Pendaftaran publik hanya membuat akun customer.</p>
-    </div>
-  </dialog>
-
-  <dialog id="bookingDialog" class="dialog">
-    <form method="dialog" class="dialog-close"><button aria-label="Tutup">×</button></form>
-    <div class="dialog-inner">
-      <span class="eyebrow dark">FORMULIR PEMESANAN</span><h2>Ajukan Booking</h2>
-      <p id="bookingUnitInfo" class="muted"></p>
-      <form id="bookingForm" class="form-grid">
-        <input id="bookingUnitId" type="hidden">
-        <label class="full">Tanggal mulai sewa<input id="bookingStart" type="date" required></label>
-        <label class="full">Durasi sewa (bulan)<input id="bookingDuration" type="number" min="1" max="120" value="12" required></label>
-        <label class="full">Catatan / rencana usaha<textarea id="bookingNotes" rows="3" maxlength="1000"></textarea></label>
-        <button class="btn btn-primary full" type="submit">Kirim Permintaan Booking</button>
-        <p id="bookingMessage" class="form-message full" aria-live="polite"></p>
-      </form>
-      <p class="tiny muted">Pengajuan belum menjadi kontrak atau bukti pembayaran. Tim admin akan menghubungi Anda untuk verifikasi, negosiasi, dan instruksi pembayaran.</p>
-    </div>
-  </dialog>
-
-  <script type="module" src="script.js"></script>
-</body>
-</html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin | REST AREA KM150 CIPALI</title><link rel="stylesheet" href="style.css"></head>
+<body class="adminbody">
+<header class="adminbar"><a class="brand" href="#"><span class="logo">KM150</span><span><b>REST AREA KM150</b><small>ADMINISTRATION PORTAL</small></span></a><div id="adminHeader" hidden><span id="adminEmail"></span><button id="logout" class="btn light">Keluar</button></div></header>
+<main id="loginScreen" class="login-wrap"><section class="login-card"><span class="kicker">RESTRICTED ACCESS</span><h1>Admin Portal</h1><p class="muted">Masuk menggunakan akun staf yang telah diberikan hak akses administrator.</p><form id="loginForm" class="form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="btn primary full">Login Admin</button><p id="loginMessage" class="message"></p></form><p class="fine">Akses admin memerlukan custom claim <code>admin: true</code>. Registrasi admin tidak tersedia di website ini.</p></section></main>
+<main id="dashboard" class="wrap dashboard" hidden>
+  <div class="heading"><div><span class="kicker dark">INTERNAL MANAGEMENT SYSTEM</span><h1>Dashboard Administrasi</h1><p class="muted">REST AREA KM150 TOL CIPALI ( MAJALENGKA )</p></div><button id="refresh" class="btn outline">↻ Refresh Data</button></div>
+  <section class="stats"><article><span>Total Customer</span><b id="totalCustomers">0</b></article><article><span>Total Booking</span><b id="totalBookings">0</b></article><article><span>Estimasi Nilai Booking</span><b id="bookingValue">Rp 0</b></article><article><span>Perlu Tindak Lanjut</span><b id="pendingBookings">0</b></article></section>
+  <section class="panel"><div class="panelhead"><div><h2>Permintaan Booking Customer</h2><p class="muted">Perbarui status untuk diteruskan ke proses berikutnya.</p></div><span class="live">FIRESTORE LIVE DATA</span></div><div class="tablewrap"><table><thead><tr><th>Kode / Unit</th><th>Customer</th><th>Mulai / Durasi</th><th>Nilai Estimasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="bookingRows"><tr><td colspan="6">Memuat data...</td></tr></tbody></table></div></section>
+  <div class="columns">
+    <section class="panel"><h2>Kelola Unit Disewakan</h2><form id="unitForm" class="form two"><label>ID Unit<input id="unitId" placeholder="mis. RUKO-A01" required></label><label>Nama Unit<input id="unitName" required></label><label>Kategori<select id="unitCategory"><option>Ruko</option><option>Food & Beverage</option><option>Retail</option><option>Office</option><option>Area Komersial</option></select></label><label>Luas (m²)<input id="unitArea" type="number" min="1" required></label><label>Harga per bulan (Rp)<input id="unitPrice" type="number" min="0" required></label><label>URL Foto<input id="unitImage" type="url" placeholder="https://..."></label><label class="wide">Deskripsi<textarea id="unitDescription" rows="3"></textarea></label><label class="wide check"><input id="unitActive" type="checkbox" checked> Tampilkan di katalog customer</label><button class="btn primary wide">Simpan Unit</button><p id="unitMessage" class="message wide"></p></form><h3>Daftar Unit</h3><div id="unitRows" class="simplelist">Memuat...</div></section>
+    <section class="panel"><h2>Data Customer</h2><p class="muted">Profil customer yang mendaftar pada website publik.</p><div id="customerRows" class="simplelist">Memuat...</div></section>
+  </div>
+  <section class="panel"><h2>Catatan Operasional</h2><p class="muted">Status booking adalah alur tindak lanjut. Pembayaran/invoice belum dianggap lunas hanya karena status booking berubah. Verifikasi transaksi harus dilakukan berdasarkan bukti pembayaran dan integrasi payment gateway.</p></section>
+</main><footer>INTERNAL SYSTEM · REST AREA KM150 TOL CIPALI</footer>
+<script type="module" src="script.js"></script></body></html>
