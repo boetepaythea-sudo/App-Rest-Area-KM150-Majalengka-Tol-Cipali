@@ -1,80 +1,1218 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a43"><title>KM150 Business Hub</title>
-<style>
-:root{--navy:#102a43;--blue:#1769e0;--gold:#f5b942;--ink:#172b4d;--muted:#718096;--bg:#f4f7fb;--line:#e5ebf2;--green:#16845b;--red:#c83e4d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.shell{min-height:100vh}.top{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:850;color:var(--navy)}.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:20px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.08em}.actions{display:flex;align-items:center;gap:10px}.btn{padding:11px 16px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}.btn.alt{background:#eaf1fc;color:var(--navy)}.btn.dark{background:var(--navy)}.btn.warn{background:#fff2d8;color:#8a5a00}.btn.danger{background:#ffebed;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1220px;margin:auto;padding:30px 22px 70px}.hero{border-radius:24px;padding:clamp(28px,5vw,58px);color:#fff;background:linear-gradient(110deg,#0d223c 0%,#16446b 65%,#1d6684 100%);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}.hero:after{content:'KM150';position:absolute;right:-12px;bottom:-48px;font-size:clamp(100px,19vw,230px);font-weight:900;color:#ffffff0b;letter-spacing:-.08em}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:13px 0}.hero p{max-width:570px;color:#d5e4f2;line-height:1.7}.hero-box{z-index:1;background:#ffffff12;border:1px solid #ffffff28;padding:20px;border-radius:18px;backdrop-filter:blur(8px)}.hero-box strong{font-size:27px;display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:35px 0 17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted)}.filters{display:flex;gap:10px;flex-wrap:wrap}.control{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:180px;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.property{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #17365b0a}.photo{height:190px;background:linear-gradient(135deg,#dbe7f3,#f2f5fa);display:grid;place-items:center;color:#8294a8;font-size:40px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo-strip{display:flex;gap:5px;padding:7px 10px 0;overflow:hidden}.photo-strip img{width:48px;height:38px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:0 0 auto}.property-body{padding:18px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.chip{font-size:11px;font-weight:750;padding:6px 9px;border-radius:30px;background:#edf3fb;color:#34516e}.chip.green{background:#e7f6ef;color:var(--green)}.chip.gold{background:#fff3da;color:#946000}.property h3{margin:0 0 7px;font-size:18px}.muted{color:var(--muted)}.property p{font-size:13px;line-height:1.5;margin:6px 0}.price{font-weight:850;font-size:19px;color:var(--navy);margin:13px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.property-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.empty{grid-column:1/-1;text-align:center;padding:50px;background:white;border:1px dashed #cbd6e2;border-radius:16px;color:var(--muted)}.footer{padding:25px;text-align:center;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;background:#0b1e33a8;display:grid;place-items:center;padding:18px;z-index:10}.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:25px;box-shadow:0 25px 80px #06172b55}.dialog h2{margin:0 0 5px}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#52647a}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.field textarea{min-height:80px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.dashboard{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 74px)}.side{background:var(--navy);color:#fff;padding:25px 16px}.side h3{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#a9bdd0;margin:10px}.side button{display:block;width:100%;text-align:left;background:transparent;color:#dce8f4;padding:12px;border-radius:9px;margin:4px 0}.side button.active,.side button:hover{background:#ffffff18;color:#fff}.adminmain{padding:30px;min-width:0}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.adminhead h1{margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px}.panel{margin-bottom:16px;overflow:auto}.panel h3{margin:0 0 14px}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:700}.auth{max-width:460px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}.auth h2{margin-top:0}.note{padding:12px 14px;border-radius:10px;background:#eef5ff;color:#34516e;font-size:12px;line-height:1.55;margin:14px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142d47;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;box-shadow:0 8px 30px #102a4340}.admin-photo{width:52px;height:42px;object-fit:cover;border-radius:7px}.photo-manager{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.photo-thumb{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f4f7fb}.photo-thumb img{width:100%;height:100%;object-fit:cover}.photo-thumb button{position:absolute;right:4px;top:4px;border-radius:50%;width:24px;height:24px;background:#b42332;color:white;font-weight:800}.photo-thumb.pending{outline:2px solid var(--blue)}@media(max-width:600px){.photo-manager{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:1fr}.side{display:flex;gap:6px;overflow:auto;padding:10px}.side h3{display:none}.side button{white-space:nowrap;width:auto}.hero{grid-template-columns:1fr}.hero-box{max-width:360px}}@media(max-width:600px){.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.top{padding:0 13px}.brand{font-size:13px}.actions .btn{padding:9px 11px;font-size:12px}.wrap{padding:18px 14px 50px}.adminmain{padding:18px 12px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.section-head{align-items:start;flex-direction:column}}
-</style></head><body>
-<header class="top"><div class="brand"><div class="mark">K</div><div>KM150 BUSINESS HUB<small>REST AREA TOL CIPALI · MAJALENGKA</small></div></div><div class="actions"><span id="userLabel" class="muted"></span><button class="btn alt" id="loginBtn" onclick="openAuth()">Masuk</button><button class="btn dark hidden" id="adminBtn" onclick="openAdmin()">Panel Admin</button><button class="btn alt hidden" id="logoutBtn" onclick="logout()">Keluar</button></div></header>
-<main id="publicView" class="wrap"><section class="hero"><div><div class="eyebrow">Lokasi strategis untuk bisnis Anda</div><h1>Temukan ruang usaha yang tepat di KM150.</h1><p>Jelajahi pilihan area komersial untuk disewa maupun dibeli. Lihat informasi unit, lokasi, foto, harga, dan ajukan pemesanan langsung.</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Properti →</button></div><div class="hero-box"><span class="eyebrow">Satu destinasi, banyak peluang</span><strong id="heroCount">Katalog properti</strong><span>Informasi unit diperbarui langsung dari pengelola.</span></div></section>
-<div class="section-head" id="catalog"><div><h2>Katalog properti</h2><p>Pilih unit sewa atau properti untuk dibeli.</p></div><div class="filters"><input class="control" id="search" placeholder="Cari nama / lokasi..." oninput="renderCatalog()"><select class="control" id="typeFilter" onchange="renderCatalog()"><option value="">Semua transaksi</option><option value="rent">Disewakan</option><option value="sale">Dijual</option></select><select class="control" id="availabilityFilter" onchange="renderCatalog()"><option value="">Semua status</option><option value="available">Tersedia</option><option value="unavailable">Tidak tersedia</option></select></div></div><div class="grid" id="catalogGrid"><div class="empty">Menghubungkan katalog...</div></div><section id="myBookings" class="hidden"><div class="section-head"><div><h2>Booking saya</h2><p>Pantau status pengajuan pemesanan Anda.</p></div></div><div class="panel"><table class="table"><thead><tr><th>Properti</th><th>Transaksi</th><th>Tanggal</th><th>Estimasi</th><th>Status</th></tr></thead><tbody id="myBookingRows"></tbody></table></div></section><div class="footer">© KM150 Business Hub · Informasi dan ketersediaan mengikuti data pengelola.</div></main>
-<section id="authView" class="wrap hidden"><div class="auth"><h2 id="authTitle">Masuk ke akun</h2><p class="muted" id="authDesc">Masuk untuk mengajukan pemesanan dan melihat status booking.</p><div class="form" style="grid-template-columns:1fr"><div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email"></div><div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password"></div><div class="field hidden" id="nameField"><label>Nama lengkap</label><input id="authName"></div></div><div class="note">Pelanggan dapat membuat akun sendiri. Akun admin hanya diaktifkan oleh pemilik aplikasi.</div><button class="btn" style="width:100%" onclick="submitAuth()" id="authSubmit">Masuk</button><p style="text-align:center;font-size:13px"><a href="#" onclick="toggleAuthMode();return false" id="authToggle">Belum punya akun? Daftar pelanggan</a></p><button class="btn alt" style="width:100%" onclick="showPublic()">Kembali ke katalog</button></div></section>
-<section id="adminView" class="dashboard hidden"><aside class="side"><h3>Workspace admin</h3><button class="active" data-tab="overview" onclick="adminTab('overview',this)">▦ Ringkasan</button><button data-tab="properties" onclick="adminTab('properties',this)">▤ Kelola properti</button><button data-tab="bookings" onclick="adminTab('bookings',this)">▣ Pemesanan</button><button onclick="showPublic()">↗ Lihat katalog publik</button></aside><div class="adminmain"><div class="adminhead"><div><h1 id="adminTitle">Ringkasan</h1><p class="muted">Kelola inventaris dan permintaan pelanggan.</p></div><button class="btn alt" onclick="logout()">Keluar</button></div><div id="adminContent"></div></div></section>
-<div id="propertyModal" class="modal hidden"><div class="dialog"><h2 id="propertyModalTitle">Tambah properti</h2><p class="muted">Informasi ini akan tampil pada katalog publik setelah disimpan.</p><form id="propertyForm" class="form"><input type="hidden" id="propertyId"><div class="field"><label>Nama properti *</label><input id="pName" required></div><div class="field"><label>Kategori *</label><select id="pCategory"><option>Retail</option><option>Food & Beverage</option><option>Office</option><option>Area Komersial</option><option>Lahan</option></select></div><div class="field"><label>Jenis transaksi *</label><select id="pType"><option value="rent">Disewakan</option><option value="sale">Dijual</option><option value="both">Sewa & jual</option></select></div><div class="field"><label>Luas (m²)</label><input id="pArea" type="number" min="0"></div><div class="field"><label>Harga sewa per bulan (Rp)</label><input id="pRent" type="number" min="0"></div><div class="field"><label>Harga jual (Rp)</label><input id="pSale" type="number" min="0"></div><div class="field"><label>Status ketersediaan</label><select id="pAvailable"><option value="true">Tersedia</option><option value="false">Tidak tersedia</option></select></div><div class="field"><label>Lokasi / lantai</label><input id="pLocation" placeholder="Contoh: Area utama, lantai 1"></div><div class="field full"><label>Alamat / tautan Google Maps</label><input id="pAddress" placeholder="Alamat atau URL Google Maps"></div><div class="field full"><label>Deskripsi</label><textarea id="pDescription"></textarea></div><div class="field full"><label>Foto properti (maksimal 10 foto)</label><input id="pPhoto" type="file" accept="image/*" multiple><small class="muted">Foto dikompres di perangkat dan disimpan sebagai Base64 di Firestore. Format JPEG/WebP disarankan. Maksimal 10 foto per properti.</small><div id="photoManager" class="photo-manager"><span class="muted">Belum ada foto tersimpan.</span></div><small id="photoCount" class="muted">0/10 foto tersimpan</small></div></form><div class="modal-actions"><button class="btn alt" onclick="closePropertyModal()">Batal</button><button class="btn" onclick="saveProperty()" id="savePropertyBtn">Simpan properti</button></div></div></div>
-<div id="bookingModal" class="modal hidden"><div class="dialog"><h2>Ajukan pemesanan</h2><p class="muted" id="bookingPropertyName"></p><form class="form" id="bookingForm"><input type="hidden" id="bookingPropertyId"><div class="field"><label>Nama pemesan *</label><input id="bName" required></div><div class="field"><label>Nomor WhatsApp *</label><input id="bPhone" required></div><div class="field"><label>Email *</label><input id="bEmail" type="email" required></div><div class="field"><label>Jenis transaksi *</label><select id="bType"><option value="rent">Sewa</option><option value="sale">Beli</option></select></div><div class="field"><label>Tanggal mulai / rencana *</label><input id="bDate" type="date" required></div><div class="field" id="durationField"><label>Durasi sewa (bulan)</label><input id="bDuration" type="number" min="1" value="12"></div><div class="field full"><label>Catatan</label><textarea id="bNotes"></textarea></div></form><div class="note">Pengajuan akan berstatus menunggu verifikasi. Pengelola akan menghubungi Anda untuk konfirmasi ketersediaan dan langkah berikutnya.</div><div class="modal-actions"><button class="btn alt" onclick="closeBooking()">Batal</button><button class="btn" onclick="submitBooking()">Kirim pengajuan</button></div></div></div><div id="toast" class="toast hidden"></div>
-<script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,collection,doc,setDoc,addDoc,getDoc,updateDoc,deleteDoc,onSnapshot,query,where,orderBy,serverTimestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-// Isi konfigurasi Firebase dari Firebase Console > Project settings > Your apps.
-const firebaseConfig={apiKey:'AIzaSyBTDbgFcErNbBpr5Kxu08GA5mt1Z8iZ_b8',authDomain:'rest-area-km150-tolcipali.firebaseapp.com',projectId:'rest-area-km150-tolcipali',messagingSenderId:'784251858167',appId:'1:784251858167:web:852542ef5214748fadb7f2'};
-let app,auth,db,currentUser=null,currentRole='guest',properties=[],bookings=[],propertyPhotos=[],stopProperties=null,stopBookings=null,stopPhotos=null,authMode='login',photosToDelete=[];
-const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0)),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const configured=!firebaseConfig.apiKey.startsWith('GANTI_');
-function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-function subscribeProperties(){if(stopProperties)stopProperties();stopProperties=onSnapshot(query(collection(db,'properties'),orderBy('createdAt','desc')),snap=>{properties=snap.docs.map(d=>({id:d.id,...d.data()}));renderCatalog();if(!$('adminView').classList.contains('hidden'))adminTab(document.querySelector('.side button.active')?.dataset.tab||'overview');},e=>toast('Gagal memuat properti: '+e.message));if(stopPhotos)stopPhotos();stopPhotos=onSnapshot(collection(db,'property_photos'),snap=>{propertyPhotos=snap.docs.map(d=>({id:d.id,...d.data()}));renderCatalog();if(!$('propertyModal').classList.contains('hidden'))renderPhotoManager($('propertyId').value);},e=>toast('Gagal memuat foto: '+e.message));}
-function photosFor(propertyId){return propertyPhotos.filter(x=>x.propertyId===propertyId).sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0));}
-function renderPhotoManager(propertyId){let photos=photosFor(propertyId).filter(x=>!photosToDelete.includes(x.id));let selected=[...($('pPhoto').files||[])];$('photoManager').innerHTML=photos.map(ph=>`<div class="photo-thumb"><img src="${ph.imageBase64}" alt="Foto properti"><button type="button" title="Hapus foto" onclick="markPhotoDelete('${ph.id}')">×</button></div>`).join('')||'<span class="muted">Belum ada foto tersimpan.</span>';$('photoCount').textContent=`${photos.length} foto tersimpan · ${selected.length} foto baru dipilih · maksimal 10`;let remaining=10-photos.length; $('pPhoto').disabled=remaining<=0;$('pPhoto').title=remaining<=0?'Hapus foto lama untuk menambahkan foto baru':`Anda dapat menambahkan ${remaining} foto lagi`; }
-window.markPhotoDelete=id=>{if(!photosToDelete.includes(id))photosToDelete.push(id);renderPhotoManager($('propertyId').value)};
-$('pPhoto').addEventListener('change',()=>renderPhotoManager($('propertyId').value));
-async function compressImage(file){if(!file.type.startsWith('image/'))throw Error('File yang dipilih harus berupa gambar.');let bitmap=await createImageBitmap(file);let maxSide=1280,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height)),w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;let ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(bitmap,0,0,w,h);bitmap.close?.();let quality=.78,data=canvas.toDataURL('image/webp',quality);while(data.length>220000&&quality>.42){quality-=.08;data=canvas.toDataURL('image/webp',quality);}if(data.length>260000)throw Error(`Foto ${file.name} masih terlalu besar setelah kompresi. Pilih foto lain dengan resolusi lebih kecil.`);return data;}
-function subscribeBookings(){if(stopBookings)stopBookings();if(currentRole==='admin'){ $('myBookings').classList.add('hidden');stopBookings=onSnapshot(query(collection(db,'bookings'),orderBy('createdAt','desc')),s=>{bookings=s.docs.map(d=>({id:d.id,...d.data()}));if(!$('adminView').classList.contains('hidden')&&document.querySelector('.side button.active')?.dataset.tab==='bookings')renderBookings();if(!$('adminView').classList.contains('hidden'))renderOverview();});}else if(currentUser){$('myBookings').classList.remove('hidden');stopBookings=onSnapshot(query(collection(db,'bookings'),where('customerId','==',currentUser.uid)),s=>{bookings=s.docs.map(d=>({id:d.id,...d.data()}));renderCustomerBookings();});}else{$('myBookings').classList.add('hidden');}}
-function renderCustomerBookings(){$('myBookingRows').innerHTML=bookings.length?bookings.map(b=>`<tr><td><b>${esc(b.propertyName)}</b></td><td>${b.transactionType==='rent'?'Sewa':'Beli'}</td><td>${esc(b.startDate||'-')}</td><td>${money(b.totalEstimate)}</td><td><span class="chip ${b.status==='approved'?'green':b.status==='rejected'?'gold':''}">${esc(({pending:'Menunggu verifikasi',approved:'Disetujui',rejected:'Ditolak',completed:'Selesai'})[b.status]||b.status)}</span></td></tr>`).join(''):'<tr><td colspan="5">Anda belum memiliki pengajuan booking.</td></tr>';}
-function renderCatalog(){let q=$('search').value.toLowerCase(),type=$('typeFilter').value,av=$('availabilityFilter').value;let list=properties.filter(p=>(!q||`${p.name} ${p.location} ${p.address}`.toLowerCase().includes(q))&&(!type||p.transactionType===type||p.transactionType==='both')&&(!av||(av==='available'?p.available!==false:p.available===false)));$('heroCount').textContent=properties.length+' properti terdaftar';$('catalogGrid').innerHTML=list.length?list.map(p=>{let gallery=photosFor(p.id),cover=gallery[0]?.imageBase64;return `<article class="property"><div class="photo">${cover?`<img src="${cover}" alt="${esc(p.name)}">`:'⌂'}</div>${gallery.length>1?`<div class="photo-strip">${gallery.slice(1).map((ph,i)=>`<img src="${ph.imageBase64}" alt="Foto ${i+2} ${esc(p.name)}" loading="lazy">`).join('')}</div>`:''}<div class="property-body"><div class="chips"><span class="chip">${p.category||'Properti'}</span><span class="chip ${p.available===false?'gold':'green'}">${p.available===false?'Tidak tersedia':'Tersedia'}</span><span class="chip">${p.transactionType==='both'?'Sewa & jual':p.transactionType==='sale'?'Dijual':'Disewakan'}</span></div><h3>${esc(p.name)}</h3><p class="muted">${esc(p.area||'-')} m² · ${esc(p.location||'Lokasi belum diisi')}</p><p>${esc(p.description||'Informasi properti dari pengelola.')}</p><div class="price">${p.transactionType!=='sale'?money(p.rentPrice)+' <small>/ bulan</small>':''}${p.transactionType==='both'?'<br>':''}${p.transactionType!=='rent'?money(p.salePrice)+' <small>/ harga jual</small>':''}</div><div class="property-foot"><small class="muted">${p.address?`<a href="${esc(p.address)}" target="_blank" rel="noopener">Lihat lokasi ↗</a>`:'Detail lokasi tersedia'}</small><button class="btn" ${p.available===false?'disabled':''} onclick="openBooking('${p.id}')">Ajukan</button></div></div></article>`}).join(''):'<div class="empty">Belum ada properti yang sesuai. Silakan ubah filter atau cek kembali nanti.</div>';}
-window.renderCatalog=renderCatalog;
-window.openAuth=()=>{if(!configured){toast('Konfigurasi Firebase belum diisi. Lihat README.');return}$('publicView').classList.add('hidden');$('adminView').classList.add('hidden');$('authView').classList.remove('hidden');};window.showPublic=()=>{$('publicView').classList.remove('hidden');$('authView').classList.add('hidden');$('adminView').classList.add('hidden');};window.toggleAuthMode=()=>{authMode=authMode==='login'?'register':'login';$('authTitle').textContent=authMode==='login'?'Masuk ke akun':'Daftar akun pelanggan';$('authDesc').textContent=authMode==='login'?'Masuk untuk mengajukan pemesanan dan melihat status booking.':'Buat akun pelanggan untuk mengajukan pemesanan.';$('nameField').classList.toggle('hidden',authMode==='login');$('authSubmit').textContent=authMode==='login'?'Masuk':'Daftar';$('authToggle').textContent=authMode==='login'?'Belum punya akun? Daftar pelanggan':'Sudah punya akun? Masuk';};
-window.submitAuth=async()=>{try{let email=$('authEmail').value.trim(),password=$('authPassword').value;if(authMode==='register'){let c=await createUserWithEmailAndPassword(auth,email,password);let name=$('authName').value.trim();if(name)await updateProfile(c.user,{displayName:name});await setDoc(doc(db,'users',c.user.uid),{displayName:name,email,role:'customer',createdAt:serverTimestamp()});}else await signInWithEmailAndPassword(auth,email,password);}catch(e){toast(e.message)}};window.logout=()=>signOut(auth);window.openBooking=id=>{if(!currentUser){toast('Silakan masuk atau daftar sebagai pelanggan untuk booking.');openAuth();return}let p=properties.find(x=>x.id===id);if(!p||p.available===false)return;$('bookingPropertyId').value=id;$('bookingPropertyName').textContent=p.name;$('bName').value=currentUser.displayName||'';$('bEmail').value=currentUser.email||'';$('bType').innerHTML=(p.transactionType==='both'?'<option value="rent">Sewa</option><option value="sale">Beli</option>':p.transactionType==='sale'?'<option value="sale">Beli</option>':'<option value="rent">Sewa</option>');$('durationField').classList.toggle('hidden',$('bType').value==='sale');$('bType').onchange=()=>$('durationField').classList.toggle('hidden',$('bType').value==='sale');$('bookingModal').classList.remove('hidden')};window.closeBooking=()=>$('bookingModal').classList.add('hidden');
-window.submitBooking=async()=>{try{let form=$('bookingForm');if(!form.reportValidity())return;let p=properties.find(x=>x.id===$('bookingPropertyId').value),type=$('bType').value;if(!p||p.available===false)throw Error('Properti tidak tersedia.');let duration=type==='rent'?Math.max(1,Number($('bDuration').value)||1):0,price=type==='rent'?Number(p.rentPrice||0)*duration:Number(p.salePrice||0);await addDoc(collection(db,'bookings'),{propertyId:p.id,propertyName:p.name,customerId:currentUser.uid,customerName:$('bName').value.trim(),phone:$('bPhone').value.trim(),email:$('bEmail').value.trim(),transactionType:type,startDate:$('bDate').value,duration,totalEstimate:price,notes:$('bNotes').value,status:'pending',createdAt:serverTimestamp()});closeBooking();toast('Pengajuan terkirim. Pengelola akan meninjau booking Anda.');}catch(e){toast(e.message)}};
-window.openAdmin=()=>{if(currentRole!=='admin'){toast('Akses admin tidak tersedia.');return}$('publicView').classList.add('hidden');$('authView').classList.add('hidden');$('adminView').classList.remove('hidden');adminTab('overview')};window.adminTab=(tab,btn)=>{document.querySelectorAll('.side button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('adminTitle').textContent=tab==='overview'?'Ringkasan':tab==='properties'?'Kelola properti':'Pemesanan';if(tab==='overview')renderOverview();if(tab==='properties')renderProperties();if(tab==='bookings')renderBookings()};
-function renderOverview(){$('adminContent').innerHTML=`<div class="stats"><div class="stat"><small>Total properti</small><strong>${properties.length}</strong></div><div class="stat"><small>Properti tersedia</small><strong>${properties.filter(p=>p.available!==false).length}</strong></div><div class="stat"><small>Pengajuan booking</small><strong>${bookings.length}</strong></div><div class="stat"><small>Menunggu tinjauan</small><strong>${bookings.filter(b=>b.status==='pending').length}</strong></div></div><div class="panel"><h3>Aktivitas terbaru</h3><p class="muted">Gunakan menu Kelola Properti untuk memperbarui katalog dan menu Pemesanan untuk memproses permintaan pelanggan.</p><button class="btn" onclick="adminTab('properties')">Kelola properti</button></div>`}
-function renderProperties(){$('adminContent').innerHTML=`<div class="panel"><div class="adminhead"><div><h3>Inventaris properti</h3><small class="muted">Perubahan tersinkron ke katalog pelanggan.</small></div><button class="btn" onclick="openPropertyModal()">+ Tambah properti</button></div><table class="table"><thead><tr><th>Properti</th><th>Transaksi</th><th>Harga sewa</th><th>Harga jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${properties.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.location||'')}</small></td><td>${p.transactionType}</td><td>${money(p.rentPrice)}</td><td>${money(p.salePrice)}</td><td>${p.available===false?'Tidak tersedia':'Tersedia'}</td><td><button class="btn alt" onclick="editProperty('${p.id}')">Edit</button> <button class="btn danger" onclick="removeProperty('${p.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada properti.</td></tr>'}</tbody></table></div>`}
-function renderBookings(){$('adminContent').innerHTML=`<div class="panel"><h3>Daftar pemesanan pelanggan</h3><table class="table"><thead><tr><th>Pelanggan</th><th>Properti</th><th>Transaksi</th><th>Estimasi</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${bookings.map(b=>`<tr><td><b>${esc(b.customerName)}</b><br><small>${esc(b.phone)}</small></td><td>${esc(b.propertyName)}</td><td>${b.transactionType==='rent'?'Sewa':'Beli'}</td><td>${money(b.totalEstimate)}</td><td>${esc(b.startDate)}</td><td>${esc(b.status)}</td><td><select class="control" style="min-width:130px" onchange="updateBookingStatus('${b.id}',this.value)"><option value="pending" ${b.status==='pending'?'selected':''}>Menunggu</option><option value="approved" ${b.status==='approved'?'selected':''}>Disetujui</option><option value="rejected" ${b.status==='rejected'?'selected':''}>Ditolak</option><option value="completed" ${b.status==='completed'?'selected':''}>Selesai</option></select></td></tr>`).join('')||'<tr><td colspan="7">Belum ada pengajuan booking.</td></tr>'}</tbody></table></div>`}
-window.updateBookingStatus=async(id,status)=>{try{await updateDoc(doc(db,'bookings',id),{status,updatedAt:serverTimestamp()});if(status==='approved'){let b=bookings.find(x=>x.id===id);if(b?.transactionType==='sale')await updateDoc(doc(db,'properties',b.propertyId),{available:false,updatedAt:serverTimestamp()});}toast('Status booking diperbarui.');}catch(e){toast(e.message)}};
-window.openPropertyModal=(p=null)=>{$('propertyForm').reset();photosToDelete=[];$('propertyId').value=p?.id||'';$('propertyModalTitle').textContent=p?'Edit properti':'Tambah properti';if(p){$('pName').value=p.name||'';$('pCategory').value=p.category||'Retail';$('pType').value=p.transactionType||'rent';$('pArea').value=p.area||'';$('pRent').value=p.rentPrice||'';$('pSale').value=p.salePrice||'';$('pAvailable').value=String(p.available!==false);$('pLocation').value=p.location||'';$('pAddress').value=p.address||'';$('pDescription').value=p.description||'';}$('pPhoto').disabled=false;$('propertyModal').classList.remove('hidden');renderPhotoManager(p?.id||'')};window.closePropertyModal=()=>$('propertyModal').classList.add('hidden');window.editProperty=id=>openPropertyModal(properties.find(p=>p.id===id));
-window.saveProperty=async()=>{let btn=$('savePropertyBtn');try{if(!$('propertyForm').reportValidity())return;let name=$('pName').value.trim();if(!name)throw Error('Nama properti wajib diisi.');let id=$('propertyId').value,selected=[...($('pPhoto').files||[])],current=photosFor(id).filter(x=>!photosToDelete.includes(x.id));if(current.length+selected.length>10)throw Error(`Maksimal 10 foto per properti. Saat ini ${current.length} foto tersimpan.`);btn.disabled=true;btn.textContent='Menyimpan...';let payload={name,category:$('pCategory').value,transactionType:$('pType').value,area:Number($('pArea').value||0),rentPrice:Number($('pRent').value||0),salePrice:Number($('pSale').value||0),available:$('pAvailable').value==='true',location:$('pLocation').value.trim(),address:$('pAddress').value.trim(),description:$('pDescription').value.trim(),updatedAt:serverTimestamp()};if(id)await updateDoc(doc(db,'properties',id),payload);else{payload.createdAt=serverTimestamp();let created=await addDoc(collection(db,'properties'),payload);id=created.id;$('propertyId').value=id;}for(const photoId of photosToDelete)await deleteDoc(doc(db,'property_photos',photoId));for(let i=0;i<selected.length;i++){let imageBase64=await compressImage(selected[i]);await addDoc(collection(db,'property_photos'),{propertyId:id,imageBase64,mimeType:'image/webp',sortOrder:current.length+i,createdAt:serverTimestamp()});}photosToDelete=[];closePropertyModal();toast('Properti dan foto berhasil disimpan ke Firestore.');}catch(e){toast(e.message||'Gagal menyimpan data.')}finally{btn.disabled=false;btn.textContent='Simpan properti'}};window.removeProperty=async id=>{if(!confirm('Hapus properti dan seluruh fotonya dari katalog?'))return;try{let pics=photosFor(id);for(const ph of pics)await deleteDoc(doc(db,'property_photos',ph.id));await deleteDoc(doc(db,'properties',id));toast('Properti dan foto dihapus.')}catch(e){toast(e.message)}};
-if(configured){
-  // Firebase harus diinisialisasi SEBELUM auth listener dipasang.
-  app=initializeApp(firebaseConfig);
-  auth=getAuth(app);
-  db=getFirestore(app);
-  subscribeProperties();
+<!DOCTYPE html>
+<html lang="id">
 
-  onAuthStateChanged(auth,async user=>{
-    currentUser=user;
-    currentRole='guest';
-    try{
-      if(user){
-        let snap=await getDoc(doc(db,'users',user.uid));
-        currentRole=snap.exists()?snap.data().role:'customer';
-        $('userLabel').textContent=user.displayName||user.email;
-        $('loginBtn').classList.add('hidden');
-        $('logoutBtn').classList.remove('hidden');
-        $('adminBtn').classList.toggle('hidden',currentRole!=='admin');
-        subscribeBookings();
-      }else{
-        $('userLabel').textContent='';
-        $('loginBtn').classList.remove('hidden');
-        $('logoutBtn').classList.add('hidden');
-        $('adminBtn').classList.add('hidden');
-        if(stopBookings)stopBookings();
-        bookings=[];
-        currentRole='guest';
-      }
-      showPublic();
-    }catch(e){
-      console.error('Gagal memeriksa sesi/role pengguna:',e);
-      toast('Gagal memeriksa akun: '+e.message);
-    }
-  });
-}else{
-  $('catalogGrid').innerHTML='<div class="empty"><b>Firebase belum dikonfigurasi.</b><br>Isi firebaseConfig di file ini mengikuti petunjuk README, lalu deploy melalui GitHub Pages.</div>';
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>REST AREA KM150 TOL CIPALI ( MAJALENGKA ) | Portal Komersial</title>
+        <style>
+            :root {
+                --navy: #10264a;
+                --blue: #0875ed;
+                --gold: #ffbd16;
+                --ink: #15233d;
+                --muted: #68758b;
+                --bg: #f3f6fc;
+                --line: #e4eaf4;
+                --green: #10a66a;
+                --red: #dc4b55;
+                --purple: #8055c9
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                font-family: Inter, Segoe UI, Arial, sans-serif;
+                color: var(--ink)
+            }
+
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit
+            }
+
+            button {
+                cursor: pointer;
+                border: 0
+            }
+
+            .app {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 245px 1fr
+            }
+
+            .sidebar {
+                background: linear-gradient(180deg, #10284e, #091b36);
+                color: white;
+                padding: 22px 15px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px
+            }
+
+            .brand {
+                padding: 8px 10px 20px;
+                border-bottom: 1px solid #ffffff22
+            }
+
+            .brand-mark {
+                font-size: 30px;
+                color: var(--gold);
+                font-weight: 900;
+                letter-spacing: -2px
+            }
+
+            .brand strong {
+                display: block;
+                font-size: 18px;
+                line-height: 1.1
+            }
+
+            .brand small {
+                color: #b9c9e1
+            }
+
+            .nav {
+                display: grid;
+                gap: 6px
+            }
+
+            .nav button {
+                background: transparent;
+                color: #e7eef9;
+                text-align: left;
+                padding: 12px 13px;
+                border-radius: 9px;
+                font-weight: 600
+            }
+
+            .nav button:hover,
+            .nav button.active {
+                background: #0875ed;
+                color: white
+            }
+
+            .nav button span {
+                display: inline-block;
+                width: 27px
+            }
+
+            .side-note {
+                margin-top: auto;
+                background: #ffffff12;
+                border: 1px solid #ffffff22;
+                padding: 14px;
+                border-radius: 12px;
+                font-size: 12px;
+                line-height: 1.5;
+                color: #d9e5f7
+            }
+
+            main {
+                min-width: 0;
+                padding: 22px 25px 34px
+            }
+
+            .topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 18px
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+                margin: 0;
+                color: #10264a
+            }
+
+            .topbar p {
+                margin: 4px 0 0;
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            .user {
+                font-size: 13px;
+                background: white;
+                border: 1px solid var(--line);
+                padding: 10px 13px;
+                border-radius: 30px
+            }
+
+            .page {
+                display: none
+            }
+
+            .page.active {
+                display: block
+            }
+
+            .hero {
+                border-radius: 16px;
+                overflow: hidden;
+                min-height: 215px;
+                padding: 28px 32px;
+                color: white;
+                background: linear-gradient(90deg, #0c2146ed, #17385c9c 58%, #0a1d39aa), url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=80') center/cover;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px
+            }
+
+            .hero h2 {
+                font-size: clamp(27px, 4vw, 42px);
+                margin: 0 0 8px;
+                letter-spacing: -1px
+            }
+
+            .hero p {
+                margin: 0 0 20px;
+                color: #e9f0fc;
+                font-size: 16px
+            }
+
+            .hero-facts {
+                background: #081b38aa;
+                padding: 17px 20px;
+                border-radius: 12px;
+                min-width: 220px;
+                line-height: 2;
+                font-size: 13px
+            }
+
+            .btn {
+                background: var(--blue);
+                color: white;
+                padding: 11px 16px;
+                border-radius: 8px;
+                font-weight: 700
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                color: #15233d
+            }
+
+            .btn.light {
+                background: #edf4ff;
+                color: #075fc5
+            }
+
+            .btn.danger {
+                background: #fff0f0;
+                color: var(--red)
+            }
+
+            .btn.success {
+                background: var(--green)
+            }
+
+            .btn.small {
+                padding: 7px 10px;
+                font-size: 12px
+            }
+
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 13px;
+                margin: 17px 0
+            }
+
+            .stat,
+            .panel,
+            .unit-card {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 13px;
+                box-shadow: 0 3px 12px #18345b08
+            }
+
+            .stat {
+                padding: 16px
+            }
+
+            .stat label {
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+            .stat strong {
+                display: block;
+                font-size: 25px;
+                margin: 7px 0 3px
+            }
+
+            .stat small {
+                color: var(--green);
+                font-size: 11px
+            }
+
+            .grid-main {
+                display: grid;
+                grid-template-columns: 1.15fr 1fr .85fr;
+                gap: 14px
+            }
+
+            .panel {
+                padding: 17px;
+                min-width: 0
+            }
+
+            .panel h3 {
+                margin: 0 0 14px;
+                font-size: 16px
+            }
+
+            .panel h3 span {
+                color: var(--blue);
+                margin-right: 6px
+            }
+
+            .plan {
+                width: 100%;
+                background: #eaf2e8;
+                border-radius: 9px;
+                border: 1px solid #d9e5d7;
+                display: block
+            }
+
+            .legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                font-size: 11px;
+                color: var(--muted);
+                margin-top: 10px
+            }
+
+            .dot {
+                width: 9px;
+                height: 9px;
+                display: inline-block;
+                border-radius: 50%;
+                margin-right: 4px
+            }
+
+            .unit-list {
+                display: grid;
+                gap: 10px
+            }
+
+            .unit-mini {
+                display: flex;
+                gap: 11px;
+                border: 1px solid var(--line);
+                padding: 10px;
+                border-radius: 10px;
+                align-items: center
+            }
+
+            .unit-icon {
+                width: 57px;
+                height: 54px;
+                border-radius: 8px;
+                background: linear-gradient(145deg, #d8e9ff, #92bdf2);
+                display: grid;
+                place-items: center;
+                font-size: 23px
+            }
+
+            .unit-mini div:nth-child(2) {
+                flex: 1;
+                min-width: 0
+            }
+
+            .unit-mini strong {
+                font-size: 13px
+            }
+
+            .unit-mini small {
+                display: block;
+                color: var(--muted);
+                margin-top: 4px;
+                font-size: 11px
+            }
+
+            .price {
+                font-weight: 800;
+                color: #10264a;
+                font-size: 12px
+            }
+
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                padding: 9px 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 13px
+            }
+
+            .summary-line.total {
+                font-weight: 800;
+                font-size: 16px;
+                border: 0
+            }
+
+            .section-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin: 5px 0 15px
+            }
+
+            .section-head h2 {
+                margin: 0;
+                font-size: 22px
+            }
+
+            .muted {
+                color: var(--muted)
+            }
+
+            .toolbar {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-bottom: 14px
+            }
+
+            .field {
+                display: grid;
+                gap: 6px;
+                margin-bottom: 12px
+            }
+
+            .field label {
+                font-size: 12px;
+                font-weight: 700;
+                color: #45536b
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                width: 100%;
+                padding: 10px 11px;
+                border: 1px solid #dce4ef;
+                border-radius: 8px;
+                background: white;
+                outline: none
+            }
+
+            .field input:focus,
+            .field select:focus,
+            .field textarea:focus {
+                border-color: var(--blue);
+                box-shadow: 0 0 0 3px #0875ed18
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 13px
+            }
+
+            .wide {
+                grid-column: 1/-1
+            }
+
+            .table-wrap {
+                overflow: auto;
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 12px
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 650px
+            }
+
+            th,
+            td {
+                text-align: left;
+                padding: 12px 13px;
+                border-bottom: 1px solid var(--line);
+                font-size: 12px
+            }
+
+            th {
+                background: #f7f9fd;
+                color: #64728a;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: .04em
+            }
+
+            tr:last-child td {
+                border: 0
+            }
+
+            .pill {
+                display: inline-block;
+                padding: 4px 8px;
+                border-radius: 30px;
+                font-size: 10px;
+                font-weight: 800;
+                background: #edf3ff;
+                color: #1265c2
+            }
+
+            .pill.green {
+                background: #e8f8f0;
+                color: #07854f
+            }
+
+            .pill.orange {
+                background: #fff4df;
+                color: #a66a00
+            }
+
+            .pill.red {
+                background: #fff0f0;
+                color: #c63d48
+            }
+
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 13px
+            }
+
+            .unit-card {
+                padding: 14px
+            }
+
+            .unit-visual {
+                height: 150px;
+                border-radius: 9px;
+                background: linear-gradient(135deg, #cfe3fb, #7ba9d8);
+                display: grid;
+                place-items: center;
+                font-size: 36px;
+                margin-bottom: 12px
+            }
+
+            .unit-visual img {width:100%;height:100%;object-fit:cover}
+            .unit-visual img {width:100%;height:100%;object-fit:cover}
+            .photo-manager {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+            .photo-thumb {position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f4f7fb}
+            .photo-thumb img {width:100%;height:100%;object-fit:cover}
+            .photo-thumb button {position:absolute;right:4px;top:4px;border-radius:50%;width:24px;height:24px;background:#b42332;color:#fff;font-weight:800}
+            .admin-photo {width:52px;height:42px;object-fit:cover;border-radius:7px}
+            .unit-card h3 {
+                margin: 0 0 5px;
+                font-size: 15px
+            }
+
+            .unit-card p {
+                font-size: 12px;
+                color: var(--muted);
+                margin: 5px 0
+            }
+
+            .unit-card strong {
+                display: block;
+                margin: 10px 0
+            }
+
+            .checkout-box {
+                max-width: 820px;
+                margin: auto
+            }
+
+            .checkout-grid {
+                display: grid;
+                grid-template-columns: 1.2fr .8fr;
+                gap: 15px
+            }
+
+            .notice {
+                background: #fff8e6;
+                border: 1px solid #f3dfaa;
+                padding: 12px;
+                border-radius: 9px;
+                font-size: 12px;
+                color: #795b13;
+                line-height: 1.5
+            }
+
+            .actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-top: 12px
+            }
+
+            .empty {
+                padding: 30px;
+                text-align: center;
+                color: var(--muted)
+            }
+
+            .footer {
+                margin-top: 22px;
+                text-align: center;
+                color: #8995a8;
+                font-size: 11px
+            }
+
+            @media(max-width:1100px) {
+                .app {
+                    grid-template-columns: 205px 1fr
+                }
+
+                .grid-main {
+                    grid-template-columns: 1fr 1fr
+                }
+
+                .grid-main .panel:last-child {
+                    grid-column: 1/-1
+                }
+
+                .cards {
+                    grid-template-columns: repeat(2, 1fr)
+                }
+            }
+
+            @media(max-width:760px) {
+                .app {
+                    display: block
+                }
+
+                .sidebar {
+                    padding: 12px;
+                    gap: 10px
+                }
+
+                .brand {
+                    padding: 4px 8px 10px
+                }
+
+                .brand-mark {
+                    font-size: 22px
+                }
+
+                .nav {
+                    display: flex;
+                    overflow: auto
+                }
+
+                .nav button {
+                    white-space: nowrap;
+                    padding: 9px 11px;
+                    font-size: 12px
+                }
+
+                .nav button span {
+                    width: auto;
+                    margin-right: 5px
+                }
+
+                .side-note {
+                    display: none
+                }
+
+                main {
+                    padding: 15px
+                }
+
+                .topbar {
+                    align-items: flex-start
+                }
+
+                .topbar h1 {
+                    font-size: 19px
+                }
+
+                .user {
+                    display: none
+                }
+
+                .hero {
+                    padding: 22px;
+                    min-height: 220px;
+                    display: block
+                }
+
+                .hero-facts {
+                    margin-top: 16px;
+                    min-width: 0
+                }
+
+                .stats {
+                    grid-template-columns: 1fr 1fr
+                }
+
+                .grid-main,
+                .checkout-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .grid-main .panel:last-child {
+                    grid-column: auto
+                }
+
+                .cards {
+                    grid-template-columns: 1fr
+                }
+
+                .form-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .wide {
+                    grid-column: auto
+                }
+            }
+
+            .auth-gate {
+                position: fixed;
+                inset: 0;
+                z-index: 1000;
+                background: linear-gradient(135deg, #0c1d38ee, #153e68ee);
+                display: none;
+                place-items: center;
+                padding: 18px
+            }
+
+            .auth-gate.open { display: grid; }
+
+            .auth-card {
+                width: min(460px, 100%);
+                background: #fff;
+                border-radius: 22px;
+                padding: 30px;
+                box-shadow: 0 25px 90px #07162c70
+            }
+
+            .auth-close { float: right; border: 0; background: #edf2f8; color: #18345b; border-radius: 9px; padding: 7px 11px; cursor: pointer; font-weight: 700; }
+
+            .auth-card h2 {
+                margin: 0 0 8px;
+                color: #10264a
+            }
+
+            .auth-card p {
+                color: #68758b;
+                line-height: 1.6
+            }
+
+            .auth-card .field {
+                margin: 12px 0
+            }
+
+            .auth-card input {
+                width: 100%;
+                padding: 13px;
+                border: 1px solid #dce4ef;
+                border-radius: 10px
+            }
+
+            .auth-actions {
+                display: flex;
+                gap: 9px;
+                flex-wrap: wrap;
+                margin-top: 16px
+            }
+
+            .auth-status {
+                font-size: 12px;
+                color: #68758b;
+                margin-top: 12px
+            }
+
+            .top-account {
+                display: flex;
+                align-items: center;
+                gap: 9px
+            }
+
+            .top-account button {
+                border: 0;
+                border-radius: 9px;
+                padding: 9px 12px;
+                background: #eaf1fc;
+                color: #10264a;
+                font-weight: 700
+            }
+
+            .page.customer-hidden,
+            .nav button.customer-hidden {
+                display: none !important
+            }
+
+            .sync-indicator {
+                font-size: 11px;
+                color: #10a66a;
+                margin-left: 8px
+            }
+
+            .admin-tools {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin: 12px 0
+            }
+
+            @media(max-width:700px) {
+                .auth-card {
+                    padding: 22px
+                }
+
+                .top-account {
+                    font-size: 11px
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="auth-gate" id="authGate">
+            <div class="auth-card">
+                <button class="auth-close" type="button" id="authClose" aria-label="Tutup login">Tutup ✕</button>
+                <div style="clear:both"></div>
+                <div class="brand-mark" style="margin-bottom:15px">150</div>
+                <h2>REST AREA KM150</h2>
+                <p>Portal komersial resmi untuk pelanggan dan pengelola. Masuk untuk mengakses layanan pemesanan dan
+                    pengelolaan.</p>
+                <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="username"
+                        placeholder="nama@email.com"></div>
+                <div class="field"><label>Password</label><input id="authPassword" type="password"
+                        autocomplete="current-password" placeholder="Masukkan password"></div>
+                <div class="auth-actions"><button class="btn" id="authSubmit">Masuk</button><button class="btn light"
+                        id="authRegister">Daftar sebagai pelanggan</button></div>
+                <div class="auth-status" id="authMessage">Admin dikelola oleh pemilik melalui Firebase Authentication
+                    dan koleksi users.</div>
+            </div>
+        </div>
+        <div class="app">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">150</div><strong>REST AREA<br>KM150 TOL CIPALI<br>( MAJALENGKA
+                        )</strong><small>Portal Komersial & Penyewaan</small>
+                </div>
+                <nav class="nav" id="nav">
+                    <button class="active" data-page="landing"><span>⌂</span>Beranda</button>
+                    <button data-page="units"><span>▦</span>Unit & Fasilitas</button>
+                    <button data-page="propertyAdmin" id="propertyAdminNav" class="customer-hidden"><span>＋</span>Tambah Property</button>
+                    <button data-page="booking"><span>▣</span>Booking Online</button>
+                    <button data-page="checkout"><span>✓</span>Checkout</button>
+                    <button data-page="marketing"><span>➤</span>Marketing</button>
+                    <button data-page="accounting"><span>▤</span>Accounting</button>
+                    <button data-page="reports"><span>▥</span>Laporan</button>
+                </nav>
+                <div class="side-note"><b>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</b><br>Lokasi strategis untuk
+                    mengembangkan bisnis Anda.<br><br>☎ Layanan penyewaan<br>Senin–Minggu · 24 Jam</div>
+            </aside>
+            <main>
+                <div class="topbar">
+                    <div>
+                        <h1 id="pageTitle">REST AREA KM150 TOL CIPALI ( MAJALENGKA )</h1>
+                        <p id="pageSub">Solusi lokasi strategis untuk bisnis Anda</p>
+                    </div>
+                    <div class="top-account"><span class="user" id="sessionLabel">Belum masuk</span><span
+                            class="sync-indicator" id="syncState">● Menghubungkan database</span><button id="loginOpen"
+                            type="button">Masuk</button><button id="logoutNow" type="button"
+                            style="display:none">Keluar</button></div>
+                </div>
+
+                <section class="page active" id="landing">
+                    <div class="hero">
+                        <div>
+                            <span class="pill green">PORTAL RESMI REST AREA KM150</span>
+                            <h2>Temukan Lokasi Usaha Strategis di KM150 Tol Cipali</h2>
+                            <p>Lihat properti komersial yang tersedia untuk disewa atau dibeli. Informasi properti ditampilkan berdasarkan data yang dipublikasikan pengelola.</p>
+                            <button class="btn gold" onclick="showPage('units')">Jelajahi Properti →</button>
+                            <button class="btn light" style="margin-left:8px" onclick="showGate(true)">Login / Daftar</button>
+                        </div>
+                        <div class="hero-facts">📍 KM 150 Tol Cipali · Majalengka<br>◷ Operasional 24 Jam<br>★ Area komersial & fasilitas usaha</div>
+                    </div>
+                    <div class="panel" style="margin-top:20px">
+                        <h3>Selamat Datang di Portal REST AREA KM150</h3>
+                        <p class="muted">Gunakan katalog untuk melihat properti yang tersedia. Untuk mengajukan booking dan memantau status pengajuan, silakan masuk atau daftar sebagai pelanggan.</p>
+                        <div class="admin-tools"><button class="btn" onclick="showPage('units')">Lihat Unit & Fasilitas</button><button class="btn light" onclick="showGate(true)">Masuk ke Akun</button></div>
+                    </div>
+                </section>
+
+                <section class="page" id="dashboard">
+                    <div class="hero">
+                        <div>
+                            <h2>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</h2>
+                            <p>Tempat terbaik untuk mengembangkan bisnis di jalur Tol Cipali.</p><button
+                                class="btn gold" onclick="showPage('booking')">Booking Sekarang →</button>
+                        </div>
+                        <div class="hero-facts">📍 KM 150 Tol Cipali<br>◷ Operasional 24 Jam<br>★ Area komersial &
+                            fasilitas lengkap</div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><label>Total Unit</label><strong id="statTotal">0</strong><small>Unit
+                                terdaftar</small></div>
+                        <div class="stat"><label>Unit Tersedia</label><strong id="statAvailable">0</strong><small>Siap
+                                disewakan</small></div>
+                        <div class="stat"><label>Booking Aktif</label><strong id="statBookings">0</strong><small>Data
+                                tersimpan di aplikasi</small></div>
+                        <div class="stat"><label>Nilai Booking</label><strong id="statRevenue">Rp 0</strong><small>Total
+                                nilai pemesanan</small></div>
+                    </div>
+                    <div class="grid-main">
+                        <div class="panel">
+                            <h3><span>⌖</span>Inventaris Properti Terdaftar</h3>
+                            <p class="muted">Daftar dan jumlah properti di bawah ini bersumber langsung dari koleksi <b>properties</b> pada Firestore, bukan denah atau unit contoh.</p>
+                            <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                                <div class="stat"><label>Properti sewa</label><strong id="dashRentCount">0</strong></div>
+                                <div class="stat"><label>Properti dijual</label><strong id="dashSaleCount">0</strong></div>
+                            </div>
+                            <div class="notice">Properti baru akan tampil otomatis setelah admin menyimpannya melalui menu Kelola Properti.</div>
+                        </div>
+                        <div class="panel">
+                            <h3><span>▣</span>Pilihan Unit</h3>
+                            <div class="unit-list" id="featuredUnits"></div><button class="btn light"
+                                style="width:100%;margin-top:12px" onclick="showPage('units')">Lihat Semua Unit
+                                →</button>
+                        </div>
+                        <div class="panel">
+                            <h3><span>🛒</span>Ringkasan Booking</h3>
+                            <div id="dashboardSummary">
+                                <p class="muted" style="font-size:13px">Belum ada pemesanan. Pilih unit untuk memulai
+                                    booking.</p>
+                            </div><button class="btn" style="width:100%;margin-top:12px"
+                                onclick="showPage('booking')">Mulai Booking</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page" id="units">
+                    <div class="section-head">
+                        <div>
+                            <h2>Unit & Fasilitas</h2>
+                            <div class="muted">Pilih ruang usaha yang sesuai kebutuhan bisnis Anda.</div>
+                        </div>
+                    </div>
+                    <div class="toolbar"><input id="unitSearch" placeholder="Cari nama unit..." oninput="renderUnits()"
+                            style="padding:10px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:180px"><select
+                            id="unitFilter" onchange="renderUnits()"
+                            style="padding:10px;border:1px solid var(--line);border-radius:8px">
+                            <option value="">Semua kategori</option>
+                            <option>Ruko</option>
+                            <option>Food & Beverage</option>
+                            <option>Office</option>
+                            <option>Retail</option>
+                            <option>Area Komersial</option>
+                            <option>Lahan</option>
+                        </select></div>
+                    <div class="cards" id="unitCards"></div>
+                </section>
+
+                <section class="page" id="propertyAdmin">
+                    <div class="section-head">
+                        <div><h2>Kelola Properti</h2><div class="muted">Tambah, ubah, publikasikan, atau hapus properti sewa dan jual.</div></div>
+                    </div>
+                    <div class="panel">
+                        <h3 id="propertyFormTitle">Tambah Property Baru</h3>
+                        <form id="adminPropertyForm">
+                            <input type="hidden" id="adminPropertyId">
+                            <div class="form-grid">
+                                <div class="field"><label>Nama properti *</label><input id="apName" required></div>
+                                <div class="field"><label>Kategori *</label><select id="apCategory"><option>Ruko</option><option>Retail</option><option>Food & Beverage</option><option>Office</option><option>Area Komersial</option><option>Lahan</option></select></div>
+                                <div class="field"><label>Jenis transaksi *</label><select id="apType"><option value="rent">Disewakan</option><option value="sale">Dijual</option><option value="both">Sewa & Jual</option></select></div>
+                                <div class="field"><label>Luas (m²)</label><input id="apArea" type="number" min="0"></div>
+                                <div class="field"><label>Harga sewa per bulan (Rp)</label><input id="apRent" type="number" min="0"></div>
+                                <div class="field"><label>Harga jual (Rp)</label><input id="apSale" type="number" min="0"></div>
+                                <div class="field"><label>Status</label><select id="apAvailable"><option value="true">Tersedia</option><option value="false">Tidak tersedia</option></select></div>
+                                <div class="field"><label>Lokasi / lantai</label><input id="apLocation" placeholder="Contoh: Area utama, lantai 1"></div>
+                                <div class="field wide"><label>Alamat / tautan Google Maps</label><input id="apAddress"></div>
+                                <div class="field wide"><label>Deskripsi</label><textarea id="apDescription"></textarea></div>
+                                <div class="field wide"><label>Foto properti (maksimal 10 foto)</label><input id="apPhotos" type="file" accept="image/*" multiple><small class="muted">Foto akan dikompres, diunggah ke Firebase Storage, dan URL-nya disimpan di Firestore. Maksimal 10 foto per properti.</small><div id="adminPhotoPreview" class="photo-manager"></div><small id="adminPhotoCount" class="muted">0/10 foto</small></div>
+                            </div>
+                            <div class="actions"><button class="btn" type="submit" id="apSaveBtn">Simpan Properti</button><button class="btn light" type="button" onclick="resetAdminPropertyForm()">Bersihkan Form</button></div>
+                        </form>
+                    </div>
+                    <div class="panel">
+                        <h3>Daftar Properti</h3>
+                        <div class="table-wrap"><table><thead><tr><th>Foto</th><th>Nama Properti</th><th>Transaksi</th><th>Harga Sewa</th><th>Harga Jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminPropertyRows"><tr><td colspan="7">Memuat data...</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="booking">
+                    <div class="section-head">
+                        <div>
+                            <h2>Booking Online</h2>
+                            <div class="muted">Isi data calon penyewa dan pilih periode sewa.</div>
+                        </div>
+                    </div>
+                    <div class="checkout-box panel">
+                        <form id="bookingForm">
+                            <div class="form-grid">
+                                <div class="field"><label>Nama lengkap / perusahaan *</label><input id="customer"
+                                        required placeholder="Nama penyewa"></div>
+                                <div class="field"><label>No. WhatsApp *</label><input id="phone" required
+                                        placeholder="08xxxxxxxxxx"></div>
+                                <div class="field"><label>Email</label><input id="email" type="email"
+                                        placeholder="nama@email.com"></div>
+                                <div class="field"><label>Unit yang dipilih *</label><select id="unitSelect"
+                                        required></select></div>
+                                <div class="field"><label>Jenis transaksi</label><select id="bookingType"><option value="rent">Sewa</option><option value="sale">Beli</option></select></div>
+                                <div class="field"><label>Tanggal mulai / rencana *</label><input id="startDate" type="date"
+                                        required></div>
+                                <div class="field" id="durationField"><label>Durasi sewa (bulan) *</label><input id="duration"
+                                        type="number" min="1" value="12" required oninput="updateEstimate()"></div>
+                                <div class="field"><label>Uang muka (%)</label><select id="dpPercent"
+                                        onchange="updateEstimate()">
+                                        <option value="30">30%</option>
+                                        <option value="50">50%</option>
+                                        <option value="100">100%</option>
+                                    </select></div>
+                                <div class="field"><label>Catatan kebutuhan usaha</label><input id="notes"
+                                        placeholder="Jenis usaha / kebutuhan khusus"></div>
+                            </div>
+                            <div class="notice">Dengan mengirim booking, data akan disimpan ke Firestore dan dapat ditinjau oleh pengelola.
+                                Booking ini belum menjadi kontrak sewa sampai diverifikasi oleh tim pengelola.</div>
+                            <div class="panel" style="margin-top:14px;background:#f8faff">
+                                <h3>Estimasi Biaya</h3>
+                                <div class="summary-line"><span>Harga sesuai jenis transaksi</span><b id="estMonthly">Rp 0</b></div>
+                                <div class="summary-line"><span>Durasi</span><b id="estDuration">12 bulan</b></div>
+                                <div class="summary-line"><span>Total transaksi</span><b id="estTotal">Rp 0</b>
+                                </div>
+                                <div class="summary-line total"><span>Uang muka</span><b id="estDP">Rp 0</b>
+                                </div>
+                            </div>
+                            <div class="actions"><button class="btn" type="submit">Simpan Booking & Lanjut Checkout
+                                    →</button><button class="btn light" type="reset">Reset</button></div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="page" id="checkout">
+                    <div class="section-head">
+                        <div>
+                            <h2>Checkout & Pembayaran</h2>
+                            <div class="muted">Periksa pesanan dan catat pembayaran penyewa.</div>
+                        </div>
+                    </div>
+                    <div class="checkout-box" id="checkoutContent">
+                        <div class="panel empty">Belum ada booking yang dipilih. Silakan buat booking terlebih dahulu.
+                        </div>
+                    </div>
+                </section>
+
+                <section class="page" id="marketing">
+                    <div class="section-head">
+                        <div>
+                            <h2>Marketing & CRM</h2>
+                            <div class="muted">Kelola prospek, tindak lanjut, dan konversi calon penyewa.</div>
+                        </div><button class="btn"
+                            onclick="document.getElementById('leadFormBox').scrollIntoView({behavior:'smooth'})">+
+                            Tambah Prospek</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><label>Total Prospek</label><strong id="leadCount">0</strong></div>
+                        <div class="stat"><label>Dalam Follow-up</label><strong id="leadFollow">0</strong></div>
+                        <div class="stat"><label>Berhasil Closing</label><strong id="leadWon">0</strong></div>
+                        <div class="stat"><label>Konversi</label><strong id="leadRate">0%</strong></div>
+                    </div>
+                    <div class="panel" id="leadFormBox">
+                        <h3>Tambah Prospek Baru</h3>
+                        <form id="leadForm" class="form-grid">
+                            <div class="field"><label>Nama calon penyewa *</label><input id="leadName" required></div>
+                            <div class="field"><label>Nomor WhatsApp *</label><input id="leadPhone" required></div>
+                            <div class="field"><label>Minat unit</label><select id="leadUnit"></select></div>
+                            <div class="field"><label>Status</label><select id="leadStatus">
+                                    <option>Prospek Baru</option>
+                                    <option>Follow-up</option>
+                                    <option>Negosiasi</option>
+                                    <option>Closing</option>
+                                    <option>Tidak Lanjut</option>
+                                </select></div>
+                            <div class="field wide"><label>Catatan follow-up</label><input id="leadNote"></div>
+                            <div class="wide"><button class="btn">Simpan Prospek</button></div>
+                        </form>
+                    </div>
+                    <div class="table-wrap" style="margin-top:15px">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>WhatsApp</th>
+                                    <th>Minat Unit</th>
+                                    <th>Status</th>
+                                    <th>Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="page" id="accounting">
+                    <div class="section-head">
+                        <div>
+                            <h2>Accounting & Keuangan</h2>
+                            <div class="muted">Pencatatan invoice, pembayaran, dan saldo tagihan.</div>
+                        </div><button class="btn light" onclick="exportCSV('bookings')">Export Booking CSV</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><label>Total Nilai Kontrak</label><strong id="accContract">Rp 0</strong></div>
+                        <div class="stat"><label>Kas Masuk</label><strong id="accPaid">Rp 0</strong></div>
+                        <div class="stat"><label>Sisa Tagihan</label><strong id="accDue">Rp 0</strong></div>
+                        <div class="stat"><label>Jumlah Invoice</label><strong id="accInvoices">0</strong></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Daftar Invoice & Pembayaran</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No. Invoice</th>
+                                        <th>Penyewa</th>
+                                        <th>Unit</th>
+                                        <th>Total</th>
+                                        <th>Dibayar</th>
+                                        <th>Sisa</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoiceRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel" style="margin-top:15px"><h3>Riwayat Pembayaran (Audit)</h3><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>No. Booking</th><th>Nominal</th><th>Metode</th><th>Petugas</th></tr></thead><tbody id="paymentRows"><tr><td colspan="5">Belum ada pembayaran.</td></tr></tbody></table></div></div>
+                    <p class="notice" style="margin-top:13px">Catatan: modul accounting ini merupakan pencatatan
+                        operasional awal, bukan pengganti software akuntansi resmi atau laporan pajak. Integrasi
+                        bank/payment gateway memerlukan akun merchant dan backend.</p>
+                </section>
+
+                <section class="page" id="reports">
+                    <div class="section-head">
+                        <div>
+                            <h2>Laporan Manajemen</h2>
+                            <div class="muted">Ringkasan performa penyewaan berdasarkan data aplikasi.</div>
+                        </div><button class="btn" onclick="exportCSV('bookings')">Unduh Laporan CSV</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><label>Booking</label><strong id="repBooking">0</strong></div>
+                        <div class="stat"><label>Nilai Kontrak</label><strong id="repValue">Rp 0</strong></div>
+                        <div class="stat"><label>Pembayaran Masuk</label><strong id="repPaid">Rp 0</strong></div>
+                        <div class="stat"><label>Prospek Marketing</label><strong id="repLeads">0</strong></div>
+                    </div>
+                    <div class="panel">
+                        <h3>Rekap Booking</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Penyewa</th>
+                                        <th>Unit</th>
+                                        <th>Durasi</th>
+                                        <th>Nilai</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <div class="footer">© 2026 REST AREA KM150 TOL CIPALI ( MAJALENGKA ) · Portal pemasaran dan pengelolaan
+                    penyewaan · Sistem operasional terintegrasi</div>
+            </main>
+        </div>
+        <script type="module">
+import {initializeApp,getApps} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,collection,addDoc,updateDoc,deleteDoc,onSnapshot,query,where,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
+
+const firebaseConfig={apiKey:'AIzaSyBTDbgFcErNbBpr5Kxu08GA5mt1Z8iZ_b8',authDomain:'rest-area-km150-tolcipali.firebaseapp.com',projectId:'rest-area-km150-tolcipali',messagingSenderId:'784251858167',appId:'1:784251858167:web:852542ef5214748fadb7f2'};
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id);
+let user=null,role='guest',registerMode=false,currentBookingId=null;
+let properties=[],propertyPhotos=[],bookings=[],leads=[],payments=[];
+let unsubscribers=[],pendingPhotoDeletes=[];
+const money=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateValue=v=>v?.toDate?v.toDate():v?new Date(v):null;
+const dateText=v=>{const d=dateValue(v);return d&&!Number.isNaN(d.getTime())?d.toLocaleDateString('id-ID'):'—'};
+const statusLabel=s=>({'pending':'Menunggu','approved':'Disetujui','rejected':'Ditolak','completed':'Selesai'}[s]||s||'Menunggu');
+function syncBadge(t,ok=false){$('syncState').textContent='● '+t;$('syncState').style.color=ok?'#10a66a':'#d08a13'}
+function authMessage(t){$('authMessage').textContent=t}
+function showGate(show){$('authGate').classList.toggle('open',!!show)}
+function adminOnly(){if(role!=='admin'){alert('Fitur ini hanya dapat diakses oleh admin.');return false}return true}
+function photosFor(id){return propertyPhotos.filter(p=>p.propertyId===id).sort((a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0))}
+function normalizedProperty(p){return {...p,id:p.id,name:p.name||'Properti tanpa nama',category:p.category||'Area Komersial',area:Number(p.area||0),rentPrice:Number(p.rentPrice||p.price||0),salePrice:Number(p.salePrice||0),transactionType:p.transactionType||'rent',available:p.available!==false,location:p.location||p.floor||'',floor:p.floor||p.location||''}}
+function visibleProperties(){return properties.map(normalizedProperty)}
+function subscribe(collectionName,callback){const stop=onSnapshot(collection(db,collectionName),snap=>callback(snap.docs.map(d=>({id:d.id,...d.data()}))),err=>{console.error(collectionName,err);syncBadge('Gagal membaca '+collectionName+' · periksa Firestore Rules')});unsubscribers.push(stop)}
+function stopAll(){unsubscribers.forEach(f=>{try{f()}catch{}});unsubscribers=[]}
+function subscribeData(){stopAll();
+ subscribe('properties',rows=>{properties=rows.sort((a,b)=>(dateValue(b.createdAt)?.getTime()||0)-(dateValue(a.createdAt)?.getTime()||0));renderEverything();syncBadge('Data properti tersinkron',true)});
+ subscribe('property_photos',rows=>{propertyPhotos=rows;renderEverything()});
+ if(role==='admin'){
+  subscribe('bookings',rows=>{bookings=rows.sort((a,b)=>(dateValue(b.createdAt)?.getTime()||0)-(dateValue(a.createdAt)?.getTime()||0));renderEverything()});
+  subscribe('leads',rows=>{leads=rows.sort((a,b)=>(dateValue(b.createdAt)?.getTime()||0)-(dateValue(a.createdAt)?.getTime()||0));renderEverything()});
+  subscribe('payments',rows=>{payments=rows.sort((a,b)=>(dateValue(b.recordedAt)?.getTime()||0)-(dateValue(a.recordedAt)?.getTime()||0));renderEverything()});
+ }else if(user){const stop=onSnapshot(query(collection(db,'bookings'),where('customerId','==',user.uid)),snap=>{bookings=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(dateValue(b.createdAt)?.getTime()||0)-(dateValue(a.createdAt)?.getTime()||0));renderEverything()},err=>syncBadge('Gagal membaca booking pelanggan'));unsubscribers.push(stop);leads=[];payments=[];}
 }
-</script></body></html>
+function renderEverything(){renderUnits();renderPropertySelects();renderAdminProperties();renderDashboard();renderLeads();renderAccounting();renderReports();if($('checkout').classList.contains('active'))renderCheckout();}
+function renderPropertySelects(){const available=visibleProperties().filter(p=>p.available);const current=$('unitSelect').value; $('unitSelect').innerHTML='<option value="">Pilih properti</option>'+available.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.category)}</option>`).join('');if(available.some(p=>p.id===current))$('unitSelect').value=current;const leadCurrent=$('leadUnit').value;$('leadUnit').innerHTML='<option value="">Belum ditentukan</option>'+visibleProperties().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('leadUnit').value=leadCurrent;updateEstimate()}
+function categoryIcon(category){return category==='Office'?'🏢':category==='Food & Beverage'?'🍽️':category==='Retail'?'🏪':category==='Lahan'?'🌳':'🏬'}
+function propertyPrice(p){if(p.transactionType==='sale')return `${money(p.salePrice)} <small class="muted">/ harga jual</small>`;if(p.transactionType==='both')return `${money(p.rentPrice)} <small class="muted">/ bulan · harga sewa</small><br>${money(p.salePrice)} <small class="muted">/ harga jual</small>`;return `${money(p.rentPrice)} <small class="muted">/ bulan</small>`}
+function renderUnits(){const q=($('unitSearch')?.value||'').trim().toLowerCase(),cat=$('unitFilter')?.value||'';const list=visibleProperties().filter(p=>(!q||`${p.name} ${p.category} ${p.location} ${p.address} ${p.description}`.toLowerCase().includes(q))&&(!cat||p.category===cat));$('unitCards').innerHTML=list.map(p=>{const cover=photosFor(p.id)[0]?.imageUrl;return `<article class="unit-card"><div class="unit-visual">${cover?`<img src="${esc(cover)}" alt="${esc(p.name)}">`:categoryIcon(p.category)}</div><h3>${esc(p.name)}</h3><p>${esc(p.category)} · ${p.area} m² · ${esc(p.location||'Area KM150')}</p><p>${esc(p.description||'')}</p><span class="pill ${p.available?'green':'red'}">${p.available?'Tersedia':'Tidak tersedia'}</span><strong>${propertyPrice(p)}</strong><button class="btn" style="width:100%" ${!p.available?'disabled':''} onclick="selectUnit('${esc(p.id)}')">Ajukan Booking</button></article>`}).join('')||'<div class="empty">Belum ada properti yang dipublikasikan admin.</div>';}
+function selectUnit(id){const p=visibleProperties().find(x=>x.id===id);if(!p||!p.available)return;renderPropertySelects();$('unitSelect').value=id;const type=$('bookingType');type.innerHTML=p.transactionType==='both'?'<option value="rent">Sewa</option><option value="sale">Beli</option>':p.transactionType==='sale'?'<option value="sale">Beli</option>':'<option value="rent">Sewa</option>';updateEstimate();showPage('booking')}
+function chosen(){return visibleProperties().find(p=>p.id===$('unitSelect').value)||null}
+function updateEstimate(){const p=chosen();if(!p){$('estMonthly').textContent=money(0);$('estDuration').textContent='—';$('estTotal').textContent=money(0);$('estDP').textContent=money(0);$('durationField').style.display='none';return}const type=$('bookingType').value||'rent',duration=Math.max(1,Number($('duration').value)||1),price=type==='sale'?p.salePrice:p.rentPrice,total=type==='sale'?price:price*duration,pct=Number($('dpPercent').value||30);$('durationField').style.display=type==='sale'?'none':'grid';$('estMonthly').textContent=money(price);$('estDuration').textContent=type==='sale'?'Pembelian':duration+' bulan';$('estTotal').textContent=money(total);$('estDP').textContent=money(total*pct/100)}
+function showPage(id){if(role!=='admin'&&['dashboard','propertyAdmin','checkout','marketing','accounting','reports'].includes(id)){if(id==='checkout'&&user){}else{alert('Menu ini khusus admin/pengelola.');return}}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={landing:['REST AREA KM150 TOL CIPALI ( MAJALENGKA )','Portal properti komersial untuk pelanggan dan pengelola'],dashboard:['REST AREA KM150 TOL CIPALI ( MAJALENGKA )','Ringkasan operasional berdasarkan data Firestore'],units:['Unit & Fasilitas','Katalog properti yang tercatat di database'],propertyAdmin:['Kelola Properti','Tambah dan kelola properti sewa atau jual'],booking:['Booking Online','Ajukan pemesanan properti yang tersedia'],checkout:['Checkout & Pembayaran','Riwayat booking dan pencatatan pembayaran'],marketing:['Marketing & CRM','Kelola prospek dan tindak lanjut'],accounting:['Accounting & Keuangan','Invoice, pembayaran, dan piutang'],reports:['Laporan Manajemen','Rekap data aktual dari Firestore']};$('pageTitle').textContent=names[id]?.[0]||'REST AREA KM150';$('pageSub').textContent=names[id]?.[1]||'';if(id==='checkout')renderCheckout();if(id==='propertyAdmin')renderAdminProperties();window.scrollTo({top:0,behavior:'smooth'})}
+window.showPage=showPage;window.renderUnits=renderUnits;window.updateEstimate=updateEstimate;window.selectUnit=selectUnit;window.resetAdminPropertyForm=resetAdminPropertyForm;
+function renderDashboard(){const available=visibleProperties().filter(p=>p.available);const active=bookings.filter(b=>!['rejected','completed'].includes(b.status));$('statTotal').textContent=properties.length;$('statAvailable').textContent=available.length;$('dashRentCount').textContent=visibleProperties().filter(p=>['rent','both'].includes(p.transactionType)).length;$('dashSaleCount').textContent=visibleProperties().filter(p=>['sale','both'].includes(p.transactionType)).length;$('statBookings').textContent=bookings.length;$('statRevenue').textContent=money(bookings.reduce((s,b)=>s+Number(b.total||b.totalEstimate||0),0));$('featuredUnits').innerHTML=visibleProperties().slice(0,4).map(p=>`<div class="unit-mini"><div class="unit-icon">${categoryIcon(p.category)}</div><div><strong>${esc(p.name)}</strong><small>${p.area} m² · ${esc(p.location||'Area KM150')}</small><small class="price">${money(p.rentPrice||p.salePrice)}</small></div><button class="btn small" onclick="selectUnit('${esc(p.id)}')" ${!p.available?'disabled':''}>Pilih</button></div>`).join('')||'<p class="muted">Belum ada properti. Admin dapat menambahkan properti melalui menu Kelola Properti.</p>';$('dashboardSummary').innerHTML=bookings[0]?`<b>${esc(bookings[0].customerName||'Pelanggan')}</b><p class="muted">${esc(bookings[0].propertyName||bookings[0].unitName||'')}</p><div class="summary-line"><span>Nilai booking</span><b>${money(bookings[0].total||bookings[0].totalEstimate)}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(bookings[0].status))}</b></div>`:'<p class="muted">Belum ada pemesanan yang tercatat.</p>';}
+function renderAdminProperties(){const body=$('adminPropertyRows');if(!body)return;body.innerHTML=visibleProperties().map(p=>{const img=photosFor(p.id)[0]?.imageUrl;return `<tr><td>${img?`<img class="admin-photo" src="${esc(img)}" alt="">`:'—'}</td><td><b>${esc(p.name)}</b><br><small>${esc(p.location)}</small></td><td>${p.transactionType==='both'?'Sewa & Jual':p.transactionType==='sale'?'Dijual':'Disewakan'}</td><td>${money(p.rentPrice)}</td><td>${money(p.salePrice)}</td><td>${p.available?'Tersedia':'Tidak tersedia'}</td><td><button class="btn small light" onclick="editAdminProperty('${esc(p.id)}')">Edit</button> <button class="btn small danger" onclick="deleteAdminProperty('${esc(p.id)}')">Hapus</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Belum ada data properti di Firestore. Gunakan form di atas untuk menambahkan properti pertama.</td></tr>'}
+function adminPhotosFor(id){return photosFor(id)}
+function renderPhotoPreview(){const id=$('adminPropertyId').value,existing=photosFor(id).filter(x=>!pendingPhotoDeletes.includes(x.id)),selected=[...($('apPhotos').files||[])];$('adminPhotoPreview').innerHTML=existing.map(ph=>`<div class="photo-thumb"><img src="${esc(ph.imageUrl)}"><button type="button" onclick="markAdminPhotoDelete('${esc(ph.id)}')">×</button></div>`).join('')||'<span class="muted">Belum ada foto tersimpan.</span>';$('adminPhotoCount').textContent=`${existing.length} foto tersimpan · ${selected.length} foto baru dipilih · maksimal 10`}
+function resetAdminPropertyForm(){ $('adminPropertyForm').reset();$('adminPropertyId').value='';$('propertyFormTitle').textContent='Tambah Property Baru';pendingPhotoDeletes=[];renderPhotoPreview() }
+window.resetAdminPropertyForm=resetAdminPropertyForm;window.markAdminPhotoDelete=id=>{if(!pendingPhotoDeletes.includes(id))pendingPhotoDeletes.push(id);renderPhotoPreview()};
+window.editAdminProperty=id=>{if(!adminOnly())return;const p=visibleProperties().find(x=>x.id===id);if(!p)return;resetAdminPropertyForm();$('adminPropertyId').value=id;$('propertyFormTitle').textContent='Edit Properti';$('apName').value=p.name;$('apCategory').value=p.category;$('apType').value=p.transactionType;$('apArea').value=p.area;$('apRent').value=p.rentPrice;$('apSale').value=p.salePrice;$('apAvailable').value=String(p.available);$('apLocation').value=p.location;$('apAddress').value=p.address||'';$('apDescription').value=p.description||'';renderPhotoPreview();showPage('propertyAdmin')};
+async function compressImage(file){if(!file.type.startsWith('image/'))throw Error('File yang dipilih bukan gambar.');const bitmap=await createImageBitmap(file),max=1600,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Gagal mengompres foto.')),'image/webp',.82))}
+$('apPhotos').addEventListener('change',renderPhotoPreview);
+$('adminPropertyForm').addEventListener('submit',async e=>{e.preventDefault();if(!adminOnly()||!user)return;const btn=$('apSaveBtn'),id=$('adminPropertyId').value,selected=[...$('apPhotos').files],existing=photosFor(id).filter(x=>!pendingPhotoDeletes.includes(x.id));if(existing.length+selected.length>10){alert('Maksimal 10 foto untuk satu properti.');return}const payload={name:$('apName').value.trim(),category:$('apCategory').value,transactionType:$('apType').value,area:Number($('apArea').value||0),rentPrice:Number($('apRent').value||0),salePrice:Number($('apSale').value||0),available:$('apAvailable').value==='true',location:$('apLocation').value.trim(),floor:$('apLocation').value.trim(),address:$('apAddress').value.trim(),description:$('apDescription').value.trim(),updatedAt:serverTimestamp(),updatedBy:user.uid};if(!payload.name){alert('Nama properti wajib diisi.');return}if((payload.transactionType==='rent'||payload.transactionType==='both')&&payload.rentPrice<=0){alert('Harga sewa harus diisi lebih dari 0.');return}if((payload.transactionType==='sale'||payload.transactionType==='both')&&payload.salePrice<=0){alert('Harga jual harus diisi lebih dari 0.');return}btn.disabled=true;btn.textContent='Menyimpan data...';let propertyId=id;try{if(propertyId)await updateDoc(doc(db,'properties',propertyId),payload);else{const created=await addDoc(collection(db,'properties'),{...payload,createdAt:serverTimestamp(),createdBy:user.uid});propertyId=created.id;$('adminPropertyId').value=propertyId}
+ for(const photoId of pendingPhotoDeletes){const ph=propertyPhotos.find(x=>x.id===photoId);if(ph?.storagePath){try{await deleteObject(storageRef(storage,ph.storagePath))}catch(err){console.warn('File Storage tidak ditemukan atau sudah terhapus',err)}}await deleteDoc(doc(db,'property_photos',photoId))}
+ for(let i=0;i<selected.length;i++){const blob=await compressImage(selected[i]),path=`properties/${propertyId}/${Date.now()}_${i}.webp`,ref=storageRef(storage,path);await uploadBytes(ref,blob,{contentType:'image/webp'});const imageUrl=await getDownloadURL(ref);await addDoc(collection(db,'property_photos'),{propertyId,imageUrl,storagePath:path,mimeType:'image/webp',fileName:selected[i].name,sortOrder:existing.length+i,createdAt:serverTimestamp(),createdBy:user.uid})}
+ resetAdminPropertyForm();alert('Data properti berhasil disimpan ke Firestore. Foto tersimpan di Firebase Storage dan URL-nya tercatat di property_photos.');
+ }catch(err){console.error(err);alert('Gagal menyimpan properti: '+err.message)}finally{btn.disabled=false;btn.textContent='Simpan Properti'}});
+window.deleteAdminProperty=async id=>{if(!adminOnly()||!confirm('Hapus properti ini beserta semua foto? Riwayat booking tidak ikut dihapus.'))return;if(bookings.some(b=>b.propertyId===id||b.unitId===id)){alert('Properti memiliki riwayat booking. Ubah status menjadi Tidak tersedia agar riwayat transaksi tetap aman.');return}try{for(const ph of photosFor(id)){if(ph.storagePath){try{await deleteObject(storageRef(storage,ph.storagePath))}catch(e){console.warn(e)}}await deleteDoc(doc(db,'property_photos',ph.id))}await deleteDoc(doc(db,'properties',id));alert('Properti dan fotonya berhasil dihapus.')}catch(e){alert('Gagal menghapus properti: '+e.message)}};
+function renderCheckout(){const box=$('checkoutContent');if(!bookings.length){box.innerHTML='<div class="panel empty">Belum ada booking tersimpan di Firestore.</div>';return}const selected=bookings.find(b=>b.id===currentBookingId)||bookings[0];currentBookingId=selected.id;const total=Number(selected.total||selected.totalEstimate||0),paid=Number(selected.paid||0),due=Math.max(0,total-paid),isAdmin=role==='admin';box.innerHTML=`<div class="panel"><h3>Riwayat Booking</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Pelanggan</th><th>Properti</th><th>Transaksi</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${bookings.map(b=>`<tr><td>${esc(b.bookingCode||b.id)}</td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${b.transactionType==='sale'?'Beli':'Sewa'}</td><td>${money(b.total||b.totalEstimate)}</td><td>${role==='admin'?`<select class="control" onchange="updateBookingStatus('${esc(b.id)}',this.value)"><option value="Menunggu Pembayaran" ${b.status==='Menunggu Pembayaran'?'selected':''}>Menunggu</option><option value="Disetujui" ${b.status==='Disetujui'?'selected':''}>Disetujui</option><option value="Ditolak" ${b.status==='Ditolak'?'selected':''}>Ditolak</option><option value="Selesai" ${b.status==='Selesai'?'selected':''}>Selesai</option></select>`:esc(statusLabel(b.status))}</td><td><button class="btn small light" onclick="openCheckout('${esc(b.id)}')">Detail</button></td></tr>`).join('')}</tbody></table></div></div><div class="checkout-grid" style="margin-top:15px"><div class="panel"><h3>Detail Pemesanan</h3><div class="summary-line"><span>No. Booking</span><b>${esc(selected.bookingCode||selected.id)}</b></div><div class="summary-line"><span>Pelanggan</span><b>${esc(selected.customerName||'')}</b></div><div class="summary-line"><span>WhatsApp</span><b>${esc(selected.phone||'')}</b></div><div class="summary-line"><span>Properti</span><b>${esc(selected.propertyName||selected.unitName||'')}</b></div><div class="summary-line"><span>Rencana mulai</span><b>${esc(selected.startDate||'—')}</b></div><div class="summary-line"><span>Jenis transaksi</span><b>${selected.transactionType==='sale'?'Pembelian':'Sewa'}</b></div><div class="summary-line"><span>Durasi</span><b>${selected.transactionType==='sale'?'—':Number(selected.duration||0)+' bulan'}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(selected.status))}</b></div><div class="summary-line"><span>Catatan</span><b>${esc(selected.notes||'—')}</b></div></div><div class="panel"><h3>Ringkasan Tagihan</h3><div class="summary-line"><span>Total kontrak</span><b>${money(total)}</b></div><div class="summary-line"><span>Uang muka</span><b>${money(selected.dp)}</b></div><div class="summary-line"><span>Sudah dibayar</span><b>${money(paid)}</b></div><div class="summary-line total"><span>Sisa tagihan</span><b>${money(due)}</b></div>${isAdmin?`<div class="field"><label>Nominal pembayaran dicatat</label><input id="paymentAmount" type="number" min="1" max="${due}" value="${Math.min(due,Number(selected.dp||0))}" ${due<=0?'disabled':''}></div><div class="field"><label>Metode pembayaran</label><select id="paymentMethod"><option>Transfer Bank</option><option>Virtual Account</option><option>QRIS</option><option>Tunai di Kantor</option></select></div><button class="btn success" style="width:100%" onclick="recordPayment('${esc(selected.id)}')" ${due<=0?'disabled':''}>Catat Pembayaran</button>`:'<p class="notice">Pembayaran akan diverifikasi dan dicatat oleh pengelola.</p>'}</div></div>`}
+window.openCheckout=id=>{currentBookingId=id;showPage('checkout')};
+window.recordPayment=async id=>{if(!adminOnly()||!user)return;const b=bookings.find(x=>x.id===id);if(!b)return;const total=Number(b.total||b.totalEstimate||0),paid=Number(b.paid||0),amount=Number($('paymentAmount')?.value||0);if(!Number.isFinite(amount)||amount<=0||amount>total-paid){alert('Nominal pembayaran tidak valid.');return}try{await addDoc(collection(db,'payments'),{bookingId:id,bookingCode:b.bookingCode||id,customerId:b.customerId||'',propertyId:b.propertyId||b.unitId||'',amount,method:$('paymentMethod').value,recordedBy:user.uid,recordedAt:serverTimestamp()});await updateDoc(doc(db,'bookings',id),{paid:paid+amount,status:paid+amount>=total?'Lunas':paid+amount>=Number(b.dp||0)?'DP Terbayar':'Pembayaran Sebagian',updatedAt:serverTimestamp()});alert('Pembayaran dan bukti pencatatannya berhasil disimpan.')}catch(e){alert('Gagal mencatat pembayaran: '+e.message)}};
+window.updateBookingStatus=async(id,status)=>{if(!adminOnly()||!user)return;try{const b=bookings.find(x=>x.id===id);await updateDoc(doc(db,'bookings',id),{status,updatedAt:serverTimestamp(),updatedBy:user.uid});if(status==='Disetujui'&&b?.transactionType==='sale'&&(b.propertyId||b.unitId))await updateDoc(doc(db,'properties',b.propertyId||b.unitId),{available:false,updatedAt:serverTimestamp(),updatedBy:user.uid});}catch(e){alert('Gagal memperbarui status booking: '+e.message)}};
+function renderLeads(){if(role!=='admin')return;$('leadCount').textContent=leads.length;$('leadFollow').textContent=leads.filter(l=>['Follow-up','Negosiasi'].includes(l.status)).length;$('leadWon').textContent=leads.filter(l=>l.status==='Closing').length;$('leadRate').textContent=(leads.length?Math.round(leads.filter(l=>l.status==='Closing').length/leads.length*100):0)+'%';$('leadRows').innerHTML=leads.map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(visibleProperties().find(p=>p.id===(l.propertyId||l.unit))?.name||'Belum ditentukan')}</td><td><select class="control" onchange="updateLeadStatus('${esc(l.id)}',this.value)">${['Prospek Baru','Follow-up','Negosiasi','Closing','Tidak Lanjut'].map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(l.note||'—')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada prospek di Firestore.</td></tr>'}
+window.updateLeadStatus=async(id,status)=>{if(!adminOnly())return;try{await updateDoc(doc(db,'leads',id),{status,updatedAt:serverTimestamp(),updatedBy:user.uid})}catch(e){alert('Gagal memperbarui prospek: '+e.message)}};
+function renderAccounting(){if(role!=='admin')return;const total=bookings.reduce((s,b)=>s+Number(b.total||b.totalEstimate||0),0),paid=bookings.reduce((s,b)=>s+Number(b.paid||0),0);$('accContract').textContent=money(total);$('accPaid').textContent=money(paid);$('accDue').textContent=money(Math.max(0,total-paid));$('accInvoices').textContent=bookings.length;$('invoiceRows').innerHTML=bookings.map(b=>{const t=Number(b.total||b.totalEstimate||0),p=Number(b.paid||0);return `<tr><td>${esc(b.bookingCode||b.id)}</td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${money(t)}</td><td>${money(p)}</td><td>${money(Math.max(0,t-p))}</td><td>${role==='admin'?`<select class="control" onchange="updateBookingStatus('${esc(b.id)}',this.value)"><option value="Menunggu Pembayaran" ${b.status==='Menunggu Pembayaran'?'selected':''}>Menunggu</option><option value="Disetujui" ${b.status==='Disetujui'?'selected':''}>Disetujui</option><option value="Ditolak" ${b.status==='Ditolak'?'selected':''}>Ditolak</option><option value="Selesai" ${b.status==='Selesai'?'selected':''}>Selesai</option></select>`:esc(statusLabel(b.status))}</td><td><button class="btn small light" onclick="openCheckout('${esc(b.id)}')">Detail</button></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Belum ada invoice/booking.</td></tr>';$('paymentRows').innerHTML=payments.map(p=>`<tr><td>${dateText(p.recordedAt)}</td><td>${esc(p.bookingCode||p.bookingId||'')}</td><td>${money(p.amount)}</td><td>${esc(p.method||'')}</td><td>${esc(p.recordedBy||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada pembayaran tercatat.</td></tr>'}
+function renderReports(){if(role!=='admin')return;const total=bookings.reduce((s,b)=>s+Number(b.total||b.totalEstimate||0),0),paid=bookings.reduce((s,b)=>s+Number(b.paid||0),0);$('repBooking').textContent=bookings.length;$('repValue').textContent=money(total);$('repPaid').textContent=money(paid);$('repLeads').textContent=leads.length;$('reportRows').innerHTML=bookings.map(b=>`<tr><td>${dateText(b.createdAt)}</td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${b.transactionType==='sale'?'Pembelian':'Sewa'}</td><td>${b.transactionType==='sale'?'—':Number(b.duration||0)+' bulan'}</td><td>${money(b.total||b.totalEstimate)}</td><td>${esc(statusLabel(b.status))}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Belum ada transaksi untuk dilaporkan.</td></tr>'}
+window.exportCSV=()=>{if(!adminOnly())return;const rows=[['No Booking','Tanggal','Pelanggan','Telepon','Properti','Transaksi','Durasi','Nilai','Dibayar','Sisa','Status'],...bookings.map(b=>[b.bookingCode||b.id,dateText(b.createdAt),b.customerName,b.phone,b.propertyName||b.unitName,b.transactionType,b.duration,b.total||b.totalEstimate,b.paid,Math.max(0,Number(b.total||b.totalEstimate||0)-Number(b.paid||0)),statusLabel(b.status)])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='laporan-rest-area-km150.csv';a.click();URL.revokeObjectURL(a.href)};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+$('unitSearch').addEventListener('input',renderUnits);$('unitFilter').addEventListener('change',renderUnits);$('unitSelect').addEventListener('change',()=>{const p=chosen();if(p){$('bookingType').innerHTML=p.transactionType==='both'?'<option value="rent">Sewa</option><option value="sale">Beli</option>':p.transactionType==='sale'?'<option value="sale">Beli</option>':'<option value="rent">Sewa</option>'}updateEstimate()});$('bookingType').addEventListener('change',updateEstimate);$('duration').addEventListener('input',updateEstimate);$('dpPercent').addEventListener('change',updateEstimate);
+$('bookingForm').addEventListener('submit',async e=>{e.preventDefault();if(!user){alert('Silakan masuk terlebih dahulu untuk mengajukan booking.');showGate(true);return}const p=chosen();if(!p||!p.available){alert('Pilih properti yang tersedia.');return}const type=$('bookingType').value,duration=type==='rent'?Math.max(1,Number($('duration').value)||1):0,price=type==='sale'?p.salePrice:p.rentPrice,total=type==='sale'?price:price*duration,pct=Number($('dpPercent').value||30);if(total<=0){alert('Harga properti belum valid. Hubungi admin.');return}const btn=e.submitter; if(btn){btn.disabled=true;btn.textContent='Mengirim...'}try{const bookingCode='RA150-'+Date.now().toString().slice(-8);const ref=await addDoc(collection(db,'bookings'),{bookingCode,customerId:user.uid,customerName:$('customer').value.trim()||user.displayName||user.email,phone:$('phone').value.trim(),email:$('email').value.trim()||user.email||'',propertyId:p.id,propertyName:p.name,unitId:p.id,unitName:p.name,transactionType:type,startDate:$('startDate').value,duration,total,dp:total*pct/100,paid:0,status:'Menunggu Pembayaran',notes:$('notes').value.trim(),createdAt:serverTimestamp(),createdBy:user.uid});currentBookingId=ref.id;e.target.reset();renderPropertySelects();alert('Booking berhasil dikirim dan tercatat di Firestore.');showPage('checkout')}catch(err){console.error(err);alert('Gagal menyimpan booking: '+err.message)}finally{if(btn){btn.disabled=false;btn.textContent='Simpan Booking & Lanjut Checkout →'}}});
+$('leadForm').addEventListener('submit',async e=>{e.preventDefault();if(!adminOnly()||!user)return;try{const p=visibleProperties().find(x=>x.id===$('leadUnit').value);await addDoc(collection(db,'leads'),{name:$('leadName').value.trim(),phone:$('leadPhone').value.trim(),propertyId:p?.id||'',propertyName:p?.name||'',unit:p?.id||'',status:$('leadStatus').value,note:$('leadNote').value.trim(),createdAt:serverTimestamp(),createdBy:user.uid});e.target.reset();alert('Prospek berhasil disimpan ke Firestore.')}catch(err){alert('Gagal menyimpan prospek: '+err.message)}});
+$('loginOpen').onclick=()=>showGate(true);$('authClose').onclick=()=>showGate(false);$('authGate').addEventListener('click',e=>{if(e.target===$('authGate'))showGate(false)});$('logoutNow').onclick=()=>signOut(auth);$('authSubmit').onclick=async()=>{try{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password)throw Error('Email dan password wajib diisi.');if(registerMode){const c=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,'users',c.user.uid),{uid:c.user.uid,email,name:email.split('@')[0],role:'customer',createdAt:serverTimestamp()})}else await signInWithEmailAndPassword(auth,email,password);authMessage('Berhasil. Memuat akun...')}catch(e){authMessage(e.message)}};
+$('authRegister').onclick=()=>{registerMode=!registerMode;$('authSubmit').textContent=registerMode?'Buat akun pelanggan':'Masuk';$('authRegister').textContent=registerMode?'Kembali ke login':'Daftar sebagai pelanggan';authMessage(registerMode?'Pendaftaran hanya untuk akun pelanggan.':'Admin dibuat oleh pemilik melalui Firebase Console.')};
+onAuthStateChanged(auth,async u=>{stopAll();user=u;role='guest';bookings=[];leads=[];payments=[];if(u){try{const snap=await getDoc(doc(db,'users',u.uid));role=snap.exists()?(snap.data().role||'customer'):'customer';if(!snap.exists())await setDoc(doc(db,'users',u.uid),{uid:u.uid,email:u.email,role:'customer',createdAt:serverTimestamp()});$('sessionLabel').textContent=(role==='admin'?'Admin · ':'Pelanggan · ')+(u.displayName||u.email);$('loginOpen').style.display='none';$('logoutNow').style.display='inline-block';$('propertyAdminNav').classList.toggle('customer-hidden',role!=='admin');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('customer-hidden',role!=='admin'&&['dashboard','propertyAdmin','marketing','accounting','reports'].includes(b.dataset.page)));showGate(false);subscribeData();if(role==='admin')showPage('dashboard');else showPage('units');syncBadge('Terhubung ke Firestore',true)}catch(e){console.error(e);authMessage('Tidak dapat membaca profil akun: '+e.message);showGate(true)}}else{$('sessionLabel').textContent='Belum masuk';$('loginOpen').style.display='inline-block';$('logoutNow').style.display='none';$('propertyAdminNav').classList.add('customer-hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('customer-hidden',['dashboard','propertyAdmin','marketing','accounting','reports'].includes(b.dataset.page)));showGate(false);showPage('landing');syncBadge('Silakan jelajahi katalog atau login')}});
+$('adminPropertyForm').addEventListener('reset',()=>{setTimeout(()=>{pendingPhotoDeletes=[];renderPhotoPreview()},0)});
+window.addEventListener('beforeunload',stopAll);
+</script>
+
+
+    </body>
+
+</html>
