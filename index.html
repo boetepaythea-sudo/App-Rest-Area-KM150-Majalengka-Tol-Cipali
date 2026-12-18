@@ -104,6 +104,27 @@
                 width: 27px
             }
 
+
+            .nav {display:grid;gap:14px}
+            .nav-group {display:grid;grid-template-columns:1fr;gap:6px}
+            .nav-group-title {color:#aebfd8;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px 2px}
+            .nav button {display:flex;align-items:center;gap:8px;width:100%;text-align:left}
+            .nav button span {flex:0 0 25px;text-align:center}
+            .work-tabs {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:0 0 16px}
+            .work-tab {min-height:72px;border:1px solid #dbe3ef;border-radius:13px;background:#fff;color:#17365f;padding:12px 10px;font-weight:750;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;box-shadow:0 3px 12px #10264a0c}
+            .work-tab .tab-icon {font-size:21px}
+            .work-tab.active {background:#102e59;color:#fff;border-color:#102e59}
+            @media(max-width:760px){
+                .sidebar {padding:12px}
+                .nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+                .nav-group {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start}
+                .nav-group-title {grid-column:1/-1;padding:5px 2px 1px}
+                .nav button {white-space:normal;min-height:62px;border:1px solid #ffffff20;border-radius:12px;padding:9px 8px;font-size:11px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;background:#ffffff0b}
+                .nav button span {width:auto;flex:auto;font-size:18px}
+                .work-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+                .work-tab {min-height:76px;font-size:12px}
+            }
+
             .side-note {
                 margin-top: auto;
                 background: #ffffff12;
@@ -932,18 +953,38 @@
                         )</strong><small>Portal Komersial & Penyewaan</small>
                 </div>
                 <nav class="nav" id="nav">
-                    <button class="active" data-page="landing"><span>⌂</span>Beranda</button>
-                    <button data-page="units"><span>▦</span>Unit & Fasilitas</button>
-                    <button data-page="propertyAdmin" id="propertyAdminNav" class="customer-hidden"><span>＋</span>Tambah
-                        Property</button>
-                    <button data-page="booking"><span>▣</span>Booking Online</button>
-                    <button data-page="checkout"><span>✓</span>Checkout</button>
-                    <button data-page="marketing"><span>➤</span>Marketing</button>
-                    <button data-page="accounting"><span>▤</span>Accounting</button>
-                    <button data-page="reports"><span>▥</span>Laporan</button>
-                    <button data-page="contracts" class="customer-hidden"><span>▣</span>Kontrak</button>
-                    <button data-page="tenants" class="customer-hidden"><span>♙</span>Data Tenant</button>
-                    <button data-page="maintenance" class="customer-hidden"><span>⚙</span>Operasional</button>
+                    <div class="nav-group" data-nav-group="general">
+                        <div class="nav-group-title">Umum</div>
+                        <button class="active" data-page="landing"><span>⌂</span>Beranda</button>
+                        <button data-page="units"><span>▦</span>Unit & Fasilitas</button>
+                        <button data-page="booking"><span>▣</span>Booking Online</button>
+                        <button data-page="checkout"><span>✓</span>Checkout</button>
+                    </div>
+                    <div class="nav-group" data-nav-group="marketing">
+                        <div class="nav-group-title">Marketing</div>
+                        <button data-page="marketing"><span>＋</span>Buat Booking</button>
+                        <button data-page="marketing" data-work-tab="marketing-process"><span>▤</span>Proses Booking</button>
+                        <button data-page="marketing" data-work-tab="marketing-prospect"><span>◎</span>Buat Prospect</button>
+                    </div>
+                    <div class="nav-group" data-nav-group="management">
+                        <div class="nav-group-title">Management</div>
+                        <button data-page="approval"><span>✓</span>Approval Data</button>
+                        <button data-page="approval" data-work-tab="approval-approved"><span>▣</span>Rekap Data Aktif</button>
+                        <button data-page="reports"><span>▥</span>Laporan</button>
+                    </div>
+                    <div class="nav-group" data-nav-group="accounting">
+                        <div class="nav-group-title">Accounting</div>
+                        <button data-page="accounting" data-work-tab="accounting-invoices"><span>▤</span>Daftar Invoice Aktif</button>
+                        <button data-page="accounting" data-work-tab="accounting-payments"><span>↻</span>Riwayat Pembayaran</button>
+                        <button data-page="accounting" data-work-tab="accounting-finance"><span>◫</span>Data Keuangan</button>
+                    </div>
+                    <div class="nav-group" data-nav-group="operations">
+                        <div class="nav-group-title">Operasional</div>
+                        <button data-page="propertyAdmin" id="propertyAdminNav"><span>＋</span>Tambah Property</button>
+                        <button data-page="contracts"><span>▣</span>Kontrak</button>
+                        <button data-page="tenants"><span>♙</span>Data Tenant</button>
+                        <button data-page="maintenance"><span>⚙</span>Operasional & Pemeliharaan</button>
+                    </div>
                 </nav>
                 <div class="side-note"><b>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</b><br>Lokasi strategis untuk
                     mengembangkan bisnis Anda.<br><br>☎ Layanan penyewaan<br>Senin–Minggu · 24 Jam</div>
@@ -1342,13 +1383,64 @@
                             onclick="document.getElementById('leadFormBox').scrollIntoView({behavior:'smooth'})">+
                             Tambah Prospek</button>
                     </div>
-                    <div class="stats">
+                    <div class="work-tabs" aria-label="Submenu Marketing">
+                        <button class="work-tab active" type="button" onclick="setWorkTab('marketing','marketing-create')"><span class="tab-icon">＋</span>Buat Booking</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('marketing','marketing-process')"><span class="tab-icon">▤</span>Proses Booking</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('marketing','marketing-prospect')"><span class="tab-icon">◎</span>Buat Prospect</button>
+                    </div>
+                    <div class="stats" data-work-panel="marketing-create">
                         <div class="stat"><label>Total Prospek</label><strong id="leadCount">0</strong></div>
                         <div class="stat"><label>Dalam Follow-up</label><strong id="leadFollow">0</strong></div>
                         <div class="stat"><label>Berhasil Closing</label><strong id="leadWon">0</strong></div>
                         <div class="stat"><label>Konversi</label><strong id="leadRate">0%</strong></div>
                     </div>
-                    <div class="panel" id="leadFormBox">
+                    <div class="panel" data-work-panel="marketing-create" style="margin-bottom:15px">
+                        <h3>Buat Booking Awal atas Nama Customer</h3>
+                        <p class="form-help">Gunakan hanya jika customer belum membuat booking melalui portal. Sistem akan membuat satu Nomor Booking otomatis; setelah tersimpan, data tersebut langsung muncul pada Register Booking di bawah dan kelengkapannya dilanjutkan pada nomor yang sama.</p>
+                        <form id="marketingBookingForm" class="form-grid">
+                            <div class="field"><label>Nama customer / perusahaan *</label><input id="mbName" required></div>
+                            <div class="field"><label>Nomor WhatsApp *</label><input id="mbPhone" required></div>
+                            <div class="field"><label>Email customer</label><input id="mbEmail" type="email"></div>
+                            <div class="field"><label>Unit / properti *</label><select id="mbUnit" required></select></div>
+                            <div class="field"><label>Jenis transaksi</label><select id="mbType"><option value="rent">Sewa</option><option value="sale">Beli</option></select></div>
+                            <div class="field"><label>Tanggal mulai / rencana *</label><input id="mbStartDate" type="date" required></div>
+                            <div class="field"><label>Durasi sewa (bulan)</label><input id="mbDuration" type="number" min="1" value="12"></div>
+                            <div class="field"><label>Uang muka (%)</label><select id="mbDp"><option value="30">30%</option><option value="50">50%</option><option value="100">100%</option></select></div>
+                            <div class="field wide"><label>Catatan kebutuhan / hasil negosiasi</label><textarea id="mbNotes" rows="2"></textarea></div>
+                            <div class="wide"><button class="btn" type="submit">Buat Nomor Booking Customer</button></div>
+                        </form>
+                    </div>
+                    <div data-work-panel="marketing-process">
+                    <div class="panel" style="margin-bottom:15px">
+                        <h3>Register Booking – Semua Sumber</h3><p class="form-help">Daftar ini mengambil data langsung dari koleksi Booking yang sama. Booking dari portal Customer dan booking yang dicatat Marketing akan muncul dengan Nomor Booking aslinya. Lengkapi data pada booking tersebut; tidak dibuat pengajuan atau nomor booking baru.</p>
+                        <div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Tanggal</th><th>Customer</th><th>Unit</th><th>Nilai</th><th>Sumber</th><th>Status Proses</th><th>Aksi</th></tr></thead><tbody id="marketingBookingRows"><tr><td colspan="8" class="empty">Memuat data booking...</td></tr></tbody></table></div>
+                    </div>
+                    <div class="panel" id="marketingDossierPanel" style="margin-bottom:15px;display:none">
+                        <div class="section-head"><div><h3>Verifikasi Customer & Penyusunan SPK</h3><div class="muted">Lengkapi identitas pihak, rincian transaksi, dan klausul sebelum SPK dicetak dan diajukan.</div></div><span class="pill orange" id="spkBookingLabel">Belum dipilih</span></div>
+                        <form id="marketingDossierForm" class="form-grid">
+                            <input type="hidden" id="spkBookingId">
+                            <div class="field"><label>Nama resmi customer / badan usaha *</label><input id="spkLegalName" required></div>
+                            <div class="field"><label>NIK / NIB / No. identitas *</label><input id="spkIdentity" required></div>
+                            <div class="field"><label>Nama penanggung jawab</label><input id="spkRepresentative"></div>
+                            <div class="field"><label>Jabatan penanggung jawab</label><input id="spkPosition"></div>
+                            <div class="field"><label>Nomor WhatsApp *</label><input id="spkPhone" required></div>
+                            <div class="field"><label>Email</label><input id="spkEmail" type="email"></div>
+                            <div class="field wide"><label>Alamat lengkap customer *</label><textarea id="spkAddress" rows="2" required></textarea></div>
+                            <div class="field"><label>Harga / nilai kontrak (Rp) *</label><input id="spkValue" type="number" min="0" required></div>
+                            <div class="field"><label>Angsuran / tagihan bulanan (Rp)</label><input id="spkMonthlyAmount" type="number" min="0" placeholder="Kosongkan untuk dibagi otomatis"></div>
+                            <div class="field"><label>Uang jaminan / deposit (Rp)</label><input id="spkDeposit" type="number" min="0" value="0"></div>
+                            <div class="field"><label>Tanggal mulai *</label><input id="spkStart" type="date" required></div>
+                            <div class="field"><label>Tanggal berakhir</label><input id="spkEnd" type="date"></div>
+                            <div class="field"><label>Tanggal jatuh tempo bulanan</label><input id="spkDueDay" type="number" min="1" max="28" value="5"></div>
+                            <div class="field"><label>Penanggung jawab Marketing</label><input id="spkMarketingPIC"></div>
+                            <div class="field wide"><label>Ruang lingkup / penggunaan unit</label><textarea id="spkPurpose" rows="2" placeholder="Jenis usaha, aktivitas, dan batas penggunaan unit"></textarea></div>
+                            <div class="field wide"><label>Klausul SPK (dapat diedit sebelum dicetak)</label><textarea id="spkClauses" rows="12"></textarea><small class="form-help">Template dasar. Marketing dapat menambah, menghapus, atau mengubah pasal sesuai kesepakatan dan kebijakan perusahaan.</small></div>
+                            <div class="field wide"><label>Catatan / syarat khusus</label><textarea id="spkSpecial" rows="3"></textarea></div>
+                            <div class="wide actions"><button class="btn" type="submit">Simpan Kelengkapan & SPK</button><button class="btn light" type="button" onclick="printSPK()">Cetak / Preview SPK</button><button class="btn success" type="button" onclick="sendBookingToApproval(document.getElementById('spkBookingId').value)">Kirim Pengajuan ke Management</button><button class="btn light" type="button" onclick="closeMarketingDossier()">Tutup</button></div>
+                        </form>
+                    </div>
+                    </div>
+                    <div class="panel" id="leadFormBox" data-work-panel="marketing-prospect">
                         <h3>Tambah Prospek Baru</h3>
                         <form id="leadForm" class="form-grid">
                             <div class="field"><label>Nama calon penyewa *</label><input id="leadName" required></div>
@@ -1381,6 +1473,25 @@
                     </div>
                 </section>
 
+                <section class="page" id="approval">
+                    <div class="section-head"><div><h2>Approval Booking</h2><div class="muted">Pemeriksaan akhir oleh pejabat yang memiliki kewenangan persetujuan.</div></div></div>
+                    <div class="work-tabs" aria-label="Submenu Management">
+                        <button class="work-tab active" type="button" onclick="setWorkTab('approval','approval-pending')"><span class="tab-icon">✓</span>Approval Data</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('approval','approval-approved')"><span class="tab-icon">▣</span>Rekap Data Aktif</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('approval','approval-closed')"><span class="tab-icon">↩</span>Revisi / Ditolak</button>
+                    </div>
+                    <div class="notice" style="margin-bottom:14px" data-work-panel="approval-pending">Booking yang disetujui akan menjadi dasar pembuatan kontrak dan invoice. Pastikan unit, periode, harga, dan data customer sudah benar sebelum mengambil keputusan.</div>
+                    <div class="stats">
+                        <div class="stat"><label>Menunggu Approval</label><strong id="approvalPending">0</strong></div>
+                        <div class="stat"><label>Disetujui</label><strong id="approvalApproved">0</strong></div>
+                        <div class="stat"><label>Perlu Revisi</label><strong id="approvalRevision">0</strong></div>
+                        <div class="stat"><label>Ditolak</label><strong id="approvalRejected">0</strong></div>
+                    </div>
+                    <div class="panel" data-work-panel="approval-pending"><h3>Pengajuan Menunggu Keputusan</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Customer</th><th>WhatsApp</th><th>Properti</th><th>Periode</th><th>Nilai</th><th>Marketing</th><th>Dokumen / Keputusan</th></tr></thead><tbody id="approvalRows"><tr><td colspan="8" class="empty">Belum ada pengajuan.</td></tr></tbody></table></div></div>
+                    <div class="panel" data-work-panel="approval-approved" style="margin-top:15px"><h3>Data Pengajuan yang Telah Disetujui</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Customer</th><th>Unit</th><th>Nilai</th><th>Tanggal Approved</th><th>Status Kontrak</th></tr></thead><tbody id="approvalApprovedRows"></tbody></table></div></div>
+                    <div class="panel" data-work-panel="approval-closed" style="margin-top:15px"><h3>Pengajuan Revisi / Ditolak</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Customer</th><th>Unit</th><th>Status</th><th>Catatan Management</th><th>Tanggal</th></tr></thead><tbody id="approvalClosedRows"></tbody></table></div></div>
+                </section>
+
                 <section class="page" id="accounting">
                     <div class="section-head">
                         <div>
@@ -1388,13 +1499,28 @@
                             <div class="muted">Pencatatan invoice, pembayaran, dan saldo tagihan.</div>
                         </div><button class="btn light" onclick="exportCSV('bookings')">Export Booking CSV</button>
                     </div>
-                    <div class="stats">
+                    <div class="work-tabs" aria-label="Submenu Accounting">
+                        <button class="work-tab active" type="button" onclick="setWorkTab('accounting','accounting-invoices')"><span class="tab-icon">▤</span>Daftar Invoice Aktif</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('accounting','accounting-payments')"><span class="tab-icon">↻</span>Riwayat Pembayaran</button>
+                        <button class="work-tab" type="button" onclick="setWorkTab('accounting','accounting-finance')"><span class="tab-icon">◫</span>Data Keuangan</button>
+                    </div>
+                    <div class="stats" data-work-panel="accounting-finance">
                         <div class="stat"><label>Total Nilai Kontrak</label><strong id="accContract">Rp 0</strong></div>
                         <div class="stat"><label>Kas Masuk</label><strong id="accPaid">Rp 0</strong></div>
                         <div class="stat"><label>Sisa Tagihan</label><strong id="accDue">Rp 0</strong></div>
                         <div class="stat"><label>Jumlah Invoice</label><strong id="accInvoices">0</strong></div>
                     </div>
-                    <div class="panel">
+                    <div class="stats" data-work-panel="accounting-finance" style="margin-top:14px">
+                        <div class="stat"><label>Jatuh Tempo Hari Ini</label><strong id="accDueToday">0</strong></div>
+                        <div class="stat"><label>Akan Jatuh Tempo (7 Hari)</label><strong id="accDueSoon">0</strong></div>
+                        <div class="stat"><label>Terlambat</label><strong id="accOverdue">0</strong></div>
+                    </div>
+                    <div class="panel" data-work-panel="accounting-invoices" style="margin-bottom:15px">
+                        <h3>Pengingat Penagihan Kontrak Aktif</h3>
+                        <p class="form-help">Daftar ini membantu Accounting menghubungi customer menjelang jatuh tempo. Status pembayaran tetap harus dicatat melalui transaksi pembayaran.</p>
+                        <div class="table-wrap"><table><thead><tr><th>Jatuh Tempo</th><th>Customer</th><th>Unit / Kontrak</th><th>Tagihan</th><th>Status</th><th>Pengingat</th></tr></thead><tbody id="billingReminderRows"></tbody></table></div>
+                    </div>
+                    <div class="panel" data-work-panel="accounting-invoices">
                         <h3>Daftar Invoice & Pembayaran</h3>
                         <div class="table-wrap">
                             <table>
@@ -1414,7 +1540,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="panel" style="margin-top:15px">
+                    <div class="panel" data-work-panel="accounting-payments" style="margin-top:15px">
                         <h3>Riwayat Pembayaran (Audit)</h3>
                         <div class="table-wrap">
                             <table>
@@ -1435,7 +1561,7 @@
                             </table>
                         </div>
                     </div>
-                    <p class="notice" style="margin-top:13px">Catatan: modul accounting ini merupakan pencatatan
+                    <p class="notice" data-work-panel="accounting-finance" style="margin-top:13px">Catatan: modul accounting ini merupakan pencatatan
                         operasional awal, bukan pengganti software akuntansi resmi atau laporan pajak. Integrasi
                         bank/payment gateway memerlukan akun merchant dan backend.</p>
                 </section>
@@ -1462,6 +1588,7 @@
                                         <th>Tanggal</th>
                                         <th>Penyewa</th>
                                         <th>Unit</th>
+                                        <th>Jenis</th>
                                         <th>Durasi</th>
                                         <th>Nilai</th>
                                         <th>Status</th>
@@ -1471,6 +1598,10 @@
                             </table>
                         </div>
                     </div>
+                    <div class="panel" style="margin-top:15px">
+                        <h3>Rekap Kontrak Aktif & Penagihan</h3>
+                        <div class="table-wrap"><table><thead><tr><th>No. Kontrak</th><th>Customer</th><th>Unit</th><th>Nilai Kontrak</th><th>Jadwal Tagihan</th><th>Terbayar</th><th>Sisa Tagihan</th></tr></thead><tbody id="reportBillingRows"></tbody></table></div>
+                    </div>
                 </section>
                 <div class="footer">© 2026 REST AREA KM150 TOL CIPALI ( MAJALENGKA ) · Portal pemasaran dan pengelolaan
                     penyewaan · Sistem operasional terintegrasi</div>
@@ -1479,28 +1610,28 @@
         <script type="module">
             import {initializeApp, getApps} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
             import {getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-            import {getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+            import {getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, serverTimestamp, arrayUnion, runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
             import {getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
 
             const firebaseConfig = {apiKey: 'AIzaSyBTDbgFcErNbBpr5Kxu08GA5mt1Z8iZ_b8', authDomain: 'rest-area-km150-tolcipali.firebaseapp.com', projectId: 'rest-area-km150-tolcipali', storageBucket: 'rest-area-km150-tolcipali.firebasestorage.app', messagingSenderId: '784251858167', appId: '1:784251858167:web:852542ef5214748fadb7f2', measurementId: 'G-FW90JVDS3S'};
             const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), storage = getStorage(app, 'gs://rest-area-km150-tolcipali.firebasestorage.app');
             const $ = id => document.getElementById(id);
             let user = null, role = 'guest', registerMode = false, currentBookingId = null;
-            let properties = [], propertyPhotos = [], bookings = [], leads = [], payments = [], contracts = [], invoices = [], tenants = [], maintenanceTickets = [];
+            let properties = [], propertyPhotos = [], bookings = [], leads = [], payments = [], contracts = [], invoices = [], tenants = [], maintenanceTickets = [], billingSchedules = [];
             let unsubscribers = [], pendingPhotoDeletes = [];
             const money = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
             const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
             const dateValue = v => v?.toDate ? v.toDate() : v ? new Date(v) : null;
             const dateText = v => {const d = dateValue(v); return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString('id-ID') : '—'};
-            const statusLabel = s => ({'pending': 'Menunggu Persetujuan', 'approved': 'Disetujui', 'rejected': 'Ditolak', 'completed': 'Selesai', 'Menunggu Pembayaran': 'Menunggu Persetujuan'}[s] || s || 'Menunggu Persetujuan');
+            const statusLabel = s => ({'pending': 'Menunggu Verifikasi Marketing', 'approved': 'Disetujui', 'rejected': 'Ditolak', 'completed': 'Selesai', 'Menunggu Pembayaran': 'Menunggu Persetujuan'}[s] || s || 'Menunggu Verifikasi Marketing');
             function syncBadge(t, ok = false) {$('syncState').textContent = '● ' + t; $('syncState').style.color = ok ? '#10a66a' : '#d08a13'}
             function authMessage(t) {$('authMessage').textContent = t}
             function showGate(show) {$('authGate').classList.toggle('open', !!show)}
-            const ROLE_PAGES = {admin: ['dashboard', 'units', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], manager: ['dashboard', 'units', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], marketing: ['units', 'booking', 'marketing', 'reports'], finance: ['dashboard', 'units', 'checkout', 'accounting', 'reports', 'contracts'], operations: ['dashboard', 'units', 'tenants', 'maintenance'], staff: ['dashboard', 'units', 'booking', 'checkout'], customer: ['units', 'booking', 'checkout'], guest: ['landing', 'units', 'booking']};
+            const ROLE_PAGES = {admin: ['dashboard', 'units', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], manager: ['dashboard', 'units', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], approver: ['dashboard', 'units', 'approval', 'reports'], marketing: ['units', 'booking', 'marketing', 'reports'], finance: ['dashboard', 'units', 'checkout', 'accounting', 'reports', 'contracts'], operations: ['dashboard', 'units', 'tenants', 'maintenance'], staff: ['dashboard', 'units', 'booking', 'checkout'], customer: ['dashboard', 'units', 'booking', 'checkout'], guest: ['landing', 'units', 'booking']};
             function hasRole(...roles) {return roles.includes(role)}
             function canAccessPage(page) {return (ROLE_PAGES[role] || ROLE_PAGES.guest).includes(page)}
             function adminOnly() {if (!hasRole('admin', 'manager')) {alert('Fitur ini hanya dapat diakses oleh Admin atau Manager.'); return false} return true}
-            function internalUser() {return hasRole('admin', 'manager', 'marketing', 'finance', 'operations', 'staff')}
+            function internalUser() {return hasRole('admin', 'manager', 'approver', 'marketing', 'finance', 'operations', 'staff')}
             function photoSource(photo) {
                 const source = photo?.imageUrl || photo?.imageBase64 || photo?.url || '';
                 if (typeof source !== 'string') return '';
@@ -1527,12 +1658,13 @@
                     subscribe('payments', rows => {payments = rows.sort((a, b) => (dateValue(b.recordedAt)?.getTime() || 0) - (dateValue(a.recordedAt)?.getTime() || 0)); renderEverything()});
                     subscribe('contracts', rows => {contracts = rows.sort((a, b) => (dateValue(b.createdAt)?.getTime() || 0) - (dateValue(a.createdAt)?.getTime() || 0)); renderEverything()});
                     subscribe('invoices', rows => {invoices = rows.sort((a, b) => (dateValue(b.createdAt)?.getTime() || 0) - (dateValue(a.createdAt)?.getTime() || 0)); renderEverything()});
+                    subscribe('payment_schedules', rows => {billingSchedules = rows.sort((a,b) => String(a.dueDate||'').localeCompare(String(b.dueDate||''))); renderEverything()});
                     subscribe('tenants', rows => {tenants = rows.sort((a, b) => (dateValue(b.updatedAt)?.getTime() || 0) - (dateValue(a.updatedAt)?.getTime() || 0)); renderEverything()});
                     subscribe('maintenance_tickets', rows => {maintenanceTickets = rows.sort((a, b) => (dateValue(b.createdAt)?.getTime() || 0) - (dateValue(a.createdAt)?.getTime() || 0)); renderEverything()});
                 } else if (user) {const stop = onSnapshot(query(collection(db, 'bookings'), where('customerId', '==', user.uid)), snap => {bookings = snap.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => (dateValue(b.createdAt)?.getTime() || 0) - (dateValue(a.createdAt)?.getTime() || 0)); renderEverything()}, err => syncBadge('Gagal membaca booking pelanggan')); unsubscribers.push(stop); leads = []; payments = []; contracts = []; invoices = []; tenants = []; maintenanceTickets = [];}
             }
-            function renderEverything() {renderUnits(); renderPropertySelects(); renderAdminProperties(); renderDashboard(); renderLeads(); renderAccounting(); renderReports(); renderContracts(); renderTenants(); renderMaintenance(); if ($('checkout').classList.contains('active')) renderCheckout();}
-            function renderPropertySelects() {const available = visibleProperties().filter(p => p.available); const current = $('unitSelect').value; $('unitSelect').innerHTML = '<option value="">Pilih properti</option>' + available.map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.category)}</option>`).join(''); if (available.some(p => p.id === current)) $('unitSelect').value = current; const leadCurrent = $('leadUnit').value; $('leadUnit').innerHTML = '<option value="">Belum ditentukan</option>' + visibleProperties().map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); $('leadUnit').value = leadCurrent; const mtCurrent = $('mtProperty')?.value || ''; if ($('mtProperty')) {$('mtProperty').innerHTML = '<option value="">Area umum / tidak terkait unit</option>' + visibleProperties().map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); $('mtProperty').value = mtCurrent} updateEstimate()}
+            function renderEverything() {renderUnits(); renderPropertySelects(); renderAdminProperties(); renderDashboard(); renderLeads(); renderBookingWorkflow(); renderAccounting(); renderReports(); renderContracts(); renderTenants(); renderMaintenance(); if ($('checkout').classList.contains('active')) renderCheckout();}
+            function renderPropertySelects() {const available = visibleProperties().filter(p => p.available); const current = $('unitSelect').value; $('unitSelect').innerHTML = '<option value="">Pilih properti</option>' + available.map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.category)}</option>`).join(''); if (available.some(p => p.id === current)) $('unitSelect').value = current; const mbCurrent = $('mbUnit')?.value || ''; if ($('mbUnit')) {$('mbUnit').innerHTML = '<option value="">Pilih properti</option>' + available.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); $('mbUnit').value = mbCurrent} const leadCurrent = $('leadUnit').value; $('leadUnit').innerHTML = '<option value="">Belum ditentukan</option>' + visibleProperties().map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); $('leadUnit').value = leadCurrent; const mtCurrent = $('mtProperty')?.value || ''; if ($('mtProperty')) {$('mtProperty').innerHTML = '<option value="">Area umum / tidak terkait unit</option>' + visibleProperties().map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''); $('mtProperty').value = mtCurrent} updateEstimate()}
             function categoryIcon(category) {return category === 'Office' ? '🏢' : category === 'Food & Beverage' ? '🍽️' : category === 'Retail' ? '🏪' : category === 'Lahan' ? '🌳' : '🏬'}
             function propertyPrice(p) {if (p.transactionType === 'sale') return `${money(p.salePrice)} <small class="muted">/ harga jual</small>`; if (p.transactionType === 'both') return `${money(p.rentPrice)} <small class="muted">/ bulan · harga sewa</small><br>${money(p.salePrice)} <small class="muted">/ harga jual</small>`; return `${money(p.rentPrice)} <small class="muted">/ bulan</small>`}
             function renderUnits() {const q = ($('unitSearch')?.value || '').trim().toLowerCase(), cat = $('unitFilter')?.value || ''; const list = visibleProperties().filter(p => (!q || `${p.name} ${p.category} ${p.location} ${p.address} ${p.description}`.toLowerCase().includes(q)) && (!cat || p.category === cat)); $('unitCards').innerHTML = list.map(p => {const cover = photoSource(photosFor(p.id)[0]); return `<article class="unit-card"><div class="unit-visual">${cover ? `<img src="${esc(cover)}" alt="${esc(p.name)}">` : categoryIcon(p.category)}</div><h3>${esc(p.name)}</h3><p>${esc(p.category)} · ${p.area} m² · ${esc(p.location || 'Area KM150')}</p><p>${esc(p.description || '')}</p><span class="pill ${p.available ? 'green' : 'red'}">${p.available ? 'Tersedia' : 'Tidak tersedia'}</span><strong>${propertyPrice(p)}</strong><button class="btn" style="width:100%" ${!p.available ? 'disabled' : ''} onclick="selectUnit('${esc(p.id)}')">Ajukan Booking</button></article>`}).join('') || '<div class="empty">Belum ada properti yang dipublikasikan admin.</div>';}
@@ -1540,10 +1672,56 @@
             function chosen() {return visibleProperties().find(p => p.id === $('unitSelect').value) || null}
             function updateEstimate() {const p = chosen(); if (!p) {$('estMonthly').textContent = money(0); $('estDuration').textContent = '—'; $('estTotal').textContent = money(0); $('estDP').textContent = money(0); $('durationField').style.display = 'none'; return } const type = $('bookingType').value || 'rent', duration = Math.max(1, Number($('duration').value) || 1), price = type === 'sale' ? p.salePrice : p.rentPrice, total = type === 'sale' ? price : price * duration, pct = Number($('dpPercent').value || 30); $('durationField').style.display = type === 'sale' ? 'none' : 'grid'; $('estMonthly').textContent = money(price); $('estDuration').textContent = type === 'sale' ? 'Pembelian' : duration + ' bulan'; $('estTotal').textContent = money(total); $('estDP').textContent = money(total * pct / 100)}
 
-            function showPage(id) {if (!canAccessPage(id)) {alert('Akun Anda belum memiliki akses ke menu ini.'); return } document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id)); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id)); const names = {landing: ['REST AREA KM150 TOL CIPALI ( MAJALENGKA )', 'Portal properti komersial untuk pelanggan dan pengelola'], dashboard: ['Dashboard Manajemen', 'Ringkasan operasional berdasarkan data Firestore'], units: ['Unit & Fasilitas', 'Katalog properti yang tercatat di database'], propertyAdmin: ['Kelola Properti', 'Tambah dan kelola properti sewa atau jual'], booking: ['Booking Online', 'Ajukan pemesanan properti yang tersedia'], checkout: ['Checkout & Pembayaran', 'Riwayat booking dan pencatatan pembayaran'], contracts: ['Kontrak & Perjanjian', 'Dokumen kontrak dari booking yang disetujui'], tenants: ['Manajemen Tenant', 'Database pelanggan dan penyewa aktif'], maintenance: ['Operasional & Pemeliharaan', 'Keluhan, fasilitas, dan pekerjaan operasional'], marketing: ['Marketing & CRM', 'Kelola prospek dan tindak lanjut'], accounting: ['Accounting & Keuangan', 'Invoice, pembayaran, dan piutang'], reports: ['Laporan Manajemen', 'Rekap data aktual dari Firestore']}; $('pageTitle').textContent = names[id]?.[0] || 'REST AREA KM150'; $('pageSub').textContent = names[id]?.[1] || ''; if (id === 'checkout') renderCheckout(); if (id === 'propertyAdmin') renderAdminProperties(); if (id === 'contracts') renderContracts(); if (id === 'tenants') renderTenants(); if (id === 'maintenance') renderMaintenance(); window.scrollTo({top: 0, behavior: 'smooth'})}
+            function showPage(id) {if (!canAccessPage(id)) {alert('Akun Anda belum memiliki akses ke menu ini.'); return } document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id)); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id && !b.dataset.workTab)); const names = {landing: ['REST AREA KM150 TOL CIPALI ( MAJALENGKA )', 'Portal properti komersial untuk pelanggan dan pengelola'], dashboard: [role === 'customer' ? 'Dashboard Customer' : 'Dashboard Manajemen', role === 'customer' ? 'Ringkasan booking yang terhubung dengan akun Anda' : 'Ringkasan operasional berdasarkan data Firestore'], units: ['Unit & Fasilitas', 'Katalog properti yang tercatat di database'], propertyAdmin: ['Kelola Properti', 'Tambah dan kelola properti sewa atau jual'], booking: ['Booking Online', 'Ajukan pemesanan properti yang tersedia'], checkout: ['Checkout & Pembayaran', role === 'customer' ? 'Hanya riwayat checkout milik akun Anda' : 'Riwayat booking dan pencatatan pembayaran'], contracts: ['Kontrak & Perjanjian', 'Dokumen kontrak dari booking yang disetujui'], tenants: ['Manajemen Tenant', 'Database pelanggan dan penyewa aktif'], maintenance: ['Operasional & Pemeliharaan', 'Keluhan, fasilitas, dan pekerjaan operasional'], marketing: ['Marketing & CRM', 'Kelola prospek, booking customer, dan tindak lanjut'], approval: ['Management Approval', 'Pemeriksaan pengajuan, persetujuan, revisi, dan arsip keputusan'], accounting: ['Accounting & Keuangan', 'Invoice, pembayaran, dan piutang'], reports: ['Laporan Manajemen', 'Rekap data aktual dari Firestore']}; $('pageTitle').textContent = names[id]?.[0] || 'REST AREA KM150'; $('pageSub').textContent = names[id]?.[1] || ''; if (id === 'checkout') renderCheckout();
+                if (id === 'marketing') setWorkTab('marketing','marketing-create');
+                if (id === 'approval') setWorkTab('approval','approval-pending');
+                if (id === 'accounting') setWorkTab('accounting','accounting-invoices');
+                if (id === 'propertyAdmin') renderAdminProperties(); if (id === 'contracts') renderContracts(); if (id === 'tenants') renderTenants(); if (id === 'maintenance') renderMaintenance(); window.scrollTo({top: 0, behavior: 'smooth'})}
             window.showPage = showPage; window.renderUnits = renderUnits; window.updateEstimate = updateEstimate; window.selectUnit = selectUnit; window.resetAdminPropertyForm = resetAdminPropertyForm;
 
-            function renderDashboard() {const available = visibleProperties().filter(p => p.available); const active = bookings.filter(b => !['rejected', 'completed'].includes(b.status)); $('statTotal').textContent = properties.length; $('statAvailable').textContent = available.length; $('dashRentCount').textContent = visibleProperties().filter(p => ['rent', 'both'].includes(p.transactionType)).length; $('dashSaleCount').textContent = visibleProperties().filter(p => ['sale', 'both'].includes(p.transactionType)).length; $('statBookings').textContent = bookings.length; $('statRevenue').textContent = money(bookings.reduce((s, b) => s + Number(b.total || b.totalEstimate || 0), 0)); $('featuredUnits').innerHTML = visibleProperties().slice(0, 4).map(p => `<div class="unit-mini"><div class="unit-icon">${categoryIcon(p.category)}</div><div><strong>${esc(p.name)}</strong><small>${p.area} m² · ${esc(p.location || 'Area KM150')}</small><small class="price">${money(p.rentPrice || p.salePrice)}</small></div><button class="btn small" onclick="selectUnit('${esc(p.id)}')" ${!p.available ? 'disabled' : ''}>Pilih</button></div>`).join('') || '<p class="muted">Belum ada properti. Admin dapat menambahkan properti melalui menu Kelola Properti.</p>'; $('dashboardSummary').innerHTML = bookings[0] ? `<b>${esc(bookings[0].customerName || 'Pelanggan')}</b><p class="muted">${esc(bookings[0].propertyName || bookings[0].unitName || '')}</p><div class="summary-line"><span>Nilai booking</span><b>${money(bookings[0].total || bookings[0].totalEstimate)}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(bookings[0].status))}</b></div>` : '<p class="muted">Belum ada pemesanan yang tercatat.</p>';}
+            // Customer hanya boleh melihat booking yang secara eksplisit terhubung ke UID akun aktif.
+            // Admin tetap dapat melihat seluruh booking untuk kebutuhan pengelolaan.
+            document.querySelectorAll('#nav button[data-page]').forEach(btn => btn.addEventListener('click', () => {
+                const page = btn.dataset.page;
+                if (!canAccessPage(page)) return;
+                showPage(page);
+                if (btn.dataset.workTab) {
+                    const key = btn.dataset.workTab;
+                    const group = key.startsWith('marketing-') ? 'marketing' : key.startsWith('approval-') ? 'approval' : 'accounting';
+                    setWorkTab(group, key);
+                }
+            }));
+            function customerOwnBookings() {
+                if (!user) return [];
+                if (role === 'admin' || role === 'manager') return bookings;
+                if (role === 'customer') return bookings.filter(b => String(b.customerId || '') === String(user.uid));
+                return bookings;
+            }
+            function renderDashboard() {
+                const customerMode = role === 'customer';
+                const ownBookings = customerOwnBookings();
+                const available = visibleProperties().filter(p => p.available);
+                $('statTotal').textContent = properties.length;
+                $('statAvailable').textContent = available.length;
+                $('dashRentCount').textContent = visibleProperties().filter(p => ['rent', 'both'].includes(p.transactionType)).length;
+                $('dashSaleCount').textContent = visibleProperties().filter(p => ['sale', 'both'].includes(p.transactionType)).length;
+                $('statBookings').textContent = ownBookings.length;
+                $('statRevenue').textContent = money(ownBookings.reduce((sum, b) => sum + Number(b.total || b.totalEstimate || 0), 0));
+                if (customerMode) {
+                    document.querySelector('#dashboard .hero h2').textContent = 'Dashboard Customer';
+                    document.querySelector('#dashboard .hero p').textContent = 'Pantau pengajuan dan booking yang terdaftar pada akun Anda.';
+                    document.querySelectorAll('#dashboard .stat label')[2].textContent = 'Booking Saya';
+                    document.querySelectorAll('#dashboard .stat small')[2].textContent = 'Hanya booking akun ini';
+                    document.querySelectorAll('#dashboard .stat label')[3].textContent = 'Nilai Booking Saya';
+                    document.querySelectorAll('#dashboard .stat small')[3].textContent = 'Total booking milik Anda';
+                    document.querySelector('#dashboard .grid-main .panel:first-child h3').innerHTML = '<span>⌖</span>Informasi Properti';
+                    document.querySelector('#dashboard .grid-main .panel:first-child p').textContent = 'Lihat informasi unit dan fasilitas yang tersedia untuk pengajuan Anda.';
+                    $('dashboardSummary').innerHTML = ownBookings.length ? `<div class="table-wrap"><table style="min-width:420px"><thead><tr><th>No. Booking</th><th>Properti</th><th>Status</th><th>Nilai</th></tr></thead><tbody>${ownBookings.map(b => `<tr><td><b>${esc(b.bookingCode || b.id)}</b></td><td>${esc(b.propertyName || b.unitName || '')}</td><td>${esc(statusLabel(b.status))}</td><td>${money(b.total || b.totalEstimate)}</td></tr>`).join('')}</tbody></table></div><p class="form-help">Informasi ini hanya menampilkan pengajuan yang terhubung dengan akun Anda.</p>` : '<p class="muted">Belum ada booking pada akun Anda. Pilih unit untuk mengajukan booking pertama.</p>';
+                } else {
+                    $('dashboardSummary').innerHTML = bookings[0] ? `<b>${esc(bookings[0].customerName || 'Pelanggan')}</b><p class="muted">${esc(bookings[0].propertyName || bookings[0].unitName || '')}</p><div class="summary-line"><span>Nilai booking</span><b>${money(bookings[0].total || bookings[0].totalEstimate)}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(bookings[0].status))}</b></div>` : '<p class="muted">Belum ada pemesanan yang tercatat.</p>';
+                }
+                $('featuredUnits').innerHTML = visibleProperties().slice(0, 4).map(p => `<div class="unit-mini"><div class="unit-icon">${categoryIcon(p.category)}</div><div><strong>${esc(p.name)}</strong><small>${p.area} m² · ${esc(p.location || 'Area KM150')}</small><small class="price">${money(p.rentPrice || p.salePrice)}</small></div><button class="btn small" onclick="selectUnit('${esc(p.id)}')" ${!p.available ? 'disabled' : ''}>Pilih</button></div>`).join('') || '<p class="muted">Belum ada properti. Admin dapat menambahkan properti melalui menu Kelola Properti.</p>';
+            }
 
             function renderAdminProperties() {if (!hasRole('admin', 'manager')) return; const body = $('adminPropertyRows'); if (!body) return; body.innerHTML = visibleProperties().map(p => {const img = photoSource(photosFor(p.id)[0]); return `<tr><td>${img ? `<img class="admin-photo" src="${esc(img)}" alt="">` : '—'}</td><td><b>${esc(p.name)}</b><br><small>${esc(p.location)}</small></td><td>${p.transactionType === 'both' ? 'Sewa & Jual' : p.transactionType === 'sale' ? 'Dijual' : 'Disewakan'}</td><td>${money(p.rentPrice)}</td><td>${money(p.salePrice)}</td><td>${p.available ? 'Tersedia' : 'Tidak tersedia'}</td><td><button class="btn small light" onclick="editAdminProperty('${esc(p.id)}')">Edit</button> <button class="btn small danger" onclick="deleteAdminProperty('${esc(p.id)}')">Hapus</button></td></tr>`}).join('') || '<tr><td colspan="7" class="empty">Belum ada data properti di Firestore. Gunakan form di atas untuk menambahkan properti pertama.</td></tr>'}
             function adminPhotosFor(id) {return photosFor(id)}
@@ -1616,50 +1794,266 @@
                     } await deleteDoc(doc(db, 'properties', id)); alert('Properti dan fotonya berhasil dihapus.')
                 } catch (e) {alert('Gagal menghapus properti: ' + e.message)}
             };
-            function renderCheckout() {const box = $('checkoutContent'); if (!bookings.length) {box.innerHTML = '<div class="panel empty">Belum ada booking tersimpan di Firestore.</div>'; return } const selected = bookings.find(b => b.id === currentBookingId) || bookings[0]; currentBookingId = selected.id; const total = Number(selected.total || selected.totalEstimate || 0), paid = Number(selected.paid || 0), due = Math.max(0, total - paid), isAdmin = hasRole('admin', 'manager', 'finance'); box.innerHTML = `<div class="panel"><h3>Riwayat Booking</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Pelanggan</th><th>Properti</th><th>Transaksi</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${bookings.map(b => `<tr><td>${esc(b.bookingCode || b.id)}</td><td>${esc(b.customerName || '')}</td><td>${esc(b.propertyName || b.unitName || '')}</td><td>${b.transactionType === 'sale' ? 'Beli' : 'Sewa'}</td><td>${money(b.total || b.totalEstimate)}</td><td>${hasRole('admin', 'manager') ? `<select class="control" onchange="updateBookingStatus('${esc(b.id)}',this.value)"><option value="Menunggu Persetujuan" ${['Menunggu Persetujuan', 'Menunggu Pembayaran'].includes(b.status) ? 'selected' : ''}>Menunggu</option><option value="Disetujui" ${b.status === 'Disetujui' ? 'selected' : ''}>Disetujui</option><option value="Ditolak" ${b.status === 'Ditolak' ? 'selected' : ''}>Ditolak</option><option value="Selesai" ${b.status === 'Selesai' ? 'selected' : ''}>Selesai</option></select>` : esc(statusLabel(b.status))}</td><td><button class="btn small light" onclick="openCheckout('${esc(b.id)}')">Detail</button></td></tr>`).join('')}</tbody></table></div></div><div class="checkout-grid" style="margin-top:15px"><div class="panel"><h3>Detail Pemesanan</h3><div class="summary-line"><span>No. Booking</span><b>${esc(selected.bookingCode || selected.id)}</b></div><div class="summary-line"><span>Pelanggan</span><b>${esc(selected.customerName || '')}</b></div><div class="summary-line"><span>WhatsApp</span><b>${esc(selected.phone || '')}</b></div><div class="summary-line"><span>Properti</span><b>${esc(selected.propertyName || selected.unitName || '')}</b></div><div class="summary-line"><span>Rencana mulai</span><b>${esc(selected.startDate || '—')}</b></div><div class="summary-line"><span>Jenis transaksi</span><b>${selected.transactionType === 'sale' ? 'Pembelian' : 'Sewa'}</b></div><div class="summary-line"><span>Durasi</span><b>${selected.transactionType === 'sale' ? '—' : Number(selected.duration || 0) + ' bulan'}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(selected.status))}</b></div><div class="summary-line"><span>Catatan</span><b>${esc(selected.notes || '—')}</b></div></div><div class="panel"><h3>Ringkasan Tagihan</h3><div class="summary-line"><span>Total kontrak</span><b>${money(total)}</b></div><div class="summary-line"><span>Uang muka</span><b>${money(selected.dp)}</b></div><div class="summary-line"><span>Sudah dibayar</span><b>${money(paid)}</b></div><div class="summary-line total"><span>Sisa tagihan</span><b>${money(due)}</b></div>${isAdmin ? `<div class="field"><label>Nominal pembayaran dicatat</label><input id="paymentAmount" type="number" min="1" max="${due}" value="${Math.min(due, Number(selected.dp || 0))}" ${due <= 0 ? 'disabled' : ''}></div><div class="field"><label>Metode pembayaran</label><select id="paymentMethod"><option>Transfer Bank</option><option>Virtual Account</option><option>QRIS</option><option>Tunai di Kantor</option></select></div><button class="btn success" style="width:100%" onclick="recordPayment('${esc(selected.id)}')" ${due <= 0 ? 'disabled' : ''}>Catat Pembayaran</button>` : '<p class="notice">Pembayaran akan diverifikasi dan dicatat oleh pengelola.</p>'}</div></div>`}
+            function renderCheckout() {const box = $('checkoutContent'); const visibleBookings = customerOwnBookings(); if (!visibleBookings.length) {currentBookingId = null; box.innerHTML = `<div class="panel empty">${role === 'customer' ? 'Belum ada hasil checkout yang terhubung dengan akun Anda.' : 'Belum ada booking tersimpan di Firestore.'}</div>`; return } const selected = visibleBookings.find(b => b.id === currentBookingId) || visibleBookings[0]; currentBookingId = selected.id; const total = Number(selected.total || selected.totalEstimate || 0), paid = Number(selected.paid || 0), due = Math.max(0, total - paid), isAdmin = hasRole('admin', 'manager', 'finance'); box.innerHTML = `<div class="panel"><h3>Riwayat Booking</h3><div class="table-wrap"><table><thead><tr><th>No. Booking</th><th>Pelanggan</th><th>Properti</th><th>Transaksi</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${visibleBookings.map(b => `<tr><td>${esc(b.bookingCode || b.id)}</td><td>${esc(b.customerName || '')}</td><td>${esc(b.propertyName || b.unitName || '')}</td><td>${b.transactionType === 'sale' ? 'Beli' : 'Sewa'}</td><td>${money(b.total || b.totalEstimate)}</td><td>${esc(statusLabel(b.status))}</td><td><button class="btn small light" onclick="openCheckout('${esc(b.id)}')">Detail</button></td></tr>`).join('')}</tbody></table></div></div><div class="checkout-grid" style="margin-top:15px"><div class="panel"><h3>Detail Pemesanan</h3><div class="summary-line"><span>No. Booking</span><b>${esc(selected.bookingCode || selected.id)}</b></div><div class="summary-line"><span>Pelanggan</span><b>${esc(selected.customerName || '')}</b></div><div class="summary-line"><span>WhatsApp</span><b>${esc(selected.phone || '')}</b></div><div class="summary-line"><span>Properti</span><b>${esc(selected.propertyName || selected.unitName || '')}</b></div><div class="summary-line"><span>Rencana mulai</span><b>${esc(selected.startDate || '—')}</b></div><div class="summary-line"><span>Jenis transaksi</span><b>${selected.transactionType === 'sale' ? 'Pembelian' : 'Sewa'}</b></div><div class="summary-line"><span>Durasi</span><b>${selected.transactionType === 'sale' ? '—' : Number(selected.duration || 0) + ' bulan'}</b></div><div class="summary-line"><span>Status</span><b>${esc(statusLabel(selected.status))}</b></div><div class="summary-line"><span>Catatan</span><b>${esc(selected.notes || '—')}</b></div></div><div class="panel"><h3>Ringkasan Tagihan</h3><div class="summary-line"><span>Total kontrak</span><b>${money(total)}</b></div><div class="summary-line"><span>Uang muka</span><b>${money(selected.dp)}</b></div><div class="summary-line"><span>Sudah dibayar</span><b>${money(paid)}</b></div><div class="summary-line total"><span>Sisa tagihan</span><b>${money(due)}</b></div>${isAdmin ? `<div class="field"><label>Nominal pembayaran dicatat</label><input id="paymentAmount" type="number" min="1" max="${due}" value="${Math.min(due, Number(selected.dp || 0))}" ${due <= 0 ? 'disabled' : ''}></div><div class="field"><label>Metode pembayaran</label><select id="paymentMethod"><option>Transfer Bank</option><option>Virtual Account</option><option>QRIS</option><option>Tunai di Kantor</option></select></div><button class="btn success" style="width:100%" onclick="recordPayment('${esc(selected.id)}')" ${due <= 0 ? 'disabled' : ''}>Catat Pembayaran</button>` : '<p class="notice">Pembayaran akan diverifikasi dan dicatat oleh pengelola.</p>'}</div></div>`}
             window.openCheckout = id => {currentBookingId = id; showPage('checkout')};
-            window.recordPayment = async id => {if (!hasRole('admin', 'manager', 'finance') || !user) {alert('Akses pencatatan pembayaran hanya untuk Finance dan pengelola.'); return } const b = bookings.find(x => x.id === id); if (!b) return; if (!['Disetujui', 'DP Terbayar', 'Pembayaran Sebagian', 'Lunas', 'Selesai'].includes(b.status)) {alert('Booking harus disetujui sebelum pembayaran dicatat.'); return } const total = Number(b.total || b.totalEstimate || 0), paid = Number(b.paid || 0), amount = Number($('paymentAmount')?.value || 0); if (!Number.isFinite(amount) || amount <= 0 || amount > total - paid) {alert('Nominal pembayaran tidak valid.'); return } try {const paymentData = {bookingId: id, bookingCode: b.bookingCode || id, invoiceId: id, customerId: b.customerId || '', propertyId: b.propertyId || b.unitId || '', amount, method: $('paymentMethod').value, recordedBy: user.uid, recordedAt: serverTimestamp()}; await addDoc(collection(db, 'payments'), paymentData); const newPaid = paid + amount, invoiceRef = doc(db, 'invoices', id); await updateDoc(doc(db, 'bookings', id), {paid: newPaid, status: newPaid >= total ? 'Lunas' : newPaid >= Number(b.dp || 0) ? 'DP Terbayar' : 'Pembayaran Sebagian', updatedAt: serverTimestamp()}); await setDoc(invoiceRef, {invoiceCode: 'INV-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', customerName: b.customerName || '', propertyId: b.propertyId || '', propertyName: b.propertyName || '', total, paid: newPaid, due: Math.max(0, total - newPaid), status: newPaid >= total ? 'Lunas' : newPaid > 0 ? 'Sebagian' : 'Belum Dibayar', updatedAt: serverTimestamp(), updatedBy: user.uid}, {merge: true}); alert('Pembayaran dan saldo invoice berhasil diperbarui.')} catch (e) {alert('Gagal mencatat pembayaran: ' + e.message)} };
+            window.recordPayment = async id => {if (!hasRole('admin', 'manager', 'finance') || !user) {alert('Akses pencatatan pembayaran hanya untuk Finance dan pengelola.'); return } const b = bookings.find(x => x.id === id); if (!b) return; if (!['Disetujui', 'DP Terbayar', 'Pembayaran Sebagian', 'Lunas', 'Selesai'].includes(b.status)) {alert('Booking harus disetujui sebelum pembayaran dicatat.'); return } const total = Number(b.total || b.totalEstimate || 0), paid = Number(b.paid || 0), amount = Number($('paymentAmount')?.value || 0); if (!Number.isFinite(amount) || amount <= 0 || amount > total - paid) {alert('Nominal pembayaran tidak valid.'); return } try {const paymentData = {bookingId: id, bookingCode: b.bookingCode || id, invoiceId: id, customerId: b.customerId || '', propertyId: b.propertyId || b.unitId || '', amount, method: $('paymentMethod').value, recordedBy: user.uid, recordedAt: serverTimestamp()}; await addDoc(collection(db, 'payments'), paymentData); const newPaid = paid + amount, invoiceRef = doc(db, 'invoices', id); await updateDoc(doc(db, 'bookings', id), {paid: newPaid, status: newPaid >= total ? 'Lunas' : newPaid >= Number(b.dp || 0) ? 'DP Terbayar' : 'Pembayaran Sebagian', updatedAt: serverTimestamp()}); await setDoc(invoiceRef, {invoiceCode: 'INV-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', customerName: b.customerName || '', propertyId: b.propertyId || '', propertyName: b.propertyName || '', total, paid: newPaid, due: Math.max(0, total - newPaid), status: newPaid >= total ? 'Lunas' : newPaid > 0 ? 'Sebagian' : 'Belum Dibayar', updatedAt: serverTimestamp(), updatedBy: user.uid}, {merge: true}); let left=amount; const dueSchedules=billingSchedules.filter(x=>x.bookingId===id&&x.status!=='Lunas').sort((a,b)=>String(a.dueDate||'').localeCompare(String(b.dueDate||''))); for(const sch of dueSchedules){if(left<=0)break;const balance=Math.max(0,Number(sch.amount||0)-Number(sch.paidAmount||0)),allocated=Math.min(left,balance),nextPaid=Number(sch.paidAmount||0)+allocated;await updateDoc(doc(db,'payment_schedules',sch.id),{paidAmount:nextPaid,status:nextPaid>=Number(sch.amount||0)?'Lunas':'Sebagian',lastPaymentAt:serverTimestamp(),updatedAt:serverTimestamp()});left-=allocated;} alert('Pembayaran dan saldo invoice berhasil diperbarui.')} catch (e) {alert('Gagal mencatat pembayaran: ' + e.message)} };
             window.updateBookingStatus = async (id, status) => {
-                if (!adminOnly() || !user) return; try {
-                    const b = bookings.find(x => x.id === id); if (!b) throw Error('Booking tidak ditemukan.'); await updateDoc(doc(db, 'bookings', id), {status, updatedAt: serverTimestamp(), updatedBy: user.uid}); if (status === 'Disetujui') {
-                        const cRef = doc(db, 'contracts', id), cSnap = await getDoc(cRef); let contractData = cSnap.exists() ? cSnap.data() : null;
-                        if (!contractData) {const start = b.startDate || new Date().toISOString().slice(0, 10); let end = ''; if (b.transactionType !== 'sale') {const d = new Date(start + 'T00:00:00'); d.setMonth(d.getMonth() + Math.max(1, Number(b.duration || 1))); end = d.toISOString().slice(0, 10)} contractData = {contractCode: 'KTR-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', tenantName: b.customerName || '', phone: b.phone || '', email: b.email || '', propertyId: b.propertyId || b.unitId || '', propertyName: b.propertyName || b.unitName || '', transactionType: b.transactionType || 'rent', startDate: start, endDate: end, duration: Number(b.duration || 0), contractValue: Number(b.total || b.totalEstimate || 0), status: 'Aktif', createdAt: serverTimestamp(), createdBy: user.uid}; await setDoc(cRef, contractData);}
-                        const invRef = doc(db, 'invoices', id), invSnap = await getDoc(invRef); if (!invSnap.exists()) await setDoc(invRef, {invoiceCode: 'INV-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', customerName: b.customerName || '', propertyId: b.propertyId || b.unitId || '', propertyName: b.propertyName || b.unitName || '', total: Number(b.total || b.totalEstimate || 0), paid: Number(b.paid || 0), due: Math.max(0, Number(b.total || b.totalEstimate || 0) - Number(b.paid || 0)), status: Number(b.paid || 0) > 0 ? 'Sebagian' : 'Belum Dibayar', createdAt: serverTimestamp(), createdBy: user.uid});
-                        if (b.customerId) {await setDoc(doc(db, 'tenants', b.customerId), {uid: b.customerId, name: b.customerName || '', phone: b.phone || '', email: b.email || '', propertyId: b.propertyId || b.unitId || '', propertyName: b.propertyName || b.unitName || '', transactionType: b.transactionType || 'rent', bookingId: id, contractId: id, status: 'Aktif', updatedAt: serverTimestamp()}, {merge: true})}
-                        if (b.propertyId || b.unitId) await updateDoc(doc(db, 'properties', b.propertyId || b.unitId), {available: false, updatedAt: serverTimestamp(), updatedBy: user.uid});
-                    } else if (status === 'Ditolak') {/* no contract/invoice is created for rejected applications */}
-                    alert(status === 'Disetujui' ? 'Booking disetujui. Kontrak, invoice, dan profil tenant telah disinkronkan.' : 'Status booking diperbarui.');
-                } catch (e) {console.error(e); alert('Gagal memperbarui status booking: ' + e.message)}
+                if (!hasRole('admin', 'manager', 'approver') || !user) {alert('Keputusan booking hanya dapat dilakukan Approver, Manager, atau Admin.'); return}
+                if (!['Disetujui', 'Ditolak', 'Perlu Revisi'].includes(status)) {alert('Keputusan tidak valid.'); return}
+                try {
+                    const b = bookings.find(x => x.id === id); if (!b) throw Error('Booking tidak ditemukan.');
+                    if (b.status !== 'Menunggu Persetujuan') throw Error('Booking belum dikirim Marketing atau sudah diproses.');
+                    const decisionNote = prompt('Catatan keputusan (wajib untuk Ditolak/Perlu Revisi):', '') || '';
+                    if (status !== 'Disetujui' && !decisionNote.trim()) throw Error('Catatan wajib diisi untuk penolakan atau revisi.');
+                    const propertyId = b.propertyId || b.unitId;
+                    if (status === 'Disetujui') {
+                        if (!propertyId) throw Error('Booking tidak memiliki referensi properti. Periksa data unit sebelum approval.');
+                        const start = b.startDate || new Date().toISOString().slice(0, 10); let end = '';
+                        if (b.transactionType !== 'sale') {const d = new Date(start + 'T00:00:00'); d.setMonth(d.getMonth() + Math.max(1, Number(b.duration || 1))); end = b.spkData?.endDate || d.toISOString().slice(0, 10)}
+                        const sd=b.spkData||{}, total = Number(sd.contractValue ?? b.total ?? b.totalEstimate ?? 0), tenantId = b.customerId || id;
+                        await runTransaction(db, async tx => {
+                            const pRef = doc(db, 'properties', propertyId), bRef = doc(db, 'bookings', id), cRef = doc(db, 'contracts', id), invRef = doc(db, 'invoices', id), tRef = doc(db, 'tenants', tenantId);
+                            const pSnap = await tx.get(pRef), cSnap = await tx.get(cRef), invSnap = await tx.get(invRef);
+                            if (!pSnap.exists()) throw Error('Data properti tidak ditemukan.');
+                            const pd = pSnap.data(); if (pd.available === false && pd.reservedBookingId !== id) throw Error('Unit sudah tidak tersedia atau telah dipesan.');
+                            tx.update(pRef, {available: false, reservedBookingId: id, updatedAt: serverTimestamp(), updatedBy: user.uid});
+                            tx.update(bRef, {status, approvalNote: decisionNote.trim(), approvedBy: user.uid, approvedAt: serverTimestamp(), updatedAt: serverTimestamp(), updatedBy: user.uid, statusHistory: arrayUnion({status, actorUid: user.uid, actorRole: role, note: decisionNote.trim(), at: new Date().toISOString()})});
+                            if (!cSnap.exists()) tx.set(cRef, {contractCode: 'KTR-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', tenantId, tenantName: sd.legalName || b.customerName || '', phone: sd.phone || b.phone || '', email: sd.email || b.email || '', customerIdentity: sd.identity || '', customerAddress: sd.address || '', representative: sd.representative || '', position: sd.position || '', spkData: sd, deposit: Number(sd.deposit||0), dueDay: Number(sd.dueDay||5), billingCycle: 'monthly', propertyId, propertyName: b.propertyName || b.unitName || '', transactionType: b.transactionType || 'rent', startDate: start, endDate: end, duration: Number(b.duration || 0), contractValue: total, status: 'Aktif', activatedAt: serverTimestamp(), createdAt: serverTimestamp(), createdBy: user.uid});
+                            if (!invSnap.exists()) tx.set(invRef, {invoiceCode: 'INV-' + (b.bookingCode || id), bookingId: id, bookingCode: b.bookingCode || id, customerId: b.customerId || '', customerName: sd.legalName || b.customerName || '', dueDate: sd.startDate || b.startDate || start, billingCycle: 'monthly', propertyId, propertyName: b.propertyName || b.unitName || '', total, paid: Number(b.paid || 0), due: Math.max(0, total - Number(b.paid || 0)), status: Number(b.paid || 0) > 0 ? 'Sebagian' : 'Belum Dibayar', createdAt: serverTimestamp(), createdBy: user.uid});
+                            tx.set(tRef, {uid: b.customerId || '', name: b.customerName || '', phone: b.phone || '', email: b.email || '', propertyId, propertyName: b.propertyName || b.unitName || '', transactionType: b.transactionType || 'rent', bookingId: id, contractId: id, status: 'Aktif', activatedAt: serverTimestamp(), updatedAt: serverTimestamp()}, {merge: true});
+                        });
+                        // Persetujuan Management langsung mengaktifkan kontrak dan membuat jadwal tagihan.
+                        if (b.transactionType !== 'sale') {
+                            const months=Math.max(1,Number(b.duration||1)), day=Math.min(28,Math.max(1,Number(sd.dueDay||5))), monthly=Number(sd.monthlyAmount|| (total/months));
+                            const startDate=sd.startDate||start, startObj=new Date(startDate+'T00:00:00');
+                            const firstDue=new Date(startObj.getFullYear(),startObj.getMonth(),day); if(firstDue<startObj) firstDue.setMonth(firstDue.getMonth()+1);
+                            for(let n=0;n<months;n++){const dueDate=new Date(firstDue.getFullYear(),firstDue.getMonth()+n,day).toISOString().slice(0,10), scheduleId=id+'-'+dueDate.replaceAll('-',''); await setDoc(doc(db,'payment_schedules',scheduleId),{contractId:id,bookingId:id,contractCode:'KTR-'+(b.bookingCode||id),customerId:b.customerId||'',customerName:sd.legalName||b.customerName||'',phone:sd.phone||b.phone||'',propertyName:b.propertyName||b.unitName||'',amount:monthly,paidAmount:0,dueDate,periodLabel:new Date(dueDate+'T00:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'}),status:'Belum Dibayar',createdAt:serverTimestamp(),createdBy:user.uid},{merge:true});}
+                        } else {
+                            await setDoc(doc(db,'payment_schedules',id+'-SALE'),{contractId:id,bookingId:id,contractCode:'KTR-'+(b.bookingCode||id),customerId:b.customerId||'',customerName:sd.legalName||b.customerName||'',phone:sd.phone||b.phone||'',propertyName:b.propertyName||b.unitName||'',amount:total,paidAmount:0,dueDate:start,status:'Belum Dibayar',periodLabel:'Pembayaran pembelian',createdAt:serverTimestamp(),createdBy:user.uid},{merge:true});
+                        }
+                        alert('Pengajuan disetujui. Kontrak otomatis AKTIF, data tenant diperbarui, dan jadwal tagihan masuk ke Accounting.');
+                    } else {
+                        await updateDoc(doc(db, 'bookings', id), {status, approvalNote: decisionNote.trim(), approvedBy: user.uid, approvedAt: serverTimestamp(), updatedAt: serverTimestamp(), updatedBy: user.uid, statusHistory: arrayUnion({status, actorUid: user.uid, actorRole: role, note: decisionNote.trim(), at: new Date().toISOString()})});
+                        alert(status === 'Ditolak' ? 'Pengajuan ditolak dan catatan keputusan tersimpan.' : 'Pengajuan dikembalikan untuk revisi Marketing.');
+                    }
+                } catch (e) {console.error(e); alert('Gagal memproses keputusan booking: ' + e.message)}
+            };
+
+            function marketingStage(b) {
+                const s = String(b.status || '').trim().toLowerCase();
+                if (['disetujui','dp terbayar','pembayaran sebagian','lunas','selesai'].includes(s) || b.contractStatus === 'Aktif') return 'Kontrak / Booking Disetujui';
+                if (['menunggu persetujuan','menunggu approval'].includes(s)) return 'Menunggu Approval Management';
+                if (['ditolak','rejected'].includes(s)) return 'Ditolak Management';
+                if (['perlu revisi','revisi'].includes(s)) return 'Perlu Revisi Marketing';
+                if (['menunggu verifikasi marketing','menunggu verifikasi','pending','baru',''].includes(s)) return b.marketingDossierComplete ? 'Data Lengkap – Siap Dikirim' : 'Menunggu Verifikasi Marketing';
+                return statusLabel(b.status);
+            }
+            function isMarketingEditable(b) {
+                const s = String(b.status || '').trim().toLowerCase();
+                return ['menunggu verifikasi marketing','menunggu verifikasi','pending','baru','perlu revisi','revisi',''].includes(s);
+            }
+            function renderBookingWorkflow() {
+                const marketingBody = $('marketingBookingRows');
+                if (marketingBody && hasRole('admin', 'manager', 'marketing')) {
+                    // Tampilkan semua booking sebagai satu register, bukan hanya subset status.
+                    // Semua tindakan memperbarui dokumen bookings/{id} yang sama dengan nomor booking asal.
+                    const rows = [...bookings].sort((a,b) => (dateValue(b.createdAt)?.getTime()||0) - (dateValue(a.createdAt)?.getTime()||0));
+                    marketingBody.innerHTML = rows.map(b => {
+                        const editable = isMarketingEditable(b);
+                        const action = editable
+                            ? `<button class="btn small" onclick="openMarketingDossier('${esc(b.id)}')">${b.marketingDossierComplete ? 'Edit Data & SPK' : 'Lengkapi Data & SPK'}</button>`
+                            : b.spkData
+                                ? `<button class="btn small light" onclick="previewSPKForBooking('${esc(b.id)}')">Lihat SPK</button>`
+                                : '<span class="muted">Tidak ada tindakan</span>';
+                        const source = b.source === 'marketing_entry' ? 'Input langsung Marketing' : (b.source === 'customer_portal' || b.source === 'public_portal' ? 'Booking Customer' : esc(b.source || 'Booking lama'));
+                        return `<tr><td><b>${esc(b.bookingCode || b.id)}</b></td><td>${dateText(b.createdAt)}</td><td>${esc(b.customerName || 'Belum dilengkapi')}<br><small>${esc(b.phone || '')}</small></td><td>${esc(b.propertyName || b.unitName || '—')}</td><td>${money(b.total || b.totalEstimate)}</td><td>${source}</td><td><span class="pill ${marketingStage(b).includes('Aktif') || marketingStage(b).includes('Disetujui') ? 'green' : marketingStage(b).includes('Ditolak') ? 'red' : 'orange'}">${esc(marketingStage(b))}</span></td><td>${action}</td></tr>`;
+                    }).join('') || '<tr><td colspan="8" class="empty">Belum ada booking tercatat. Booking Customer dan booking yang dibuat Marketing akan tampil di sini setelah tersimpan.</td></tr>';
+                }
+                const approvalBody = $('approvalRows');
+                if (approvalBody && hasRole('admin', 'manager', 'approver')) {
+                    const pending = bookings.filter(b => ['menunggu persetujuan','menunggu approval'].includes(String(b.status||'').trim().toLowerCase()));
+                    const approved = bookings.filter(b => ['disetujui','dp terbayar','pembayaran sebagian','lunas','selesai'].includes(String(b.status||'').trim().toLowerCase()));
+                    const closed = bookings.filter(b => ['perlu revisi','ditolak'].includes(String(b.status||'').trim().toLowerCase()));
+                    $('approvalPending').textContent = pending.length; $('approvalApproved').textContent = approved.length; $('approvalRevision').textContent = bookings.filter(b => String(b.status||'').toLowerCase() === 'perlu revisi').length; $('approvalRejected').textContent = bookings.filter(b => String(b.status||'').toLowerCase() === 'ditolak').length;
+                    approvalBody.innerHTML = pending.map(b => `<tr><td><b>${esc(b.bookingCode || b.id)}</b></td><td>${esc(b.customerName || '')}</td><td>${esc(b.phone || '')}</td><td>${esc(b.propertyName || '')}</td><td>${esc(b.startDate || '—')}<br><small>${b.transactionType === 'sale' ? 'Pembelian' : Number(b.duration || 0) + ' bulan'}</small></td><td>${money(b.total || b.totalEstimate)}</td><td>${esc(b.marketingOwner || b.createdBy || '—')}</td><td>${b.spkData ? `<button class="btn small light" onclick="previewSPKForBooking('${esc(b.id)}')">Lihat SPK</button>` : '<span class="pill orange">SPK belum ada</span>'}<div class="table-actions"><button class="btn small success" onclick="updateBookingStatus('${esc(b.id)}','Disetujui')">Approve</button><button class="btn small light" onclick="updateBookingStatus('${esc(b.id)}','Perlu Revisi')">Revisi</button><button class="btn small danger" onclick="updateBookingStatus('${esc(b.id)}','Ditolak')">Tolak</button></div></td></tr>`).join('') || '<tr><td colspan="8" class="empty">Tidak ada booking menunggu persetujuan.</td></tr>';
+                    $('approvalApprovedRows').innerHTML = approved.map(b => {const c=contracts.find(x=>x.bookingId===b.id||x.id===b.id); return `<tr><td><b>${esc(b.bookingCode||b.id)}</b></td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${money(b.total||b.totalEstimate)}</td><td>${dateText(b.approvedAt)}</td><td>${esc(c?.status||'Menunggu data kontrak')}</td></tr>`}).join('') || '<tr><td colspan="6" class="empty">Belum ada pengajuan yang disetujui.</td></tr>';
+                    $('approvalClosedRows').innerHTML = closed.map(b=>`<tr><td>${esc(b.bookingCode||b.id)}</td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${esc(b.status)}</td><td>${esc(b.approvalNote||'—')}</td><td>${dateText(b.approvedAt||b.updatedAt)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Belum ada revisi atau penolakan.</td></tr>';
+                }
+            }
+            const DEFAULT_SPK_CLAUSES = `PASAL 1 – PARA PIHAK DAN OBJEK PERJANJIAN
+Para pihak sepakat bahwa Pengelola menyediakan dan Customer menggunakan unit sebagaimana disebutkan dalam SPK ini. Identitas dan kewenangan penandatangan wajib dibuktikan dengan dokumen yang sah.
+
+PASAL 2 – JANGKA WAKTU
+Masa penggunaan berlaku sejak tanggal mulai sampai tanggal berakhir sebagaimana tercantum. Perpanjangan hanya berlaku berdasarkan persetujuan tertulis para pihak.
+
+PASAL 3 – NILAI KONTRAK DAN PEMBAYARAN
+Customer wajib membayar nilai sewa/harga, deposit, dan biaya lain sesuai jadwal serta invoice resmi. Pembayaran dianggap sah setelah diterima dan diverifikasi oleh Accounting Pengelola.
+
+PASAL 4 – JAMINAN / DEPOSIT
+Deposit (jika ada) menjadi jaminan pemenuhan kewajiban Customer dan dapat diperhitungkan terhadap kewajiban yang sah setelah dilakukan pemeriksaan dan pemberitahuan tertulis.
+
+PASAL 5 – PENGGUNAAN UNIT DAN PERIZINAN
+Customer menggunakan unit sesuai peruntukan yang disetujui, mengurus izin usaha dan perizinan yang menjadi tanggung jawabnya, serta mematuhi ketentuan operasional, keselamatan, kebersihan, dan tata tertib kawasan.
+
+PASAL 6 – HAK DAN KEWAJIBAN PENGELOLA
+Pengelola berhak menerima pembayaran dan melakukan pengawasan sesuai perjanjian. Pengelola berkewajiban menyediakan hak penggunaan unit sesuai ruang lingkup yang disepakati dan menangani fasilitas bersama sesuai ketentuan operasional.
+
+PASAL 7 – HAK DAN KEWAJIBAN CUSTOMER
+Customer wajib menjaga unit, membayar tepat waktu, tidak mengalihkan hak penggunaan tanpa persetujuan tertulis, tidak melakukan kegiatan melanggar hukum, dan bertanggung jawab atas kerusakan yang disebabkan oleh Customer atau pihak yang berada di bawah tanggung jawabnya.
+
+PASAL 8 – PEMELIHARAAN, UTILITAS, DAN BIAYA TAMBAHAN
+Pembagian tanggung jawab pemeliharaan, listrik, air, kebersihan, keamanan, pajak, retribusi, dan biaya lain mengikuti rincian kesepakatan tertulis atau lampiran yang menjadi bagian SPK.
+
+PASAL 9 – LARANGAN DAN KEPATUHAN
+Customer dilarang menggunakan unit untuk kegiatan yang bertentangan dengan hukum, mengganggu ketertiban, membahayakan kawasan, atau mengubah bangunan/instalasi tanpa persetujuan tertulis Pengelola.
+
+PASAL 10 – WANPRESTASI DAN DENDA
+Keterlambatan pembayaran atau pelanggaran kewajiban wajib diberitahukan secara tertulis. Denda, masa tenggang, dan tindakan pemulihan hanya berlaku apabila besaran dan prosedurnya telah disepakati secara tertulis dalam SPK atau addendum.
+
+PASAL 11 – PENGAKHIRAN DAN SERAH TERIMA
+Pengakhiran sebelum waktunya, pengosongan, pengembalian kunci, pemeriksaan kondisi unit, dan penyelesaian kewajiban dilakukan berdasarkan berita acara dan ketentuan yang disepakati para pihak.
+
+PASAL 12 – KEADAAN KAHAR
+Para pihak akan bermusyawarah apabila terjadi keadaan di luar kendali wajar yang secara langsung menghambat pelaksanaan kewajiban. Pihak yang terdampak wajib menyampaikan pemberitahuan dan bukti yang wajar.
+
+PASAL 13 – PENYELESAIAN PERSELISIHAN
+Perselisihan diselesaikan terlebih dahulu melalui musyawarah. Apabila tidak tercapai kesepakatan, para pihak mengikuti mekanisme penyelesaian dan domisili hukum yang disepakati dalam perjanjian final.
+
+PASAL 14 – PENUTUP DAN LAMPIRAN
+SPK dan lampirannya menjadi dasar penyusunan perjanjian final. Perubahan hanya sah apabila dibuat tertulis dan disetujui para pihak.`;
+            function openMarketingDossier(id) {
+                if (!hasRole('admin','manager','marketing')) {alert('Akses hanya untuk Marketing dan pengelola.');return;}
+                const b=bookings.find(x=>x.id===id); if(!b)return; if(!isMarketingEditable(b)){alert('Booking ini sudah dikirim ke Management atau sudah diputuskan. Untuk perubahan, minta Management mengembalikan status menjadi Perlu Revisi.');return;}
+                $('marketingDossierPanel').style.display='block'; $('spkBookingId').value=id; $('spkBookingLabel').textContent=b.bookingCode||id;
+                const d=b.spkData||{};
+                $('spkLegalName').value=d.legalName||b.customerName||''; $('spkIdentity').value=d.identity||''; $('spkRepresentative').value=d.representative||''; $('spkPosition').value=d.position||'';
+                $('spkPhone').value=d.phone||b.phone||''; $('spkEmail').value=d.email||b.email||''; $('spkAddress').value=d.address||'';
+                $('spkValue').value=d.contractValue??b.total??b.totalEstimate??0; $('spkMonthlyAmount').value=d.monthlyAmount||''; $('spkDeposit').value=d.deposit||0; $('spkStart').value=d.startDate||b.startDate||''; $('spkEnd').value=d.endDate||''; $('spkDueDay').value=d.dueDay||5; $('spkMarketingPIC').value=d.marketingPIC||user?.email||''; $('spkPurpose').value=d.purpose||''; $('spkClauses').value=d.clauses||DEFAULT_SPK_CLAUSES; $('spkSpecial').value=d.specialTerms||'';
+                $('marketingDossierPanel').scrollIntoView({behavior:'smooth',block:'start'});
+            }
+            window.openMarketingDossier=openMarketingDossier;
+            window.closeMarketingDossier=()=>{$('marketingDossierPanel').style.display='none';$('marketingDossierForm').reset();};
+            function collectSPKData(){return {legalName:$('spkLegalName').value.trim(),identity:$('spkIdentity').value.trim(),representative:$('spkRepresentative').value.trim(),position:$('spkPosition').value.trim(),phone:$('spkPhone').value.trim(),email:$('spkEmail').value.trim(),address:$('spkAddress').value.trim(),contractValue:Number($('spkValue').value||0),monthlyAmount:Number($('spkMonthlyAmount').value||0),deposit:Number($('spkDeposit').value||0),startDate:$('spkStart').value,endDate:$('spkEnd').value,dueDay:Math.min(28,Math.max(1,Number($('spkDueDay').value||5))),marketingPIC:$('spkMarketingPIC').value.trim(),purpose:$('spkPurpose').value.trim(),clauses:$('spkClauses').value.trim(),specialTerms:$('spkSpecial').value.trim(),updatedAt:new Date().toISOString()};}
+            $('marketingDossierForm').addEventListener('submit',async e=>{e.preventDefault();if(!hasRole('admin','manager','marketing')||!user)return;const id=$('spkBookingId').value,b=bookings.find(x=>x.id===id);if(!b)return;const d=collectSPKData();if(!d.legalName||!d.identity||!d.phone||!d.address||!d.startDate||!d.clauses){alert('Lengkapi nama resmi, identitas, kontak, alamat, tanggal mulai, dan klausul SPK.');return;}try{await updateDoc(doc(db,'bookings',id),{spkData:d,customerName:d.legalName,phone:d.phone,email:d.email,startDate:d.startDate,total:d.contractValue,marketingDossierComplete:true,marketingDossierBy:user.uid,marketingDossierAt:serverTimestamp(),updatedAt:serverTimestamp()});alert('Data customer dan draf SPK berhasil disimpan. Silakan preview/cetak sebelum dikirim ke Management.');}catch(err){alert('Gagal menyimpan SPK: '+err.message);}});
+            function spkHTML(b,d){const clauses=esc(d.clauses||DEFAULT_SPK_CLAUSES).replace(/\n/g,'<br>');return `<!doctype html><html><head><meta charset="utf-8"><title>SPK ${esc(b.bookingCode||b.id)}</title><style>body{font:13px/1.6 Arial,sans-serif;color:#202a35;margin:32px auto;max-width:850px;padding:20px}h1,h2{text-align:center;margin:4px}h1{font-size:20px}h2{font-size:16px;margin-bottom:22px}.meta{border-collapse:collapse;width:100%;margin:18px 0}.meta td{border:1px solid #bbb;padding:7px}.clauses{white-space:normal;text-align:justify}.sign{display:flex;justify-content:space-between;gap:60px;margin-top:70px}.sign>div{width:45%;text-align:center}.sign span{display:block;margin-top:85px;border-top:1px solid #333;padding-top:6px}.note{background:#f5f5f5;padding:10px;font-size:11px}@media print{body{margin:12mm auto;padding:0}.note{background:white}}</style></head><body><h1>REST AREA KM150 TOL CIPALI</h1><h2>SURAT PERJANJIAN / SPK PENGGUNAAN UNIT</h2><p style="text-align:center">Nomor: SPK-${esc(b.bookingCode||b.id)}</p><p>Pada hari ini, para pihak yang bertanda tangan di bawah ini sepakat untuk mengikatkan diri dalam penggunaan unit dengan rincian berikut:</p><table class="meta"><tr><td width="28%">Pihak Customer</td><td>${esc(d.legalName)}</td></tr><tr><td>NIK / NIB / Identitas</td><td>${esc(d.identity)}</td></tr><tr><td>Penanggung Jawab</td><td>${esc(d.representative||'—')} ${d.position?'('+esc(d.position)+')':''}</td></tr><tr><td>Alamat</td><td>${esc(d.address)}</td></tr><tr><td>Kontak</td><td>${esc(d.phone)} · ${esc(d.email||'—')}</td></tr><tr><td>Unit</td><td>${esc(b.propertyName||b.unitName||'')}</td></tr><tr><td>Jenis / Peruntukan</td><td>${b.transactionType==='sale'?'Pembelian':'Sewa'} · ${esc(d.purpose||'Sesuai kesepakatan')}</td></tr><tr><td>Masa Kontrak</td><td>${esc(d.startDate)} s.d. ${esc(d.endDate||'sesuai durasi booking')}</td></tr><tr><td>Nilai Kontrak</td><td>${money(d.contractValue)}</td></tr><tr><td>Deposit</td><td>${money(d.deposit)}</td></tr><tr><td>Jatuh Tempo</td><td>Tanggal ${esc(d.dueDay)} setiap bulan (jika berlaku)</td></tr></table><div class="clauses">${clauses}</div><h3>Ketentuan Khusus</h3><p>${esc(d.specialTerms||'Tidak ada ketentuan khusus tambahan.')}</p><p class="note">DRAF SPK: Dokumen ini merupakan template operasional untuk ditinjau dan disesuaikan. Sebelum ditandatangani, pastikan kewenangan para pihak, lampiran, nilai, pajak/biaya, sanksi, pilihan hukum, dan klausul sesuai kebijakan perusahaan serta telah ditinjau penasihat hukum.</p><div class="sign"><div>PIHAK PENGELOLA<span>Nama / Jabatan</span></div><div>PIHAK CUSTOMER<span>${esc(d.representative||d.legalName)}</span></div></div><p style="margin-top:35px">Disiapkan oleh Marketing: ${esc(d.marketingPIC||'—')}</p><script>window.onload=()=>window.print()<\/script></body></html>`;}
+            window.printSPK=()=>{const id=$('spkBookingId').value,b=bookings.find(x=>x.id===id);if(!b){alert('Pilih booking terlebih dahulu.');return;}const d=collectSPKData();if(!d.legalName||!d.identity||!d.address){alert('Lengkapi data customer sebelum mencetak SPK.');return;}const w=window.open('','_blank','width=900,height=800');if(!w){alert('Izinkan pop-up untuk mencetak SPK.');return;}w.document.write(spkHTML(b,d));w.document.close();};
+            window.previewSPKForBooking=id=>{const b=bookings.find(x=>x.id===id);if(!b?.spkData){alert('SPK belum dilengkapi Marketing.');return;}const w=window.open('','_blank','width=900,height=800');if(!w)return;w.document.write(spkHTML(b,b.spkData));w.document.close();};
+            window.sendBookingToApproval = async id => {
+                if (!hasRole('admin', 'manager', 'marketing') || !user) {alert('Akses verifikasi hanya untuk Marketing dan pengelola.'); return}
+                let b = bookings.find(x => x.id === id); if (!b || !isMarketingEditable(b)) {alert('Booking ini tidak berada pada tahap verifikasi Marketing. Periksa status booking pada register.'); return}
+                if ($('spkBookingId').value === id && $('marketingDossierPanel').style.display !== 'none') {
+                    const d=collectSPKData(); if(!d.legalName||!d.identity||!d.phone||!d.address||!d.startDate||!d.clauses){alert('Lengkapi nama resmi, identitas, kontak, alamat, tanggal mulai, dan klausul SPK.');return;}
+                    try {await updateDoc(doc(db,'bookings',id),{spkData:d,customerName:d.legalName,phone:d.phone,email:d.email,startDate:d.startDate,total:d.contractValue,marketingDossierComplete:true,marketingDossierBy:user.uid,marketingDossierAt:serverTimestamp(),updatedAt:serverTimestamp()});b={...b,spkData:d,marketingDossierComplete:true};} catch(err){alert('Gagal menyimpan kelengkapan SPK: '+err.message);return;}
+                }
+                if (!b.marketingDossierComplete || !b.spkData) {alert('Lengkapi dan simpan data customer serta SPK terlebih dahulu.'); openMarketingDossier(id); return;}
+                const note = prompt('Catatan verifikasi Marketing (opsional):', '') || '';
+                try {await updateDoc(doc(db, 'bookings', id), {status: 'Menunggu Persetujuan', marketingStatus: 'Terverifikasi', marketingReviewedBy: user.uid, marketingReviewedAt: serverTimestamp(), marketingNote: note.trim(), updatedAt: serverTimestamp(), statusHistory: arrayUnion({status: 'Menunggu Persetujuan', actorUid: user.uid, actorRole: role, note: note.trim(), at: new Date().toISOString()})}); alert('Pengajuan dan SPK berhasil dikirim ke antrian Management Approval.')} catch (e) {alert('Gagal mengirim ke Approval: ' + e.message)}
             };
 
             function renderLeads() {if (!hasRole('admin', 'manager', 'marketing')) return; $('leadCount').textContent = leads.length; $('leadFollow').textContent = leads.filter(l => ['Follow-up', 'Negosiasi'].includes(l.status)).length; $('leadWon').textContent = leads.filter(l => l.status === 'Closing').length; $('leadRate').textContent = (leads.length ? Math.round(leads.filter(l => l.status === 'Closing').length / leads.length * 100) : 0) + '%'; $('leadRows').innerHTML = leads.map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(visibleProperties().find(p => p.id === (l.propertyId || l.unit))?.name || 'Belum ditentukan')}</td><td><select class="control" onchange="updateLeadStatus('${esc(l.id)}',this.value)">${['Prospek Baru', 'Follow-up', 'Negosiasi', 'Closing', 'Tidak Lanjut'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td>${esc(l.note || '—')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Belum ada prospek di Firestore.</td></tr>'}
             window.updateLeadStatus = async (id, status) => {if (!hasRole('admin', 'manager', 'marketing')) {alert('Akses CRM hanya untuk Marketing dan pengelola.'); return } try {await updateDoc(doc(db, 'leads', id), {status, updatedAt: serverTimestamp(), updatedBy: user.uid})} catch (e) {alert('Gagal memperbarui prospek: ' + e.message)} };
-            function renderAccounting() {if (!hasRole('admin', 'manager', 'finance')) return; const total = bookings.filter(b => ['Disetujui', 'DP Terbayar', 'Pembayaran Sebagian', 'Lunas', 'Selesai'].includes(b.status)).reduce((s, b) => s + Number(b.total || b.totalEstimate || 0), 0), paid = payments.reduce((s, p) => s + Number(p.amount || 0), 0), due = Math.max(0, total - paid); $('accContract').textContent = money(total); $('accPaid').textContent = money(paid); $('accDue').textContent = money(due); $('accInvoices').textContent = invoices.length || bookings.filter(b => ['Disetujui', 'DP Terbayar', 'Pembayaran Sebagian', 'Lunas', 'Selesai'].includes(b.status)).length; const rows = invoices.length ? invoices : bookings.filter(b => ['Disetujui', 'DP Terbayar', 'Pembayaran Sebagian', 'Lunas', 'Selesai'].includes(b.status)).map(b => ({id: b.id, invoiceCode: 'INV-' + (b.bookingCode || b.id), bookingCode: b.bookingCode, customerName: b.customerName, propertyName: b.propertyName || b.unitName, total: b.total || b.totalEstimate, paid: b.paid || 0})); $('invoiceRows').innerHTML = rows.map(i => {const t = Number(i.total || 0), p = Number(i.paid || 0); return `<tr><td>${esc(i.invoiceCode || i.bookingCode || i.id)}</td><td>${esc(i.customerName || '')}</td><td>${esc(i.propertyName || '')}</td><td>${money(t)}</td><td>${money(p)}</td><td>${money(Math.max(0, t - p))}</td><td>${esc(i.status || (p >= t ? 'Lunas' : p > 0 ? 'Sebagian' : 'Belum Dibayar'))}</td><td><button class="btn small light" onclick="openCheckout('${esc(i.bookingId || i.id)}')">Detail</button></td></tr>`}).join('') || '<tr><td colspan="8" class="empty">Invoice akan dibuat setelah booking disetujui.</td></tr>'; $('paymentRows').innerHTML = payments.map(p => `<tr><td>${dateText(p.recordedAt)}</td><td>${esc(p.bookingCode || p.bookingId || '')}</td><td>${money(p.amount)}</td><td>${esc(p.method || '')}</td><td>${esc(p.recordedBy || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Belum ada pembayaran tercatat.</td></tr>'}
+            function renderAccounting() {
+                if (!hasRole('admin', 'manager', 'finance')) return;
+                const total=contracts.filter(c=>c.status==='Aktif').reduce((s,c)=>s+Number(c.contractValue||0),0),paid=payments.reduce((s,p)=>s+Number(p.amount||0),0),due=Math.max(0,total-paid);
+                $('accContract').textContent=money(total);$('accPaid').textContent=money(paid);$('accDue').textContent=money(due);$('accInvoices').textContent=invoices.length||contracts.filter(c=>c.status==='Aktif').length;
+                const rows=invoices.length?invoices:bookings.filter(b=>['Disetujui','DP Terbayar','Pembayaran Sebagian','Lunas','Selesai'].includes(b.status)).map(b=>({id:b.id,invoiceCode:'INV-'+(b.bookingCode||b.id),bookingId:b.id,bookingCode:b.bookingCode,customerName:b.customerName,propertyName:b.propertyName||b.unitName,total:b.total||b.totalEstimate,paid:b.paid||0}));
+                $('invoiceRows').innerHTML=rows.map(i=>{const t=Number(i.total||0),p=Number(i.paid||0);return `<tr><td>${esc(i.invoiceCode||i.bookingCode||i.id)}</td><td>${esc(i.customerName||'')}</td><td>${esc(i.propertyName||'')}</td><td>${money(t)}</td><td>${money(p)}</td><td>${money(Math.max(0,t-p))}</td><td>${esc(i.status||(p>=t?'Lunas':p>0?'Sebagian':'Belum Dibayar'))}</td><td><button class="btn small light" onclick="openCheckout('${esc(i.bookingId||i.id)}')">Detail</button></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Invoice akan dibuat setelah booking disetujui.</td></tr>';
+                $('paymentRows').innerHTML=payments.map(p=>`<tr><td>${dateText(p.recordedAt)}</td><td>${esc(p.bookingCode||p.bookingId||'')}</td><td>${money(p.amount)}</td><td>${esc(p.method||'')}</td><td>${esc(p.recordedBy||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada pembayaran tercatat.</td></tr>';
+                const today=new Date();today.setHours(0,0,0,0);const soon=new Date(today);soon.setDate(soon.getDate()+7);
+                const active=contracts.filter(c=>c.status==='Aktif');
+                let schedules=billingSchedules.filter(x=>x.status!=='Lunas'&&x.status!=='Dibatalkan');
+                // Existing active contracts created before schedule feature are also shown as a first reminder.
+                const known=new Set(schedules.map(x=>x.contractId));
+                active.filter(c=>!known.has(c.id)).forEach(c=>schedules.push({id:c.id,contractId:c.id,contractCode:c.contractCode,customerName:c.tenantName,phone:c.phone,propertyName:c.propertyName,amount:c.transactionType==='sale'?Number(c.contractValue||0):Number(c.contractValue||0)/Math.max(1,Number(c.duration||1)),dueDate:c.startDate||today.toISOString().slice(0,10),status:'Belum Dibayar',periodLabel:'Tagihan awal'}));
+                const enriched=schedules.map(x=>({...x,_date:new Date((x.dueDate||'')+'T00:00:00')})).filter(x=>!Number.isNaN(x._date.getTime())).sort((a,b)=>a._date-b._date);
+                const overdue=enriched.filter(x=>x._date<today),todayRows=enriched.filter(x=>x._date.getTime()===today.getTime()),soonRows=enriched.filter(x=>x._date>today&&x._date<=soon);
+                $('accDueToday').textContent=todayRows.length;$('accDueSoon').textContent=soonRows.length;$('accOverdue').textContent=overdue.length;
+                $('billingReminderRows').innerHTML=enriched.map(x=>{const status=x._date<today?'Terlambat':x._date.getTime()===today.getTime()?'Jatuh Tempo Hari Ini':x._date<=soon?'Segera Jatuh Tempo':'Terjadwal';const color=status==='Terlambat'?'red':status==='Jatuh Tempo Hari Ini'?'orange':'green';const wa=String(x.phone||'').replace(/\D/g,'');return `<tr><td>${dateText(x.dueDate)}</td><td>${esc(x.customerName||'')}<br><small>${esc(x.phone||'')}</small></td><td>${esc(x.propertyName||'')}<br><small>${esc(x.contractCode||'')}</small></td><td>${money(Math.max(0,Number(x.amount||0)-Number(x.paidAmount||0)))}</td><td><span class="pill ${color}">${status}</span></td><td>${wa?`<button class="btn small light" onclick="remindCustomer('${esc(wa)}','${esc(x.customerName||'Customer')}','${esc(x.contractCode||'')}','${esc(x.dueDate||'')}','${Number(x.amount||0)}')">WhatsApp</button>`:'Nomor belum ada'}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Belum ada jadwal penagihan. Jadwal dibuat setelah kontrak diaktifkan.</td></tr>';
+            }
+            window.remindCustomer=(phone,name,contractCode,dueDate,amount)=>{const msg=`Yth. ${name}, kami mengingatkan pembayaran kontrak ${contractCode} sebesar ${money(amount)} dengan jatuh tempo ${dueDate}. Mohon melakukan pembayaran dan mengirimkan bukti kepada Accounting REST AREA KM150. Terima kasih.`;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');};
 
-            function renderReports() {if (!hasRole('admin', 'manager', 'finance', 'marketing')) return; const total = contracts.reduce((s, c) => s + Number(c.contractValue || 0), 0), paid = payments.reduce((s, p) => s + Number(p.amount || 0), 0); $('repBooking').textContent = bookings.length; $('repValue').textContent = money(total); $('repPaid').textContent = money(paid); $('repLeads').textContent = leads.length; $('reportRows').innerHTML = bookings.map(b => `<tr><td>${dateText(b.createdAt)}</td><td>${esc(b.customerName || '')}</td><td>${esc(b.propertyName || b.unitName || '')}</td><td>${b.transactionType === 'sale' ? 'Pembelian' : 'Sewa'}</td><td>${b.transactionType === 'sale' ? '—' : Number(b.duration || 0) + ' bulan'}</td><td>${money(b.total || b.totalEstimate)}</td><td>${esc(statusLabel(b.status))}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Belum ada transaksi untuk dilaporkan.</td></tr>'}
+            function renderReports() {
+                if (!hasRole('admin', 'manager', 'finance', 'marketing', 'approver')) return;
+                const total=contracts.filter(c=>c.status==='Aktif').reduce((s,c)=>s+Number(c.contractValue||0),0),paid=payments.reduce((s,p)=>s+Number(p.amount||0),0);
+                $('repBooking').textContent=bookings.length;$('repValue').textContent=money(total);$('repPaid').textContent=money(paid);$('repLeads').textContent=leads.length;
+                $('reportRows').innerHTML=bookings.map(b=>`<tr><td>${dateText(b.createdAt)}</td><td>${esc(b.customerName||'')}</td><td>${esc(b.propertyName||b.unitName||'')}</td><td>${b.transactionType==='sale'?'Pembelian':'Sewa'}</td><td>${b.transactionType==='sale'?'—':Number(b.duration||0)+' bulan'}</td><td>${money(b.total||b.totalEstimate)}</td><td>${esc(statusLabel(b.status))}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Belum ada transaksi untuk dilaporkan.</td></tr>';
+                const rb=$('reportBillingRows'); if(rb) rb.innerHTML=contracts.filter(c=>c.status==='Aktif').map(c=>{const ss=billingSchedules.filter(x=>x.contractId===c.id),paidSch=ss.reduce((a,x)=>a+Number(x.paidAmount||0),0),dueSch=ss.reduce((a,x)=>a+Math.max(0,Number(x.amount||0)-Number(x.paidAmount||0)),0);return `<tr><td>${esc(c.contractCode||c.id)}</td><td>${esc(c.tenantName||'')}</td><td>${esc(c.propertyName||'')}</td><td>${money(c.contractValue)}</td><td>${ss.length}</td><td>${money(paidSch)}</td><td>${money(dueSch)}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Belum ada kontrak aktif.</td></tr>';
+            }
 
             window.exportCSV = () => {if (!hasRole('admin', 'manager', 'finance', 'marketing')) {alert('Akses laporan tidak tersedia.'); return } const rows = [['No Booking', 'Tanggal', 'Pelanggan', 'Telepon', 'Properti', 'Transaksi', 'Durasi', 'Nilai', 'Dibayar', 'Sisa', 'Status'], ...bookings.map(b => [b.bookingCode || b.id, dateText(b.createdAt), b.customerName, b.phone, b.propertyName || b.unitName, b.transactionType, b.duration, b.total || b.totalEstimate, b.paid, Math.max(0, Number(b.total || b.totalEstimate || 0) - Number(b.paid || 0)), statusLabel(b.status)])]; const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replaceAll('"', '""') + '"').join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'})); a.download = 'laporan-rest-area-km150.csv'; a.click(); URL.revokeObjectURL(a.href)};
             $('nav').addEventListener('click', e => {const b = e.target.closest('button[data-page]'); if (b) showPage(b.dataset.page)});
             $('unitSearch').addEventListener('input', renderUnits); $('unitFilter').addEventListener('change', renderUnits); $('unitSelect').addEventListener('change', () => {const p = chosen(); if (p) {$('bookingType').innerHTML = p.transactionType === 'both' ? '<option value="rent">Sewa</option><option value="sale">Beli</option>' : p.transactionType === 'sale' ? '<option value="sale">Beli</option>' : '<option value="rent">Sewa</option>'} updateEstimate()}); $('bookingType').addEventListener('change', updateEstimate); $('duration').addEventListener('input', updateEstimate); $('dpPercent').addEventListener('change', updateEstimate);
-            $('bookingForm').addEventListener('submit', async e => {e.preventDefault(); if (!user) {alert('Silakan masuk terlebih dahulu untuk mengajukan booking.'); showGate(true); return } const p = chosen(); if (!p || !p.available) {alert('Pilih properti yang tersedia.'); return } const type = $('bookingType').value, duration = type === 'rent' ? Math.max(1, Number($('duration').value) || 1) : 0, price = type === 'sale' ? p.salePrice : p.rentPrice, total = type === 'sale' ? price : price * duration, pct = Number($('dpPercent').value || 30); if (total <= 0) {alert('Harga properti belum valid. Hubungi admin.'); return } const btn = e.submitter; if (btn) {btn.disabled = true; btn.textContent = 'Mengirim...'} try {const bookingCode = 'RA150-' + Date.now().toString().slice(-8); const ref = await addDoc(collection(db, 'bookings'), {bookingCode, customerId: user.uid, customerName: $('customer').value.trim() || user.displayName || user.email, phone: $('phone').value.trim(), email: $('email').value.trim() || user.email || '', propertyId: p.id, propertyName: p.name, unitId: p.id, unitName: p.name, transactionType: type, startDate: $('startDate').value, duration, total, dp: total * pct / 100, paid: 0, status: 'Menunggu Persetujuan', notes: $('notes').value.trim(), createdAt: serverTimestamp(), createdBy: user.uid}); currentBookingId = ref.id; e.target.reset(); renderPropertySelects(); alert('Booking berhasil dikirim dan tercatat di Firestore.'); showPage('checkout')} catch (err) {console.error(err); alert('Gagal menyimpan booking: ' + err.message)} finally {if (btn) {btn.disabled = false; btn.textContent = 'Simpan Booking & Lanjut Checkout →'} } });
+            $('bookingForm').addEventListener('submit', async e => {
+                e.preventDefault(); const p = chosen(); if (!p || !p.available) {alert('Pilih properti yang tersedia.'); return}
+                const customerName = $('customer').value.trim(), phone = $('phone').value.trim(), email = $('email').value.trim() || user?.email || '';
+                if (!customerName || !phone) {alert('Nama customer dan WhatsApp wajib diisi.'); return}
+                const type = $('bookingType').value, duration = type === 'rent' ? Math.max(1, Number($('duration').value) || 1) : 0, price = type === 'sale' ? p.salePrice : p.rentPrice, total = type === 'sale' ? price : price * duration, pct = Number($('dpPercent').value || 30);
+                if (total <= 0) {alert('Harga properti belum valid. Hubungi pengelola.'); return}
+                const btn = e.submitter; if (btn) {btn.disabled = true; btn.textContent = 'Mengirim...'}
+                try {
+                    const bookingCode = 'RA150-' + Date.now().toString().slice(-8), source = user ? 'customer_portal' : 'public_portal';
+                    const ref = await addDoc(collection(db, 'bookings'), {bookingCode, customerId: user?.uid || '', customerName, phone, email, propertyId: p.id, propertyName: p.name, unitId: p.id, unitName: p.name, transactionType: type, startDate: $('startDate').value, duration, total, dp: total * pct / 100, dpPercent: pct, paid: 0, status: 'Menunggu Verifikasi Marketing', source, createdBy: user?.uid || 'public', createdByRole: role, marketingStatus: 'Menunggu Verifikasi', notes: $('notes').value.trim(), createdAt: serverTimestamp(), statusHistory: [{status: 'Menunggu Verifikasi Marketing', actorUid: user?.uid || 'public', actorRole: role, note: 'Pengajuan diterima', at: new Date().toISOString()}]});
+                    currentBookingId = ref.id; e.target.reset(); renderPropertySelects(); alert('Pengajuan berhasil dikirim. Nomor booking: ' + bookingCode + '. Tim Marketing akan melakukan verifikasi.');
+                    if (user) showPage('checkout'); else showPage('units');
+                } catch (err) {console.error(err); alert('Gagal menyimpan booking: ' + err.message + '. Jika customer belum login, periksa Firestore Rules untuk jalur pengajuan publik yang tervalidasi.')} finally {if (btn) {btn.disabled = false; btn.textContent = 'Simpan Booking & Lanjut Checkout →'}}
+            });
+            $('marketingBookingForm').addEventListener('submit', async e => {
+                e.preventDefault(); if (!hasRole('admin', 'manager', 'marketing') || !user) {alert('Input booking atas nama customer hanya untuk tim Marketing.'); return}
+                const p = visibleProperties().find(x => x.id === $('mbUnit').value); if (!p || !p.available) {alert('Pilih unit yang masih tersedia.'); return}
+                const type = $('mbType').value, duration = type === 'rent' ? Math.max(1, Number($('mbDuration').value) || 1) : 0, total = type === 'sale' ? p.salePrice : p.rentPrice * duration, pct = Number($('mbDp').value || 30);
+                if (!(total > 0)) {alert('Harga properti belum valid.'); return}
+                try {const bookingCode = 'RA150-' + Date.now().toString().slice(-8); await addDoc(collection(db, 'bookings'), {bookingCode, customerId: '', customerName: $('mbName').value.trim(), phone: $('mbPhone').value.trim(), email: $('mbEmail').value.trim(), propertyId: p.id, propertyName: p.name, unitId: p.id, unitName: p.name, transactionType: type, startDate: $('mbStartDate').value, duration, total, dp: total * pct / 100, dpPercent: pct, paid: 0, status: 'Menunggu Verifikasi Marketing', source: 'marketing_entry', createdBy: user.uid, createdByRole: role, marketingOwner: user.email || user.uid, marketingStatus: 'Menunggu Verifikasi', notes: $('mbNotes').value.trim(), createdAt: serverTimestamp(), statusHistory: [{status: 'Menunggu Verifikasi Marketing', actorUid: user.uid, actorRole: role, note: 'Dibuat oleh Marketing', at: new Date().toISOString()}]}); e.target.reset(); alert('Booking customer berhasil dicatat. Lakukan verifikasi lalu kirim ke Approval.') } catch (err) {
+                    console.error('Marketing create booking failed', err);
+                    const detail = String(err.code || err.message || '');
+                    if (detail.includes('permission-denied') || detail.includes('Missing or insufficient permissions')) {
+                        alert('Gagal membuat booking: Firestore Security Rules menolak penambahan dokumen ke koleksi bookings. Pastikan role marketing di users/{uid}.role diberi izin create booking. Jangan membuka akses write untuk semua pengguna.');
+                    } else alert('Gagal membuat booking: ' + err.message);
+                }
+            });
             $('leadForm').addEventListener('submit', async e => {e.preventDefault(); if (!hasRole('admin', 'manager', 'marketing') || !user) {alert('Akses CRM hanya untuk Marketing dan pengelola.'); return } try {const p = visibleProperties().find(x => x.id === $('leadUnit').value); await addDoc(collection(db, 'leads'), {name: $('leadName').value.trim(), phone: $('leadPhone').value.trim(), propertyId: p?.id || '', propertyName: p?.name || '', unit: p?.id || '', status: $('leadStatus').value, note: $('leadNote').value.trim(), createdAt: serverTimestamp(), createdBy: user.uid}); e.target.reset(); alert('Prospek berhasil disimpan ke Firestore.')} catch (err) {alert('Gagal menyimpan prospek: ' + err.message)} });
             $('loginOpen').onclick = () => showGate(true); $('authClose').onclick = () => showGate(false); $('authGate').addEventListener('click', e => {if (e.target === $('authGate')) showGate(false)}); $('logoutNow').onclick = () => signOut(auth); $('authSubmit').onclick = async () => {try {const email = $('authEmail').value.trim(), password = $('authPassword').value; if (!email || !password) throw Error('Email dan password wajib diisi.'); if (registerMode) {const c = await createUserWithEmailAndPassword(auth, email, password); await setDoc(doc(db, 'users', c.user.uid), {uid: c.user.uid, email, name: email.split('@')[0], role: 'customer', createdAt: serverTimestamp()})} else await signInWithEmailAndPassword(auth, email, password); authMessage('Berhasil. Memuat akun...')} catch (e) {authMessage(e.message)} };
             $('authRegister').onclick = () => {registerMode = !registerMode; $('authSubmit').textContent = registerMode ? 'Buat akun pelanggan' : 'Masuk'; $('authRegister').textContent = registerMode ? 'Kembali ke login' : 'Daftar sebagai pelanggan'; authMessage(registerMode ? 'Pendaftaran hanya untuk akun pelanggan.' : 'Admin dibuat oleh pemilik melalui Firebase Console.')};
-            onAuthStateChanged(auth, async u => {stopAll(); user = u; role = 'guest'; bookings = []; leads = []; payments = []; contracts = []; invoices = []; tenants = []; maintenanceTickets = []; if (u) {try {const snap = await getDoc(doc(db, 'users', u.uid)); role = snap.exists() ? (snap.data().role || 'customer') : 'customer'; if (!snap.exists()) await setDoc(doc(db, 'users', u.uid), {uid: u.uid, email: u.email, role: 'customer', createdAt: serverTimestamp()}); $('sessionLabel').textContent = (role === 'admin' ? 'Admin · ' : role + ' · ') + (u.displayName || u.email); $('loginOpen').style.display = 'none'; $('logoutNow').style.display = 'inline-block'; rolePages(); showGate(false); subscribeData(); if (role === 'admin') showPage('dashboard'); else showPage('units'); syncBadge('Terhubung ke Firestore', true)} catch (e) {console.error(e); authMessage('Tidak dapat membaca profil akun: ' + e.message); showGate(true)} } else {$('sessionLabel').textContent = 'Belum masuk'; $('loginOpen').style.display = 'inline-block'; $('logoutNow').style.display = 'none'; rolePages(); showGate(false); showPage('landing'); syncBadge('Silakan jelajahi katalog atau login')} });
+            onAuthStateChanged(auth, async u => {stopAll(); user = u; role = 'guest'; bookings = []; leads = []; payments = []; contracts = []; invoices = []; tenants = []; maintenanceTickets = []; billingSchedules = []; if (u) {try {const snap = await getDoc(doc(db, 'users', u.uid)); role = snap.exists() ? String(snap.data().role || 'customer').trim().toLowerCase() : 'customer'; if (['pelanggan', 'client'].includes(role)) role = 'customer'; if (!snap.exists()) await setDoc(doc(db, 'users', u.uid), {uid: u.uid, email: u.email, role: 'customer', createdAt: serverTimestamp()}); $('sessionLabel').textContent = (role === 'admin' ? 'Admin · ' : role + ' · ') + (u.displayName || u.email); $('loginOpen').style.display = 'none'; $('logoutNow').style.display = 'inline-block'; rolePages(); showGate(false); subscribeData(); if (['admin', 'manager', 'approver', 'customer'].includes(role)) showPage('dashboard'); else showPage('units'); syncBadge('Terhubung ke Firestore', true)} catch (e) {console.error(e); authMessage('Tidak dapat membaca profil akun: ' + e.message); showGate(true)} } else {$('sessionLabel').textContent = 'Belum masuk'; $('loginOpen').style.display = 'inline-block'; $('logoutNow').style.display = 'none'; rolePages(); showGate(false); subscribeData(); showPage('landing'); syncBadge('Silakan jelajahi katalog atau login')} });
             $('adminPropertyForm').addEventListener('reset', () => {setTimeout(() => {pendingPhotoDeletes = []; renderPhotoPreview()}, 0)});
 
             // Modul ERP terintegrasi: kontrak, tenant, operasional, invoice dan laporan.
-            function renderContracts() {if (!hasRole('admin', 'manager', 'finance')) return; const now = new Date(), soon = new Date(); soon.setDate(soon.getDate() + 60); $('contractCount').textContent = contracts.length; $('contractActive').textContent = contracts.filter(c => c.status === 'Aktif').length; $('contractExpiring').textContent = contracts.filter(c => c.endDate && new Date(c.endDate + 'T00:00:00') >= now && new Date(c.endDate + 'T00:00:00') <= soon).length; $('contractValue').textContent = money(contracts.reduce((s, c) => s + Number(c.contractValue || 0), 0)); $('contractRows').innerHTML = contracts.map(c => `<tr><td><b>${esc(c.contractCode || c.id)}</b></td><td>${esc(c.tenantName || '')}</td><td>${esc(c.propertyName || '')}</td><td>${c.transactionType === 'sale' ? 'Jual' : 'Sewa'}</td><td>${esc(c.startDate || '—')}</td><td>${esc(c.endDate || '—')}</td><td>${money(c.contractValue)}</td><td><span class="pill ${c.status === 'Aktif' ? 'green' : 'orange'}">${esc(c.status || 'Aktif')}</span></td><td><button class="btn small light" onclick="printContract('${esc(c.id)}')">Cetak</button> <button class="btn small light" onclick="endContract('${esc(c.id)}')">Akhiri</button></td></tr>`).join('') || '<tr><td colspan="9" class="empty">Belum ada kontrak. Setujui booking untuk membuat kontrak secara otomatis.</td></tr>'}
+            function renderContracts() {if (!hasRole('admin', 'manager', 'finance')) return; const now = new Date(), soon = new Date(); soon.setDate(soon.getDate() + 60); $('contractCount').textContent = contracts.length; $('contractActive').textContent = contracts.filter(c => c.status === 'Aktif').length; $('contractExpiring').textContent = contracts.filter(c => c.endDate && new Date(c.endDate + 'T00:00:00') >= now && new Date(c.endDate + 'T00:00:00') <= soon).length; $('contractValue').textContent = money(contracts.reduce((s, c) => s + Number(c.contractValue || 0), 0)); $('contractRows').innerHTML = contracts.map(c => `<tr><td><b>${esc(c.contractCode || c.id)}</b></td><td>${esc(c.tenantName || '')}</td><td>${esc(c.propertyName || '')}</td><td>${c.transactionType === 'sale' ? 'Jual' : 'Sewa'}</td><td>${esc(c.startDate || '—')}</td><td>${esc(c.endDate || '—')}</td><td>${money(c.contractValue)}</td><td><span class="pill ${c.status === 'Aktif' ? 'green' : 'orange'}">${esc(c.status || 'Aktif')}</span></td><td><button class="btn small light" onclick="printContract('${esc(c.id)}')">Cetak</button> ${c.status !== 'Aktif' && c.status !== 'Berakhir' ? `<button class="btn small success" onclick="activateContract('${esc(c.id)}')">Aktifkan setelah tanda tangan</button>` : ''} ${c.status === 'Aktif' ? `<button class="btn small light" onclick="endContract('${esc(c.id)}')">Akhiri</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="9" class="empty">Belum ada kontrak. Setujui booking untuk membuat kontrak secara otomatis.</td></tr>'}
             function renderTenants() {if (!hasRole('admin', 'manager', 'operations', 'finance')) return; $('tenantCount').textContent = tenants.length; $('tenantActive').textContent = tenants.filter(t => t.status === 'Aktif').length; $('tenantRent').textContent = tenants.filter(t => t.transactionType === 'rent').length; $('tenantBuyer').textContent = tenants.filter(t => t.transactionType === 'sale').length; $('tenantRows').innerHTML = tenants.map(t => `<tr><td><b>${esc(t.name || '')}</b></td><td>${esc(t.phone || '—')}</td><td>${esc(t.email || '—')}</td><td>${esc(t.propertyName || '—')}</td><td>${t.transactionType === 'sale' ? 'Pembeli' : 'Penyewa'}</td><td><span class="pill ${t.status === 'Aktif' ? 'green' : 'orange'}">${esc(t.status || 'Aktif')}</span></td><td>${esc(t.uid || '—')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Belum ada tenant. Profil dibuat saat booking disetujui.</td></tr>'}
             function renderMaintenance() {if (!hasRole('admin', 'manager', 'operations')) return; $('maintenanceRows').innerHTML = maintenanceTickets.map(t => `<tr><td>${dateText(t.createdAt)}</td><td>${esc(t.reporter || '')}</td><td>${esc(t.propertyName || 'Area umum')}</td><td><b>${esc(t.title || '')}</b><br>${esc(t.description || '')}</td><td><span class="pill ${t.priority === 'urgent' ? 'red' : t.priority === 'high' ? 'orange' : 'green'}">${esc(t.priority || 'normal')}</span></td><td><select class="status-select" onchange="updateMaintenanceStatus('${esc(t.id)}',this.value)">${['Baru', 'Diproses', 'Menunggu Vendor', 'Selesai', 'Ditolak'].map(x => `<option ${x === (t.status || 'Baru') ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td>${esc(t.assignedTo || 'Belum ditugaskan')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Belum ada tiket operasional.</td></tr>'}
             window.updateMaintenanceStatus = async (id, status) => {if (!hasRole('admin', 'manager', 'operations') || !user) {alert('Akses operasional hanya untuk tim Operasional dan pengelola.'); return } try {await updateDoc(doc(db, 'maintenance_tickets', id), {status, updatedAt: serverTimestamp(), updatedBy: user.uid})} catch (e) {alert('Gagal memperbarui tiket: ' + e.message)} };
             $('maintenanceForm').addEventListener('submit', async e => {e.preventDefault(); if (!hasRole('admin', 'manager', 'operations') || !user) {alert('Akses operasional hanya untuk tim Operasional dan pengelola.'); return } try {const p = visibleProperties().find(x => x.id === $('mtProperty').value); await addDoc(collection(db, 'maintenance_tickets'), {reporter: $('mtReporter').value.trim(), phone: $('mtPhone').value.trim(), propertyId: p?.id || '', propertyName: p?.name || 'Area umum', priority: $('mtPriority').value, title: $('mtTitle').value.trim(), description: $('mtDescription').value.trim(), status: 'Baru', createdAt: serverTimestamp(), createdBy: user.uid}); e.target.reset(); alert('Tiket operasional berhasil disimpan.')} catch (err) {alert('Gagal menyimpan tiket: ' + err.message)} });
-            window.endContract = async id => {if (!adminOnly() || !confirm('Akhiri kontrak ini?')) return; try {const c = contracts.find(x => x.id === id); await updateDoc(doc(db, 'contracts', id), {status: 'Berakhir', endedAt: serverTimestamp(), updatedBy: user.uid}); if (c?.propertyId && c.transactionType === 'rent') await updateDoc(doc(db, 'properties', c.propertyId), {available: true, updatedAt: serverTimestamp(), updatedBy: user.uid}); if (c?.customerId && !contracts.some(x => x.id !== id && x.customerId === c.customerId && x.status === 'Aktif')) await updateDoc(doc(db, 'tenants', c.customerId), {status: 'Tidak Aktif', updatedAt: serverTimestamp()}); alert('Kontrak berhasil diakhiri.')} catch (e) {alert('Gagal mengakhiri kontrak: ' + e.message)} };
-            window.printContract = id => {const c = contracts.find(x => x.id === id); if (!c) return; const w = window.open('', '_blank', 'width=900,height=700'); if (!w) {alert('Izinkan pop-up untuk mencetak kontrak.'); return } w.document.write(`<!doctype html><html><head><title>${esc(c.contractCode)}</title><style>body{font:14px Arial;padding:40px;color:#172b4d}h1{text-align:center}table{width:100%;border-collapse:collapse}td{padding:9px;border:1px solid #ddd}.sign{display:flex;justify-content:space-between;margin-top:90px}</style></head><body><h1>REST AREA KM150 TOL CIPALI</h1><h2 style="text-align:center">RINGKASAN KONTRAK ${esc(c.contractCode || '')}</h2><p>Dokumen ringkasan ini merupakan data kontrak yang tercatat pada sistem. Naskah perjanjian hukum lengkap perlu disusun dan ditandatangani para pihak.</p><table><tr><td>Tenant</td><td>${esc(c.tenantName)}</td></tr><tr><td>Properti</td><td>${esc(c.propertyName)}</td></tr><tr><td>Jenis</td><td>${c.transactionType === 'sale' ? 'Pembelian' : 'Sewa'}</td></tr><tr><td>Mulai</td><td>${esc(c.startDate)}</td></tr><tr><td>Akhir</td><td>${esc(c.endDate || '—')}</td></tr><tr><td>Nilai</td><td>${money(c.contractValue)}</td></tr><tr><td>Status</td><td>${esc(c.status)}</td></tr></table><div class="sign"><div>Pengelola<br><br><br>(________________)</div><div>Tenant<br><br><br>(________________)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`); w.document.close()};
+            window.activateContract = async id => {
+                if (!hasRole('admin', 'manager') || !user) {alert('Aktivasi kontrak hanya untuk Admin atau Manager.'); return}
+                const c = contracts.find(x => x.id === id); if (!c) return;
+                if (!confirm('Pastikan SPK/perjanjian sudah ditandatangani para pihak. Aktifkan kontrak dan buat jadwal tagihan?')) return;
+                try {
+                    await updateDoc(doc(db, 'contracts', id), {status: 'Aktif', signedConfirmedAt: serverTimestamp(), activatedAt: serverTimestamp(), activatedBy: user.uid});
+                    const tenantId = c.tenantId || c.customerId || id; await setDoc(doc(db, 'tenants', tenantId), {status: 'Aktif', contractId: id, updatedAt: serverTimestamp()}, {merge: true});
+                    const start=new Date((c.startDate||new Date().toISOString().slice(0,10))+'T00:00:00'), months=Math.max(1,Number(c.duration||1)), amount=Number(c.spkData?.monthlyAmount||((c.transactionType==='sale')?c.contractValue:c.contractValue/months)), day=Math.min(28,Math.max(1,Number(c.dueDay||c.spkData?.dueDay||5)));
+                    const firstDue=new Date(start.getFullYear(),start.getMonth(),day); if(firstDue<start) firstDue.setMonth(firstDue.getMonth()+1);
+                    if(c.transactionType!=='sale') for(let n=0;n<months;n++){const due=new Date(firstDue.getFullYear(),firstDue.getMonth()+n,day), dueDate=due.toISOString().slice(0,10), scheduleId=id+'-'+dueDate.replaceAll('-',''); await setDoc(doc(db,'payment_schedules',scheduleId),{contractId:id,bookingId:c.bookingId||id,contractCode:c.contractCode||id,customerId:c.customerId||'',customerName:c.tenantName||'',phone:c.phone||'',propertyName:c.propertyName||'',amount,paidAmount:0,dueDate,periodLabel:due.toLocaleDateString('id-ID',{month:'long',year:'numeric'}),status:'Belum Dibayar',createdAt:serverTimestamp(),createdBy:user.uid},{merge:true});}
+                    alert('Kontrak diaktifkan. Jadwal pengingat penagihan telah dibuat di Accounting.');
+                } catch (e) {alert('Gagal mengaktifkan kontrak: ' + e.message)}
+            };
+            window.endContract = async id => {if (!adminOnly() || !confirm('Akhiri kontrak ini?')) return; try {const c = contracts.find(x => x.id === id); await updateDoc(doc(db, 'contracts', id), {status: 'Berakhir', endedAt: serverTimestamp(), updatedBy: user.uid}); if (c?.propertyId && c.transactionType === 'rent') await updateDoc(doc(db, 'properties', c.propertyId), {available: true, updatedAt: serverTimestamp(), updatedBy: user.uid}); const tenantId = c?.tenantId || c?.customerId || id; if (tenantId) await updateDoc(doc(db, 'tenants', tenantId), {status: 'Tidak Aktif', updatedAt: serverTimestamp()}); alert('Kontrak berhasil diakhiri.')} catch (e) {alert('Gagal mengakhiri kontrak: ' + e.message)} };
+            window.printContract = id => {const c = contracts.find(x => x.id === id); if (!c) return; if(c.spkData){const b=bookings.find(x=>x.id===(c.bookingId||id))||{id,bookingCode:c.bookingCode,propertyName:c.propertyName,transactionType:c.transactionType};const w=window.open('','_blank','width=900,height=800');if(!w)return;w.document.write(spkHTML(b,c.spkData));w.document.close();return;} const w = window.open('', '_blank', 'width=900,height=700'); if (!w) {alert('Izinkan pop-up untuk mencetak kontrak.'); return } w.document.write(`<!doctype html><html><head><title>${esc(c.contractCode)}</title><style>body{font:14px Arial;padding:40px;color:#172b4d}h1{text-align:center}table{width:100%;border-collapse:collapse}td{padding:9px;border:1px solid #ddd}.sign{display:flex;justify-content:space-between;margin-top:90px}</style></head><body><h1>REST AREA KM150 TOL CIPALI</h1><h2 style="text-align:center">RINGKASAN KONTRAK ${esc(c.contractCode || '')}</h2><p>Dokumen ringkasan ini merupakan data kontrak yang tercatat pada sistem. Naskah perjanjian hukum lengkap perlu disusun dan ditandatangani para pihak.</p><table><tr><td>Tenant</td><td>${esc(c.tenantName)}</td></tr><tr><td>Properti</td><td>${esc(c.propertyName)}</td></tr><tr><td>Jenis</td><td>${c.transactionType === 'sale' ? 'Pembelian' : 'Sewa'}</td></tr><tr><td>Mulai</td><td>${esc(c.startDate)}</td></tr><tr><td>Akhir</td><td>${esc(c.endDate || '—')}</td></tr><tr><td>Nilai</td><td>${money(c.contractValue)}</td></tr><tr><td>Status</td><td>${esc(c.status)}</td></tr></table><div class="sign"><div>Pengelola<br><br><br>(________________)</div><div>Tenant<br><br><br>(________________)</div></div><script>window.onload=()=>window.print()<\/script></body></html>`); w.document.close()};
             window.exportContractsCSV = () => {if (!hasRole('admin', 'manager', 'finance')) {alert('Akses ekspor kontrak tidak tersedia.'); return } const rows = [['No Kontrak', 'Tenant', 'Properti', 'Jenis', 'Mulai', 'Akhir', 'Nilai', 'Status'], ...contracts.map(c => [c.contractCode, c.tenantName, c.propertyName, c.transactionType, c.startDate, c.endDate, c.contractValue, c.status])]; downloadCSV(rows, 'kontrak-rest-area-km150.csv')};
             function downloadCSV(rows, name) {const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replaceAll('"', '""') + '"').join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)}
             // Role-based navigation: data roles are stored in users/{uid}.role; default registration remains customer.
-            function rolePages() {document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('customer-hidden', !canAccessPage(b.dataset.page))); $('propertyAdminNav').classList.toggle('customer-hidden', !canAccessPage('propertyAdmin'));}
+            function rolePages() {
+                document.querySelectorAll('#nav button[data-page]').forEach(b => b.classList.toggle('customer-hidden', !canAccessPage(b.dataset.page)));
+                document.querySelectorAll('.nav-group').forEach(g => {const visible=[...g.querySelectorAll('button[data-page]')].some(b=>!b.classList.contains('customer-hidden'));g.style.display=visible?'grid':'none';});
+            }
+            window.setWorkTab = (group, tab) => {
+                const pageId = group === 'approval' ? 'approval' : group;
+                const page = $(pageId); if (!page) return;
+                page.querySelectorAll('[data-work-panel]').forEach(el => {el.style.display = el.dataset.workPanel === tab ? '' : 'none';});
+                page.querySelectorAll('.work-tab').forEach(btn => {
+                    const isActive = btn.getAttribute('onclick')?.includes(`'${tab}'`);
+                    btn.classList.toggle('active', !!isActive);
+                });
+                if (group === 'marketing' && tab === 'marketing-process' && $('marketingDossierPanel').style.display === 'block') $('marketingDossierPanel').style.display = 'block';
+            };
 
             window.addEventListener('beforeunload', stopAll);
         </script>
