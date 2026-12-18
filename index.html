@@ -40,6 +40,41 @@ function renderBookings(){$('adminContent').innerHTML=`<div class="panel"><h3>Da
 window.updateBookingStatus=async(id,status)=>{try{await updateDoc(doc(db,'bookings',id),{status,updatedAt:serverTimestamp()});if(status==='approved'){let b=bookings.find(x=>x.id===id);if(b?.transactionType==='sale')await updateDoc(doc(db,'properties',b.propertyId),{available:false,updatedAt:serverTimestamp()});}toast('Status booking diperbarui.');}catch(e){toast(e.message)}};
 window.openPropertyModal=(p=null)=>{$('propertyForm').reset();photosToDelete=[];$('propertyId').value=p?.id||'';$('propertyModalTitle').textContent=p?'Edit properti':'Tambah properti';if(p){$('pName').value=p.name||'';$('pCategory').value=p.category||'Retail';$('pType').value=p.transactionType||'rent';$('pArea').value=p.area||'';$('pRent').value=p.rentPrice||'';$('pSale').value=p.salePrice||'';$('pAvailable').value=String(p.available!==false);$('pLocation').value=p.location||'';$('pAddress').value=p.address||'';$('pDescription').value=p.description||'';}$('pPhoto').disabled=false;$('propertyModal').classList.remove('hidden');renderPhotoManager(p?.id||'')};window.closePropertyModal=()=>$('propertyModal').classList.add('hidden');window.editProperty=id=>openPropertyModal(properties.find(p=>p.id===id));
 window.saveProperty=async()=>{let btn=$('savePropertyBtn');try{if(!$('propertyForm').reportValidity())return;let name=$('pName').value.trim();if(!name)throw Error('Nama properti wajib diisi.');let id=$('propertyId').value,selected=[...($('pPhoto').files||[])],current=photosFor(id).filter(x=>!photosToDelete.includes(x.id));if(current.length+selected.length>10)throw Error(`Maksimal 10 foto per properti. Saat ini ${current.length} foto tersimpan.`);btn.disabled=true;btn.textContent='Menyimpan...';let payload={name,category:$('pCategory').value,transactionType:$('pType').value,area:Number($('pArea').value||0),rentPrice:Number($('pRent').value||0),salePrice:Number($('pSale').value||0),available:$('pAvailable').value==='true',location:$('pLocation').value.trim(),address:$('pAddress').value.trim(),description:$('pDescription').value.trim(),updatedAt:serverTimestamp()};if(id)await updateDoc(doc(db,'properties',id),payload);else{payload.createdAt=serverTimestamp();let created=await addDoc(collection(db,'properties'),payload);id=created.id;$('propertyId').value=id;}for(const photoId of photosToDelete)await deleteDoc(doc(db,'property_photos',photoId));for(let i=0;i<selected.length;i++){let imageBase64=await compressImage(selected[i]);await addDoc(collection(db,'property_photos'),{propertyId:id,imageBase64,mimeType:'image/webp',sortOrder:current.length+i,createdAt:serverTimestamp()});}photosToDelete=[];closePropertyModal();toast('Properti dan foto berhasil disimpan ke Firestore.');}catch(e){toast(e.message||'Gagal menyimpan data.')}finally{btn.disabled=false;btn.textContent='Simpan properti'}};window.removeProperty=async id=>{if(!confirm('Hapus properti dan seluruh fotonya dari katalog?'))return;try{let pics=photosFor(id);for(const ph of pics)await deleteDoc(doc(db,'property_photos',ph.id));await deleteDoc(doc(db,'properties',id));toast('Properti dan foto dihapus.')}catch(e){toast(e.message)}};
-onAuthStateChanged(auth,async user=>{currentUser=user;currentRole='guest';if(user){let snap=await getDoc(doc(db,'users',user.uid));currentRole=snap.exists()?snap.data().role:'customer';$('userLabel').textContent=user.displayName||user.email;$('loginBtn').classList.add('hidden');$('logoutBtn').classList.remove('hidden');$('adminBtn').classList.toggle('hidden',currentRole!=='admin');subscribeBookings();}else{$('userLabel').textContent='';$('loginBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('adminBtn').classList.add('hidden');if(stopBookings)stopBookings();bookings=[];currentRole='guest';}showPublic();});
-if(configured){app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);subscribeProperties();}else{$('catalogGrid').innerHTML='<div class="empty"><b>Firebase belum dikonfigurasi.</b><br>Isi firebaseConfig di file ini mengikuti petunjuk README, lalu deploy melalui GitHub Pages.</div>';}
+if(configured){
+  // Firebase harus diinisialisasi SEBELUM auth listener dipasang.
+  app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getFirestore(app);
+  subscribeProperties();
+
+  onAuthStateChanged(auth,async user=>{
+    currentUser=user;
+    currentRole='guest';
+    try{
+      if(user){
+        let snap=await getDoc(doc(db,'users',user.uid));
+        currentRole=snap.exists()?snap.data().role:'customer';
+        $('userLabel').textContent=user.displayName||user.email;
+        $('loginBtn').classList.add('hidden');
+        $('logoutBtn').classList.remove('hidden');
+        $('adminBtn').classList.toggle('hidden',currentRole!=='admin');
+        subscribeBookings();
+      }else{
+        $('userLabel').textContent='';
+        $('loginBtn').classList.remove('hidden');
+        $('logoutBtn').classList.add('hidden');
+        $('adminBtn').classList.add('hidden');
+        if(stopBookings)stopBookings();
+        bookings=[];
+        currentRole='guest';
+      }
+      showPublic();
+    }catch(e){
+      console.error('Gagal memeriksa sesi/role pengguna:',e);
+      toast('Gagal memeriksa akun: '+e.message);
+    }
+  });
+}else{
+  $('catalogGrid').innerHTML='<div class="empty"><b>Firebase belum dikonfigurasi.</b><br>Isi firebaseConfig di file ini mengikuti petunjuk README, lalu deploy melalui GitHub Pages.</div>';
+}
 </script></body></html>
