@@ -1596,12 +1596,22 @@
                 z-index: -1
             }
 
+            /* Ukuran area slider dikunci agar pergantian gambar tidak mengubah tinggi layout. */
+            .hero {
+                position: relative;
+                height: 490px;
+                min-height: 490px;
+                max-height: 490px;
+                box-sizing: border-box;
+            }
+
             .hero-media {
                 position: absolute;
                 inset: 0;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
+                object-position: center center;
                 z-index: -2;
                 opacity: .88;
                 transition: opacity .5s
@@ -2067,7 +2077,9 @@
 
             @media(max-width:760px) {
                 .hero {
+                    height: 510px;
                     min-height: 510px;
+                    max-height: 510px;
                     padding: 28px 22px
                 }
 
@@ -2313,6 +2325,176 @@
                     min-width: calc(50% - 8px)
                 }
             }
+
+
+            .permission-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 10px;
+                padding: 12px;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                background: #faf9f6
+            }
+
+            .permission-option {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                padding: 9px 11px;
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 9px
+            }
+
+            .permission-option input {
+                width: auto;
+                margin: 0
+            }
+
+            .permission-option span {
+                font-size: 13px
+            }
+
+            /* Perapihan katalog Unit & Fasilitas agar foto dan keterangan tidak bertumpuk. */
+            .page#units #unitCards {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .page#units #unitCards .unit-card {
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                background: #fff;
+                border: 1px solid #e8e2d7;
+                border-radius: 14px;
+                overflow: hidden;
+            }
+
+            .page#units #unitCards .unit-visual {
+                width: 100%;
+                height: 215px;
+                min-height: 215px;
+                flex: 0 0 215px;
+                overflow: hidden;
+                display: block;
+                margin: 0;
+            }
+
+            .page#units #unitCards .unit-visual img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .page#units #unitCards .unit-card h3,
+            .page#units #unitCards .unit-card p,
+            .page#units #unitCards .unit-card strong,
+            .page#units #unitCards .unit-card>.pill {
+                margin-left: 18px;
+                margin-right: 18px;
+                overflow-wrap: anywhere;
+            }
+
+            .page#units #unitCards .unit-card p {
+                line-height: 1.65;
+            }
+
+            .page#units #unitCards .unit-card strong {
+                margin-top: 12px;
+            }
+
+            .page#units #unitCards .unit-card-actions {
+                margin: auto 18px 18px;
+                padding-top: 12px;
+                width: calc(100% - 36px);
+                align-items: stretch;
+            }
+
+            .page#units #unitCards .unit-card-actions .btn {
+                min-width: 0;
+                flex: 1 1 105px;
+                white-space: normal;
+            }
+
+            .brand-photo {
+                display: block;
+                width: 100%;
+                height: 105px;
+                object-fit: cover;
+                border-radius: 10px;
+                margin-top: 13px;
+                border: 1px solid #d8bd8355;
+                box-shadow: 0 8px 22px #00000025;
+            }
+
+            .creator-credit {
+                display: block;
+                margin-top: auto;
+                padding: 12px 13px;
+                border: 1px solid #d8bd8340;
+                border-radius: 10px;
+                color: #e8d8b5;
+                text-decoration: none;
+                font-size: 11px;
+                line-height: 1.5;
+                background: #ffffff08;
+            }
+
+            .creator-credit:hover {
+                background: #ffffff14;
+                color: #fff;
+            }
+
+            .live-clock {
+                color: #8b744d;
+                font-size: 11px;
+                font-weight: 700;
+                text-align: right;
+                line-height: 1.5;
+                white-space: nowrap;
+                margin-bottom: 2px;
+            }
+
+            .top-account {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .top-account .account-actions {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 9px;
+                flex-wrap: wrap;
+            }
+
+            @media(max-width:760px) {
+                .page#units #unitCards {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                .brand-photo {
+                    height: 82px;
+                }
+
+                .live-clock {
+                    text-align: left;
+                }
+
+                .top-account {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .top-account .account-actions {
+                    justify-content: flex-start;
+                }
+            }
         </style>
     </head>
 
@@ -2338,8 +2520,11 @@
         <div class="app">
             <aside class="sidebar">
                 <div class="brand">
-                    <div class="brand-mark">150</div><strong>REST AREA<br>KM150 TOL CIPALI<br>( MAJALENGKA
+                    <div class="brand-mark">KM150</div><strong>REST AREA<br>TOL CIPALI<br>( MAJALENGKA
                         )</strong><small>Portal Komersial & Penyewaan</small>
+                    <img class="brand-photo"
+                        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"
+                        alt="Gambar kawasan properti komersial Rest Area KM150">
                 </div>
                 <nav class="nav" id="nav" aria-label="Menu utama">
                     <button data-page="units"><span>▦</span>Unit & Fasilitas</button>
@@ -2352,6 +2537,9 @@
                 </nav>
                 <div class="side-note"><b>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</b><br>Lokasi strategis untuk
                     mengembangkan bisnis Anda.<br><br>☎ Layanan penyewaan<br>Senin–Minggu · 24 Jam</div>
+                <a class="creator-credit" id="creatorCredit" href="https://s.id/atrisna" target="_blank"
+                    rel="noopener noreferrer" style="display:none">Dibuat &amp; dikembangkan oleh<br><b>Administrator
+                        Aplikasi</b> ↗</a>
             </aside>
             <main>
                 <div class="topbar">
@@ -2359,10 +2547,13 @@
                         <h1 id="pageTitle">REST AREA KM150 TOL CIPALI ( MAJALENGKA )</h1>
                         <p id="pageSub">Solusi lokasi strategis untuk bisnis Anda</p>
                     </div>
-                    <div class="top-account"><span class="user" id="sessionLabel">Belum masuk</span><span
-                            class="sync-indicator" id="syncState">● Menghubungkan database</span><button id="loginOpen"
-                            type="button">Masuk</button><button id="logoutNow" type="button"
-                            style="display:none">Keluar</button></div>
+                    <div class="top-account">
+                        <div class="live-clock" id="liveClock" aria-live="off">Memuat tanggal dan waktu…</div>
+                        <div class="account-actions"><span class="user" id="sessionLabel">Belum masuk</span><span
+                                class="sync-indicator" id="syncState">● Menghubungkan database</span><button
+                                id="loginOpen" type="button">Masuk</button><button id="logoutNow" type="button"
+                                style="display:none">Keluar</button></div>
+                    </div>
                 </div>
 
                 <section class="page active" id="landing">
@@ -2377,7 +2568,7 @@
                                 pilihan yang dipublikasikan pengelola, pelajari detailnya, lalu ajukan booking melalui
                                 akun pelanggan.</p><button class="btn gold" onclick="showPage('units')">Jelajahi
                                 properti →</button><button class="btn light" style="margin-left:8px"
-                                onclick="showGate(true)">Daftar / Masuk</button>
+                                onclick="document.getElementById('loginOpen').click()">Daftar / Masuk</button>
                             <div class="hero-controls" id="heroControls"><button class="hero-arrow" type="button"
                                     onclick="moveHero(-1)" aria-label="Slide sebelumnya">‹</button><span
                                     class="hero-dot active"></span><button class="hero-arrow" type="button"
@@ -2470,19 +2661,25 @@
                             <h2>Sudah menemukan ruang yang tepat?</h2>
                             <p>Buat akun pelanggan untuk mengajukan booking dan melanjutkan proses bersama tim
                                 pengelola.</p>
-                        </div><button class="btn gold" onclick="showGate(true)">Mulai dengan akun →</button>
+                        </div><button class="btn gold" onclick="document.getElementById('loginOpen').click()">Mulai
+                            dengan akun →</button>
                     </div>
                 </section>
 
                 <section class="page" id="dashboard">
-                    <div class="hero">
-                        <div>
-                            <h2>REST AREA KM150 TOL CIPALI ( MAJALENGKA )</h2>
-                            <p>Tempat terbaik untuk mengembangkan bisnis di jalur Tol Cipali.</p><button
-                                class="btn gold" onclick="showPage('booking')">Booking Sekarang →</button>
+                    <div class="hero" id="dashboardHero">
+                        <img class="hero-media" id="dashboardHeroMedia"
+                            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85"
+                            alt="Penawaran properti KM150">
+                        <div class="hero-content" id="dashboardHeroContent">
+                            <span class="hero-kicker">DESTINASI BISNIS · KM 150 CIPALI</span>
+                            <h2>Ruang terbaik untuk membangun bisnis berikutnya.</h2>
+                            <p>Temukan ruang usaha dan properti komersial di Rest Area KM150 Tol Cipali.</p>
+                            <button class="btn gold" onclick="showPage('booking')">Booking Sekarang →</button>
+                            <div class="hero-controls" id="dashboardHeroControls"></div>
                         </div>
-                        <div class="hero-facts">📍 KM 150 Tol Cipali<br>◷ Operasional 24 Jam<br>★ Area komersial &
-                            fasilitas lengkap</div>
+                        <div class="hero-facts">✦ REST AREA KM150 · MAJALENGKA<br>Lokasi komersial di koridor Tol
+                            Cipali<br>Operasional kawasan 24 jam<br>Ruang usaha · Retail · F&amp;B · Office</div>
                     </div>
                     <div class="stats">
                         <div class="stat"><label>Total Unit</label><strong id="statTotal">0</strong><small>Unit
@@ -2716,6 +2913,7 @@
 
                 <section class="page" id="checkout">
                     <div class="section-head">
+
                     </div>
                     <div class="checkout-box" id="checkoutContent">
                         <div class="panel empty">Belum ada booking yang dipilih. Silakan buat booking terlebih dahulu.
@@ -2726,6 +2924,9 @@
                 <section class="page" id="contracts">
                     <div class="section-head">
                         <div>
+                            <h2>Kontrak & Perjanjian</h2>
+                            <div class="muted">Kontrak dibuat dari booking yang disetujui. Satu booking hanya
+                                menghasilkan satu kontrak.</div>
                         </div><button class="btn light" onclick="exportContractsCSV()">Export Kontrak CSV</button>
                     </div>
                     <div class="stats">
@@ -2762,6 +2963,10 @@
                 </section>
                 <section class="page" id="tenants">
                     <div class="section-head">
+                        <div>
+                            <h2>Manajemen Tenant</h2>
+                            <div class="muted">Data tenant terhubung dengan booking dan kontrak yang disetujui.</div>
+                        </div>
                     </div>
                     <div class="stats">
                         <div class="stat"><label>Total Tenant</label><strong id="tenantCount">0</strong></div>
@@ -2795,6 +3000,11 @@
                 </section>
                 <section class="page" id="maintenance">
                     <div class="section-head">
+                        <div>
+                            <h2>Operasional & Pemeliharaan</h2>
+                            <div class="muted">Catat keluhan tenant, pekerjaan fasilitas, dan tindak lanjut operasional.
+                            </div>
+                        </div>
                     </div>
                     <div class="panel">
                         <h3>Buat Tiket Operasional</h3>
@@ -2840,9 +3050,9 @@
                 </section>
                 <section class="page" id="marketing">
                     <div class="section-head">
-
                     </div>
                     <div class="work-tabs" aria-label="Submenu Marketing">
+
                         <button class="work-tab active" type="button"
                             onclick="setWorkTab('marketing','marketing-create')"><span class="tab-icon">＋</span>Buat
                             Booking</button>
@@ -3120,6 +3330,7 @@
 
                 <section class="page" id="approval">
                     <div class="section-head">
+
                     </div>
                     <div class="work-tabs" aria-label="Submenu Management">
                         <button class="work-tab active" type="button"
@@ -3132,6 +3343,8 @@
                                 class="tab-icon">↩</span>Revisi / Ditolak</button>
                         <button class="work-tab" type="button" data-allowed-page="reports"
                             onclick="showPage('reports')"><span class="tab-icon">▥</span>Laporan Manajemen</button>
+                        <button class="work-tab" type="button" data-allowed-page="userManagement"
+                            onclick="showPage('userManagement')"><span class="tab-icon">♙</span>Pengaturan User</button>
                     </div>
                     <div class="notice" style="margin-bottom:14px" data-work-panel="approval-pending">Booking yang
                         disetujui akan menjadi dasar pembuatan kontrak dan invoice. Pastikan unit, periode, harga, dan
@@ -3204,6 +3417,35 @@
                     </div>
                 </section>
 
+                <section class="page" id="userManagement">
+                    <div class="section-head">
+                        <div>
+                            <h2>Pengaturan User & Hak Akses Menu</h2>
+                            <div class="muted">Atur menu yang dapat dilihat setiap akun. Pengaturan ini tidak mengubah
+                                password atau email login.</div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="form-grid">
+                            <div class="field wide"><label for="permissionUserSelect">Pilih user</label><select
+                                    id="permissionUserSelect">
+                                    <option value="">Memuat daftar user...</option>
+                                </select></div>
+                            <div class="field wide"><label>Hak akses menu</label>
+                                <div id="permissionCheckboxes" class="permission-grid">
+                                    <div class="empty">Pilih user untuk mengatur menu.</div>
+                                </div>
+                            </div>
+                            <div class="wide actions"><button class="btn" type="button" id="saveUserPermissions">Simpan
+                                    Hak Akses</button><button class="btn light" type="button"
+                                    id="resetUserPermissions">Kembalikan Sesuai Role</button></div>
+                            <div class="wide form-help">Admin dan Manager selalu mendapatkan seluruh menu. Untuk
+                                Marketing, Accounting, dan Customer, daftar awal mengikuti role; perubahan di sini
+                                menjadi pengaturan khusus untuk akun yang dipilih.</div>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="page" id="accounting">
                     <div class="section-head">
                         <div>
@@ -3212,7 +3454,8 @@
                     <div class="work-tabs" aria-label="Submenu Accounting">
                         <button class="work-tab active" type="button"
                             onclick="setWorkTab('accounting','accounting-invoices')"><span
-                                class="tab-icon">▤</span>Daftar Invoice Aktif</button>
+                                class="tab-icon">▤</span>Daftar
+                            Invoice Aktif</button>
                         <button class="work-tab" type="button"
                             onclick="setWorkTab('accounting','accounting-payments')"><span
                                 class="tab-icon">↻</span>Riwayat Pembayaran</button>
@@ -3302,6 +3545,8 @@
                 <section class="page" id="reports">
                     <div class="section-head">
                         <div>
+                            <h2>Laporan Manajemen</h2>
+                            <div class="muted">Ringkasan performa penyewaan berdasarkan data aplikasi.</div>
                         </div><button class="btn" onclick="exportCSV('bookings')">Unduh Laporan CSV</button>
                     </div>
                     <div class="stats">
@@ -3349,20 +3594,29 @@
                         </div>
                     </div>
                 </section>
-                <div class="footer">© 2026 REST AREA KM150 TOL CIPALI ( MAJALENGKA ) · Portal pemasaran dan pengelolaan
-                    penyewaan · Sistem operasional terintegrasi</div>
+                <div class="footer">
+                    © 2026 REST AREA KM150 TOL CIPALI ( MAJALENGKA ) ·
+                    Portal pemasaran dan pengelolaan penyewaan ·
+                    Sistem operasional terintegrasi ·
+                    Admin:
+                    <a href="https://s.id/atrisna" target="_blank" rel="noopener noreferrer">
+                        https://s.id/atrisna
+                    </a>
+                </div>
             </main>
         </div>
         <script type="module">
             import {initializeApp, getApps} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
             import {getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-            import {getFirestore, doc, getDoc, setDoc, collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, serverTimestamp, arrayUnion, runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+            import {getFirestore, doc, getDoc, getDocs, setDoc, collection, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, serverTimestamp, arrayUnion, runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
             import {getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
 
             const firebaseConfig = {apiKey: 'AIzaSyBTDbgFcErNbBpr5Kxu08GA5mt1Z8iZ_b8', authDomain: 'rest-area-km150-tolcipali.firebaseapp.com', projectId: 'rest-area-km150-tolcipali', storageBucket: 'rest-area-km150-tolcipali.firebasestorage.app', messagingSenderId: '784251858167', appId: '1:784251858167:web:852542ef5214748fadb7f2', measurementId: 'G-FW90JVDS3S'};
             const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app), storage = getStorage(app, 'gs://rest-area-km150-tolcipali.firebasestorage.app');
             const $ = id => document.getElementById(id);
             let user = null, role = 'guest', registerMode = false, currentBookingId = null;
+            let failedLoginAttempts = 0, idleTimer = null;
+            const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
             let properties = [], propertyPhotos = [], bookings = [], leads = [], payments = [], contracts = [], invoices = [], tenants = [], maintenanceTickets = [], billingSchedules = [], marketingCampaigns = [], marketingArticles = [];
             let activeHeroIndex = 0, heroTimer = null;
             let unsubscribers = [], pendingPhotoDeletes = [], pendingPublicPropertyId = null;
@@ -3378,9 +3632,34 @@
             function syncBadge(t, ok = false) {$('syncState').textContent = '● ' + t; $('syncState').style.color = ok ? '#10a66a' : '#d08a13'}
             function authMessage(t) {$('authMessage').textContent = t}
             function showGate(show) {$('authGate').classList.toggle('open', !!show)}
-            const ROLE_PAGES = {admin: ['dashboard', 'units', 'operations', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], manager: ['dashboard', 'units', 'operations', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance'], approver: ['dashboard', 'units', 'approval', 'reports'], marketing: ['units', 'booking', 'marketing', 'reports'], finance: ['dashboard', 'units', 'checkout', 'accounting', 'reports', 'contracts'], operations: ['dashboard', 'units', 'operations', 'tenants', 'maintenance'], staff: ['dashboard', 'units', 'booking', 'checkout'], customer: ['dashboard', 'units', 'booking', 'checkout'], guest: ['landing', 'units', 'booking']};
+            function updateLiveClock() {
+                const now = new Date();
+                const day = now.toLocaleDateString('id-ID', {weekday: 'long'});
+                const date = [String(now.getDate()).padStart(2, '0'), String(now.getMonth() + 1).padStart(2, '0'), now.getFullYear()].join('/');
+                const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+                const clock = $('liveClock');
+                if (clock) clock.textContent = `${day}, ${date} · ${time}`;
+            }
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+            function clearIdleTimer() {if (idleTimer) clearTimeout(idleTimer); idleTimer = null;}
+            function resetIdleTimer() {
+                clearIdleTimer();
+                if (!user) return;
+                idleTimer = setTimeout(async () => {
+                    if (!user) return;
+                    alert('Sesi Anda berakhir karena aplikasi tidak digunakan selama 30 menit. Silakan login kembali.');
+                    try {await signOut(auth);} catch (e) {console.error('Gagal mengakhiri sesi tidak aktif:', e);}
+                }, IDLE_TIMEOUT_MS);
+            }
+            ['click', 'keydown', 'mousemove', 'scroll', 'touchstart'].forEach(eventName => {
+                document.addEventListener(eventName, resetIdleTimer, {passive: true});
+            });
+            const ROLE_PAGES = {admin: ['dashboard', 'units', 'operations', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance', 'userManagement'], manager: ['dashboard', 'units', 'operations', 'propertyAdmin', 'booking', 'checkout', 'marketing', 'approval', 'accounting', 'reports', 'contracts', 'tenants', 'maintenance', 'userManagement'], approver: ['dashboard', 'units', 'approval', 'reports'], marketing: ['units', 'booking', 'checkout', 'operations', 'marketing'], finance: ['operations', 'accounting'], accounting: ['operations', 'accounting'], operations: ['dashboard', 'units', 'operations', 'tenants', 'maintenance'], staff: ['dashboard', 'units', 'booking', 'checkout'], customer: ['dashboard', 'units', 'booking', 'checkout'], guest: ['landing', 'units', 'booking']};
+            let userMenuPermissions = null;
+            const MENU_PERMISSION_OPTIONS = [{id: 'units', label: 'Unit & Fasilitas'}, {id: 'booking', label: 'Booking Online'}, {id: 'checkout', label: 'Checkout'}, {id: 'operations', label: 'Operasional'}, {id: 'contracts', label: 'Kontrak'}, {id: 'tenants', label: 'Data Tenant'}, {id: 'maintenance', label: 'Operasional & Pemeliharaan'}, {id: 'marketing', label: 'Marketing'}, {id: 'propertyAdmin', label: 'Tambah / Kelola Properti'}, {id: 'approval', label: 'Management Approval'}, {id: 'reports', label: 'Laporan Manajemen'}, {id: 'accounting', label: 'Accounting'}, {id: 'userManagement', label: 'Pengaturan User'}];
             function hasRole(...roles) {return roles.includes(role)}
-            function canAccessPage(page) {return (ROLE_PAGES[role] || ROLE_PAGES.guest).includes(page)}
+            function canAccessPage(page) {if (hasRole('admin', 'manager')) return true; const base = ROLE_PAGES[role] || ROLE_PAGES.guest; const allowed = Array.isArray(userMenuPermissions) ? userMenuPermissions : base; return allowed.includes(page)}
             function adminOnly() {if (!hasRole('admin', 'manager')) {alert('Fitur ini hanya dapat diakses oleh Admin atau Manager.'); return false} return true}
             function internalUser() {return hasRole('admin', 'manager', 'approver', 'marketing', 'finance', 'operations', 'staff')}
             function photoSource(photo) {
@@ -3432,14 +3711,18 @@
                 return [{isBrandSlide: true, eyebrow: 'DESTINASI BISNIS · KM 150 CIPALI', title: 'Ruang terbaik untuk membangun bisnis berikutnya.', subtitle: 'Temukan ruang usaha dan properti komersial di Rest Area KM150 Tol Cipali. Jelajahi pilihan yang dipublikasikan pengelola, pelajari detailnya, lalu ajukan booking melalui akun pelanggan.', imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85', ctaLabel: 'Jelajahi properti', ctaAction: 'units'}, ...activeCampaignSlides()];
             }
             function renderLandingCampaigns() {
-                const host = $('heroContent'), media = $('heroMedia'); if (!host || !media) return;
                 const slides = landingHeroSlides();
                 activeHeroIndex = Math.min(Math.max(0, activeHeroIndex), slides.length - 1);
                 const c = slides[activeHeroIndex];
                 const image = /^https:\/\//i.test(String(c.imageUrl || '')) ? c.imageUrl : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85';
-                media.src = image; media.alt = esc(c.title || 'Penawaran properti');
                 const dots = slides.length > 1 ? `<button class="hero-arrow" type="button" onclick="moveHero(-1)" aria-label="Slide sebelumnya">‹</button>${slides.map((x, i) => `<button class="hero-dot ${i === activeHeroIndex ? 'active' : ''}" type="button" onclick="setHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`).join('')}<button class="hero-arrow" type="button" onclick="moveHero(1)" aria-label="Slide berikutnya">›</button>` : '<span class="hero-dot active"></span>';
-                host.innerHTML = `<span class="hero-kicker">${esc(c.eyebrow || 'PENAWARAN KM150')}</span><h2>${esc(c.title || 'Temukan peluang bisnis Anda')}</h2><p>${esc(c.subtitle || '')}</p><button class="btn gold" onclick="${c.ctaAction === 'register' ? 'showGate(true)' : 'showPage(\'units\')'}">${esc(c.ctaLabel || 'Jelajahi properti')} →</button><button class="btn light" style="margin-left:8px" onclick="showGate(true)">Daftar / Masuk</button><div class="hero-controls">${dots}</div><div class="hero-slide-count">${String(activeHeroIndex + 1).padStart(2, '0')} <span>/ ${String(slides.length).padStart(2, '0')}</span></div>`;
+                [['heroContent', 'heroMedia'], ['dashboardHeroContent', 'dashboardHeroMedia']].forEach(([contentId, mediaId]) => {
+                    const host = $(contentId), media = $(mediaId); if (!host || !media) return;
+                    media.src = image; media.alt = esc(c.title || 'Penawaran properti');
+                    const secondary = contentId === 'heroContent' ? `<button class="btn light" style="margin-left:8px" onclick="document.getElementById('loginOpen').click()">Daftar / Masuk</button>` : '';
+                    const action = contentId === 'dashboardHeroContent' ? 'showPage(\'booking\')' : (c.ctaAction === 'register' ? 'showGate(true)' : 'showPage(\'units\')');
+                    host.innerHTML = `<span class="hero-kicker">${esc(c.eyebrow || 'PENAWARAN KM150')}</span><h2>${esc(c.title || 'Temukan peluang bisnis Anda')}</h2><p>${esc(c.subtitle || '')}</p><button class="btn gold" onclick="${action}">${contentId === 'dashboardHeroContent' ? 'Booking Sekarang' : esc(c.ctaLabel || 'Jelajahi properti')} →</button>${secondary}<div class="hero-controls">${dots}</div><div class="hero-slide-count">${String(activeHeroIndex + 1).padStart(2, '0')} <span>/ ${String(slides.length).padStart(2, '0')}</span></div>`;
+                });
             }
             window.setHeroSlide = index => {activeHeroIndex = Math.max(0, Number(index) || 0); renderLandingCampaigns();};
             function renderCampaignRows() {
@@ -3491,7 +3774,7 @@
             // Auto-advance showcase cards; touch/trackpad scrolling remains enabled.
             setInterval(() => {const track = $('landingShowcase'); if (!track || track.scrollWidth <= track.clientWidth + 8) return; const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 12; track.scrollTo({left: end ? 0 : track.scrollLeft + Math.min(track.clientWidth * .82, 420), behavior: 'smooth'});}, 5200);
             window.moveHero = delta => {const slides = landingHeroSlides(); if (slides.length < 2) return; activeHeroIndex = (activeHeroIndex + delta + slides.length) % slides.length; renderLandingCampaigns();};
-            heroTimer = setInterval(() => {const slides = landingHeroSlides(); if (slides.length > 1 && $('landing')?.classList.contains('active')) window.moveHero(1);}, 6500);
+            heroTimer = setInterval(() => {const slides = landingHeroSlides(); if (slides.length > 1 && ($('landing')?.classList.contains('active') || $('dashboard')?.classList.contains('active'))) window.moveHero(1);}, 6500);
             function categoryIcon(category) {return category === 'Office' ? '🏢' : category === 'Food & Beverage' ? '🍽️' : category === 'Retail' ? '🏪' : category === 'Lahan' ? '🌳' : '🏬'}
             function propertyPrice(p) {if (p.transactionType === 'sale') return `${money(p.salePrice)} <small class="muted">/ harga jual</small>`; if (p.transactionType === 'both') return `${money(p.rentPrice)} <small class="muted">/ bulan · harga sewa</small><br>${money(p.salePrice)} <small class="muted">/ harga jual</small>`; return `${money(p.rentPrice)} <small class="muted">/ bulan</small>`}
             function persistPropertyLists() {
@@ -3534,11 +3817,11 @@
             function updateEstimate() {const p = chosen(); if (!p) {$('estMonthly').textContent = money(0); $('estDuration').textContent = '—'; $('estTotal').textContent = money(0); $('estDP').textContent = money(0); $('durationField').style.display = 'none'; return } const type = $('bookingType').value || 'rent', duration = Math.max(1, Number($('duration').value) || 1), price = type === 'sale' ? p.salePrice : p.rentPrice, total = type === 'sale' ? price : price * duration, pct = Number($('dpPercent').value || 30); $('durationField').style.display = type === 'sale' ? 'none' : 'grid'; $('estMonthly').textContent = money(price); $('estDuration').textContent = type === 'sale' ? 'Pembelian' : duration + ' bulan'; $('estTotal').textContent = money(total); $('estDP').textContent = money(total * pct / 100)}
 
             function showPage(id) {
-                if (id === 'booking' && !user) {showGate(true); authMessage('Booking tersedia setelah Anda masuk atau mendaftar sebagai pelanggan.'); return;} if (!canAccessPage(id)) {alert('Akun Anda belum memiliki akses ke menu ini.'); return } document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id)); const navParent = ({propertyAdmin: 'marketing', contracts: 'operations', tenants: 'operations', maintenance: 'operations', reports: 'approval'})[id] || id; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === navParent && !b.dataset.workTab)); const names = {landing: ['REST AREA KM150 TOL CIPALI ( MAJALENGKA )', 'Portal properti komersial untuk pelanggan dan pengelola'], dashboard: [role === 'customer' ? 'Dashboard Customer' : 'Dashboard Manajemen', role === 'customer' ? 'Ringkasan booking yang terhubung dengan akun Anda' : 'Ringkasan operasional berdasarkan data Firestore'], units: ['Unit & Fasilitas', 'Pilih ruang usaha yang sesuai kebutuhan bisnis Anda.'], propertyAdmin: ['Kelola Properti', 'Tambah dan kelola properti sewa atau jual'], booking: ['Booking Online', 'Isi data calon penyewa dan pilih periode sewa.'], checkout: ['Checkout & Pembayaran', role === 'customer' ? 'Hanya riwayat checkout milik akun Anda' : 'Periksa pesanan dan catat pembayaran penyewa.'], contracts: ['Kontrak & Perjanjian', 'Dokumen kontrak dari booking yang disetujui'], tenants: ['Manajemen Tenant', 'Database pelanggan dan penyewa aktif'], maintenance: ['Operasional & Pemeliharaan', 'Keluhan, fasilitas, dan pekerjaan operasional'], operations: ['Operasional', 'Kelola properti, kontrak, tenant, dan pemeliharaan'], marketing: ['Marketing & CRM', 'Kelola prospek, booking customer, dan tindak lanjut'], approval: ['Management Approval', 'Pemeriksaan pengajuan, persetujuan, revisi, dan arsip keputusan'], accounting: ['Accounting & Keuangan', 'Invoice, pembayaran, dan piutang'], reports: ['Laporan Manajemen', 'Rekap data aktual dari Firestore']}; $('pageTitle').textContent = names[id]?.[0] || 'REST AREA KM150'; $('pageSub').textContent = names[id]?.[1] || ''; if (id === 'checkout') renderCheckout();
+                if (id === 'booking' && !user) {showGate(true); authMessage('Booking tersedia setelah Anda masuk atau mendaftar sebagai pelanggan.'); return;} if (!canAccessPage(id)) {alert('Akun Anda belum memiliki akses ke menu ini.'); return } document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id)); const navParent = ({propertyAdmin: 'marketing', contracts: 'operations', tenants: 'operations', maintenance: 'operations', reports: 'approval', userManagement: 'approval'})[id] || id; document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === navParent && !b.dataset.workTab)); const names = {landing: ['REST AREA KM150 TOL CIPALI ( MAJALENGKA )', 'Portal properti komersial untuk pelanggan dan pengelola'], dashboard: [role === 'customer' ? 'Dashboard Customer' : 'Dashboard Manajemen', role === 'customer' ? 'Ringkasan booking yang terhubung dengan akun Anda' : 'Ringkasan operasional berdasarkan data Firestore'], units: ['Unit & Fasilitas', 'Katalog properti yang tercatat di database'], propertyAdmin: ['Kelola Properti', 'Tambah dan kelola properti sewa atau jual'], booking: ['Booking Online', 'Ajukan pemesanan properti yang tersedia'], checkout: ['Checkout & Pembayaran', role === 'customer' ? 'Hanya riwayat checkout milik akun Anda' : 'Riwayat booking dan pencatatan pembayaran'], contracts: ['Kontrak & Perjanjian', 'Dokumen kontrak dari booking yang disetujui'], tenants: ['Manajemen Tenant', 'Database pelanggan dan penyewa aktif'], maintenance: ['Operasional & Pemeliharaan', 'Keluhan, fasilitas, dan pekerjaan operasional'], operations: ['Operasional', 'Kelola properti, kontrak, tenant, dan pemeliharaan'], marketing: ['Marketing & CRM', 'Kelola prospek, booking customer, dan tindak lanjut'], approval: ['Management Approval', 'Pemeriksaan pengajuan, persetujuan, revisi, dan arsip keputusan'], accounting: ['Accounting & Keuangan', 'Invoice, pembayaran, dan piutang'], reports: ['Laporan Manajemen', 'Rekap data aktual dari Firestore'], userManagement: ['Pengaturan User', 'Atur hak akses menu berdasarkan akun pengguna']}; $('pageTitle').textContent = names[id]?.[0] || 'REST AREA KM150'; $('pageSub').textContent = names[id]?.[1] || ''; if (id === 'checkout') renderCheckout();
                 if (id === 'marketing') {setWorkTab('marketing', 'marketing-create'); renderCampaignRows(); renderArticleAdminRows();}
                 if (id === 'approval') setWorkTab('approval', 'approval-pending');
                 if (id === 'accounting') setWorkTab('accounting', 'accounting-invoices');
-                if (id === 'propertyAdmin') renderAdminProperties(); if (id === 'contracts') renderContracts(); if (id === 'tenants') renderTenants(); if (id === 'maintenance') renderMaintenance(); window.scrollTo({top: 0, behavior: 'auto'})
+                if (id === 'userManagement') loadUserPermissionSettings(); if (id === 'propertyAdmin') renderAdminProperties(); if (id === 'contracts') renderContracts(); if (id === 'tenants') renderTenants(); if (id === 'maintenance') renderMaintenance(); window.scrollTo({top: 0, behavior: 'auto'})
             }
             window.showPage = showPage; window.renderUnits = renderUnits; window.updateEstimate = updateEstimate; window.selectUnit = selectUnit; window.resetAdminPropertyForm = resetAdminPropertyForm;
 
@@ -3873,9 +4156,43 @@ SPK dan lampirannya menjadi dasar penyusunan perjanjian final. Perubahan hanya s
                 }
             });
             $('leadForm').addEventListener('submit', async e => {e.preventDefault(); if (!hasRole('admin', 'manager', 'marketing') || !user) {alert('Akses CRM hanya untuk Marketing dan pengelola.'); return } try {const p = visibleProperties().find(x => x.id === $('leadUnit').value); await addDoc(collection(db, 'leads'), {name: $('leadName').value.trim(), phone: $('leadPhone').value.trim(), propertyId: p?.id || '', propertyName: p?.name || '', unit: p?.id || '', status: $('leadStatus').value, note: $('leadNote').value.trim(), createdAt: serverTimestamp(), createdBy: user.uid}); e.target.reset(); alert('Prospek berhasil disimpan ke Firestore.')} catch (err) {alert('Gagal menyimpan prospek: ' + err.message)} });
-            $('loginOpen').onclick = () => showGate(true); $('authClose').onclick = () => showGate(false); $('authGate').addEventListener('click', e => {if (e.target === $('authGate')) showGate(false)}); $('logoutNow').onclick = () => signOut(auth); $('authSubmit').onclick = async () => {try {const email = $('authEmail').value.trim(), password = $('authPassword').value; if (!email || !password) throw Error('Email dan password wajib diisi.'); if (registerMode) {const c = await createUserWithEmailAndPassword(auth, email, password); await setDoc(doc(db, 'users', c.user.uid), {uid: c.user.uid, email, name: email.split('@')[0], role: 'customer', createdAt: serverTimestamp()})} else await signInWithEmailAndPassword(auth, email, password); authMessage('Berhasil. Memuat akun...')} catch (e) {authMessage(e.message)} };
+            $('loginOpen').onclick = () => showGate(true);
+            $('authClose').onclick = () => showGate(false);
+            $('authGate').addEventListener('click', e => {if (e.target === $('authGate')) showGate(false)});
+            $('logoutNow').onclick = () => signOut(auth);
+            $('authSubmit').onclick = async () => {
+                const email = $('authEmail').value.trim(), password = $('authPassword').value;
+                if (!email || !password) {authMessage('Email dan password wajib diisi.'); return;}
+                try {
+                    if (registerMode) {
+                        const c = await createUserWithEmailAndPassword(auth, email, password);
+                        await setDoc(doc(db, 'users', c.user.uid), {uid: c.user.uid, email, name: email.split('@')[0], role: 'customer', createdAt: serverTimestamp()});
+                    } else {
+                        await signInWithEmailAndPassword(auth, email, password);
+                        failedLoginAttempts = 0;
+                    }
+                    authMessage('Berhasil. Memuat akun...');
+                } catch (e) {
+                    if (!registerMode) {
+                        failedLoginAttempts += 1;
+                        const remaining = 3 - failedLoginAttempts;
+                        if (failedLoginAttempts >= 3) {
+                            failedLoginAttempts = 0;
+                            $('authEmail').value = '';
+                            $('authPassword').value = '';
+                            showGate(false);
+                            showPage('landing');
+                            alert('Login gagal 3 kali. Tampilan login ditutup dan Anda dikembalikan ke halaman awal.');
+                        } else {
+                            authMessage(`Email atau password salah. Percobaan tersisa: ${remaining} dari 3.`);
+                        }
+                    } else {
+                        authMessage(e.message);
+                    }
+                }
+            };
             $('authRegister').onclick = () => {registerMode = !registerMode; $('authSubmit').textContent = registerMode ? 'Buat akun pelanggan' : 'Masuk'; $('authRegister').textContent = registerMode ? 'Kembali ke login' : 'Daftar sebagai pelanggan'; authMessage(registerMode ? 'Pendaftaran hanya untuk akun pelanggan.' : 'Admin dibuat oleh pemilik melalui Firebase Console.')};
-            onAuthStateChanged(auth, async u => {stopAll(); user = u; role = 'guest'; bookings = []; leads = []; payments = []; contracts = []; invoices = []; tenants = []; maintenanceTickets = []; billingSchedules = []; if (u) {try {const snap = await getDoc(doc(db, 'users', u.uid)); role = snap.exists() ? String(snap.data().role || 'customer').trim().toLowerCase() : 'customer'; if (['pelanggan', 'client'].includes(role)) role = 'customer'; if (!snap.exists()) await setDoc(doc(db, 'users', u.uid), {uid: u.uid, email: u.email, role: 'customer', createdAt: serverTimestamp()}); $('sessionLabel').textContent = (role === 'admin' ? 'Admin · ' : role + ' · ') + (u.displayName || u.email); $('loginOpen').style.display = 'none'; $('logoutNow').style.display = 'inline-block'; rolePages(); showGate(false); subscribeData(); if (pendingPublicPropertyId && role === 'customer') {const requested = pendingPublicPropertyId; pendingPublicPropertyId = null; selectUnit(requested)} else if (['admin', 'manager', 'approver', 'customer'].includes(role)) showPage('dashboard'); else showPage('units'); syncBadge('Terhubung ke Firestore', true)} catch (e) {console.error(e); authMessage('Tidak dapat membaca profil akun: ' + e.message); showGate(true)} } else {$('sessionLabel').textContent = 'Belum masuk'; $('loginOpen').style.display = 'inline-block'; $('logoutNow').style.display = 'none'; rolePages(); showGate(false); subscribeData(); showPage('landing'); syncBadge('Silakan jelajahi katalog atau login')} });
+            onAuthStateChanged(auth, async u => {stopAll(); user = u; role = 'guest'; if (u) resetIdleTimer(); else clearIdleTimer(); bookings = []; leads = []; payments = []; contracts = []; invoices = []; tenants = []; maintenanceTickets = []; billingSchedules = []; if (u) {try {const snap = await getDoc(doc(db, 'users', u.uid)); role = snap.exists() ? String(snap.data().role || 'customer').trim().toLowerCase() : 'customer'; if (['pelanggan', 'client'].includes(role)) role = 'customer'; if (['accounting', 'akunting'].includes(role)) role = 'accounting'; userMenuPermissions = snap.exists() && Array.isArray(snap.data().menuPermissions) ? snap.data().menuPermissions : null; if (!snap.exists()) await setDoc(doc(db, 'users', u.uid), {uid: u.uid, email: u.email, role: 'customer', createdAt: serverTimestamp()}); $('sessionLabel').textContent = (role === 'admin' ? 'Admin · ' : role + ' · ') + (u.displayName || u.email); $('loginOpen').style.display = 'none'; $('logoutNow').style.display = 'inline-block'; $('creatorCredit').style.display = 'block'; rolePages(); showGate(false); subscribeData(); if (pendingPublicPropertyId && role === 'customer') {const requested = pendingPublicPropertyId; pendingPublicPropertyId = null; selectUnit(requested)} else if (['admin', 'manager', 'approver', 'customer'].includes(role)) showPage('dashboard'); else if (['finance', 'accounting'].includes(role)) showPage('accounting'); else showPage('units'); syncBadge('Terhubung ke Firestore', true)} catch (e) {console.error(e); authMessage('Tidak dapat membaca profil akun: ' + e.message); showGate(true)} } else {userMenuPermissions = null; $('sessionLabel').textContent = 'Belum masuk'; $('loginOpen').style.display = 'inline-block'; $('logoutNow').style.display = 'none'; $('creatorCredit').style.display = 'none'; failedLoginAttempts = 0; rolePages(); showGate(false); subscribeData(); showPage('landing'); syncBadge('Silakan jelajahi katalog atau login')} });
             $('adminPropertyForm').addEventListener('reset', () => {setTimeout(() => {pendingPhotoDeletes = []; renderPhotoPreview()}, 0)});
 
             // Modul ERP terintegrasi: kontrak, tenant, operasional, invoice dan laporan.
@@ -3906,6 +4223,35 @@ SPK dan lampirannya menjadi dasar penyusunan perjanjian final. Perubahan hanya s
                 document.querySelectorAll('#nav button[data-page]').forEach(b => b.classList.toggle('customer-hidden', !canAccessPage(b.dataset.page)));
                 document.querySelectorAll('[data-allowed-page]').forEach(b => b.classList.toggle('role-page-hidden', !canAccessPage(b.dataset.allowedPage)));
             }
+            function defaultPermissionsForRole(r) {return [...(ROLE_PAGES[String(r || 'customer').toLowerCase()] || ROLE_PAGES.customer)];}
+            let permissionUsersCache = [];
+            function renderPermissionCheckboxes(selected) {
+                const host = $('permissionCheckboxes'); if (!host) return;
+                host.innerHTML = MENU_PERMISSION_OPTIONS.map(item => `<label class="permission-option"><input type="checkbox" value="${item.id}" ${selected.includes(item.id) ? 'checked' : ''}><span>${item.label}</span></label>`).join('');
+            }
+            async function loadUserPermissionSettings() {
+                if (!hasRole('admin', 'manager') || !user) {alert('Pengaturan user hanya dapat dibuka oleh Admin atau Manager.'); return;}
+                const select = $('permissionUserSelect'); select.innerHTML = '<option value="">Memuat user...</option>';
+                try {
+                    const snap = await getDocs(collection(db, 'users'));
+                    permissionUsersCache = snap.docs.map(d => ({id: d.id, ...d.data()})).filter(x => x.id !== user.uid || role === 'admin');
+                    select.innerHTML = '<option value="">Pilih user...</option>' + permissionUsersCache.map(x => `<option value="${esc(x.id)}">${esc(x.name || x.email || x.id)} · ${esc(x.role || 'customer')}</option>`).join('');
+                    $('permissionCheckboxes').innerHTML = '<div class="empty">Pilih user untuk mengatur menu.</div>';
+                } catch (e) {select.innerHTML = '<option value="">Gagal memuat user</option>'; $('permissionCheckboxes').innerHTML = `<div class="empty">Tidak dapat membaca daftar user: ${esc(e.message)}. Periksa Firestore Rules untuk akses baca koleksi users bagi Admin/Manager.</div>`;}
+            }
+            $('permissionUserSelect')?.addEventListener('change', () => {
+                const target = permissionUsersCache.find(x => x.id === $('permissionUserSelect').value); if (!target) {$('permissionCheckboxes').innerHTML = '<div class="empty">Pilih user untuk mengatur menu.</div>'; return;}
+                renderPermissionCheckboxes(Array.isArray(target.menuPermissions) ? target.menuPermissions : defaultPermissionsForRole(target.role));
+            });
+            $('saveUserPermissions')?.addEventListener('click', async () => {
+                if (!hasRole('admin', 'manager') || !user) {alert('Akses ditolak.'); return;}
+                const uid = $('permissionUserSelect').value, target = permissionUsersCache.find(x => x.id === uid); if (!target) {alert('Pilih user terlebih dahulu.'); return;}
+                if (['admin', 'manager'].includes(String(target.role || '').toLowerCase())) {alert('Hak akses Admin dan Manager selalu seluruh menu dan tidak dapat dibatasi melalui pengaturan ini.'); return;}
+                const permissions = [...$('permissionCheckboxes').querySelectorAll('input[type="checkbox"]:checked')].map(x => x.value);
+                try {await updateDoc(doc(db, 'users', uid), {menuPermissions: permissions, menuPermissionsUpdatedAt: serverTimestamp(), menuPermissionsUpdatedBy: user.uid}); target.menuPermissions = permissions; alert('Hak akses menu berhasil disimpan. Perubahan berlaku saat user login ulang.');}
+                catch (e) {alert('Gagal menyimpan hak akses. Periksa Firestore Rules agar Admin/Manager dapat memperbarui field menuPermissions pada dokumen users. Detail: ' + e.message);}
+            });
+            $('resetUserPermissions')?.addEventListener('click', async () => {const target = permissionUsersCache.find(x => x.id === $('permissionUserSelect').value); if (!target) {alert('Pilih user terlebih dahulu.'); return;} if (['admin', 'manager'].includes(String(target.role || '').toLowerCase())) {alert('Admin dan Manager selalu memiliki seluruh menu.'); return;} const defaults = defaultPermissionsForRole(target.role); try {await updateDoc(doc(db, 'users', target.id), {menuPermissions: defaults, menuPermissionsUpdatedAt: serverTimestamp(), menuPermissionsUpdatedBy: user.uid}); target.menuPermissions = defaults; renderPermissionCheckboxes(defaults); alert('Hak akses dikembalikan sesuai role dan berhasil disimpan.');} catch (e) {alert('Gagal mengembalikan hak akses: ' + e.message);} });
             window.setWorkTab = (group, tab) => {
                 const pageId = group === 'approval' ? 'approval' : group;
                 const page = $(pageId); if (!page) return;
@@ -3919,8 +4265,6 @@ SPK dan lampirannya menjadi dasar penyusunan perjanjian final. Perubahan hanya s
 
             window.addEventListener('beforeunload', stopAll);
         </script>
-
-
     </body>
 
 </html>
