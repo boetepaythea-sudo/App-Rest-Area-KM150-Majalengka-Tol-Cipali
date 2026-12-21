@@ -719,6 +719,14 @@
                 grid-template-columns: 1.2fr .8fr;
                 gap: 15px
             }
+            /* Perbaikan lebar penuh untuk Booking Online dan Checkout */
+            #booking > .checkout-box,
+            #checkout > .checkout-box {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                box-sizing: border-box;
+            }
 
             .notice {
                 background: #fff8e6;
